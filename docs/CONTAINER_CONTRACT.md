@@ -1,6 +1,11 @@
 # Container contract
 
-Version: **1.5** (`contract_version` in [versions.yaml](../versions.yaml))
+Version: **1.6** (`contract_version` in [versions.yaml](../versions.yaml))
+
+Version 1.6 extends the `otfabric` controller: `--read`, `--write` and
+`--implicit` take a record of any API (`API@` before the address; the
+report names it as `api`), and each input in the report counts the
+distinct input data seen while the AR ran (`values`).
 
 Version 1.5 adds the profinet-py controller's `--write` and `--read`:
 records of any API, slot, subslot and index, written and read in the
@@ -269,13 +274,23 @@ takes `--iface IF` (default `eth0`) and prints one JSON object per line.
 | Command | Flags (selection) | Prints |
 |---------|-------------------|--------|
 | `device` | `--station NAME` (default `otf-device`), `--model FILE` (model JSON or GSDML; default: a built-in device with slots 1–3), `--gsdml-out FILE` (writes the device's GSDML first), `--alarm-after D`, `--hello 0\|1\|2`, `--snmp COMMUNITY` | events `start` (`station`, `mac`, `ip`), `ar` (`type`, `from`, `to`), `write`, `output`, `name`, `ip`, `signal`, `reset`, `alarm-ack`, `diagnosis-sent`, `stop` |
-| `controller` | `--station NAME`, `--model FILE`, `--advanced`, `--rr N`, `--duration D`, `--timeout D`, `--im0`, `--diag`, `--read`/`--write`/`--param`/`--implicit`/`--wm`/`--reparam S:SS:INDEX[:HEX]`, `--output S:SS:0:HEX` | events `state`, `alarm`, then one `report` (`running`, `im0`, `records`, `inputs`, `stats`, `error`) |
+| `controller` | `--station NAME`, `--model FILE`, `--advanced`, `--rr N`, `--duration D`, `--timeout D`, `--im0`, `--diag`, `--read`/`--implicit [API@]S:SS:INDEX`, `--write [API@]S:SS:INDEX:HEX` (`API@` since 1.6), `--param`/`--wm`/`--reparam S:SS:INDEX:HEX`, `--output S:SS:0:HEX` | events `state`, `alarm`, then one `report` (`running`, `im0`, `records`, `implicit`, `inputs`, `stats`, `error`) |
 | `dcp` | `--mac M` or `--station NAME`, `--wait D`, `--permanent`; operation `identify`, `get`, `set-name NAME`, `set-ip IP/PREFIX`, `signal`, `reset` (flags before the operation) | one `dcp` object (`devices`, `identity`, `error`) |
 | `lldp` | `--wait D` | one `lldp` object (`neighbors`) |
 
-A failing step is reported in the document (exit 0); a command that cannot
-start exits 1 with an `error` event. go-profinet's MRP ring node is not
-behind `node` in this image.
+A record address without `API@` is in API 0; the API is a number in
+decimal or with a `0x` prefix (`0x4E01@1:1:0x7000`). Each entry of
+`records` (`op` `read` or `write`) and of `implicit` names its `slot`,
+`subslot` and `index`, and `api` when it is not 0 (since 1.6); a read has
+`data` (hex), a failure `error` and, in `records`, the PNIO `status`
+the device answered. Each entry of `inputs`, keyed `SLOT:SUBSLOT`, has
+the last `data` (hex), its `iops` and (since 1.6) `values`: how many
+distinct input data the controller saw while the AR ran, sampled every
+50 ms, so that a consumer can tell whether the device's inputs changed.
+
+A failing step is reported in the document (exit 0); a malformed record
+address or a command that cannot start exits 1 with an `error` event.
+go-profinet's MRP ring node is not behind `node` in this image.
 
 ## Exit codes
 

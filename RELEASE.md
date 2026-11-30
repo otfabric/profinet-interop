@@ -37,6 +37,63 @@ Tags are immutable. A fix is a new version.
 
 ---
 
+## v0.16.0
+
+**Date:** 2026-11-30
+**Previous release:** v0.15.1
+
+## Summary
+
+OT Fabric's own image, `profinet-interop-otfabric` (own/go-profinet), is
+brought back in line with go-profinet's interop node (`interop/otfnode`)
+of v0.26.0: its controller reads and writes records of any API and
+reports how many distinct input data it saw. Contract 1.6 adds both to
+the section `otfabric`. No reference image, adapter, scenario or matrix
+row changes; the own image is not part of a harness release and is
+published by hand afterwards.
+
+## Changes
+
+### Added
+
+- **Contract 1.6** (docs/CONTAINER_CONTRACT.md, section `otfabric`): the
+  controller's `--read`, `--write` and `--implicit` take `API@` before the
+  record address (`0x4E01@1:1:0x7000`; API 0 without it), and the
+  entries of `records` and `implicit` name `api` when it is not 0; each
+  entry of `inputs` has `values`, the distinct input data seen while the
+  AR ran (sampled every 50 ms). The section now also lists `implicit` in
+  the report and documents the entries of `records`, `implicit` and
+  `inputs`.
+
+### Changed
+
+- **own/go-profinet**: `main.go` and `flags_test.go` are copied again from
+  `interop/otfnode` of go-profinet v0.26.0, which took the `API@` prefix
+  and `values` in go-profinet #115 (v0.23.0); the adapter had stayed at
+  the node of v0.22. `diff` against v0.26.0 now shows only the documented
+  differences: the package comment, the command dispatch (`contract.go`,
+  without the node's `mrp` command) and `notify`. `TestParseRecord` (from
+  the node) runs in the image build.
+- **own/go-profinet/README.md**: names the copied files, the release they
+  come from and every difference, so that its claim "copied unchanged
+  apart from" is true (it named only `notify`).
+- **Policy 1.7** (`.otfabric/policy.yaml`, AGENTS.md): from 1.6. Policy
+  1.7 adds only the review rules SEC-R02 and OBS-R02, which the
+  interoperability profile does not apply (n/a in otfabric/engineering
+  profiles/interoperability.yaml); `otfabric-policy` v1.7.0 reports the
+  repository compliant. The Policy workflow runs the checker at v1.7.0
+  (was v1.6.1).
+- **versions.yaml**: `interop_version` 0.16.0, `contract_version` 1.6.
+- The matrix is not regenerated: `matrix/interop-result-v1.json` keeps
+  `contractVersion` 1.5, the contract of the images it was produced with.
+
+### Breaking
+
+None. Contract 1.6 adds options and report fields; a 1.5 consumer sees no
+change, and a record address without `API@` means what it did.
+
+---
+
 ## v0.15.1
 
 **Date:** 2026-11-30
