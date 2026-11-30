@@ -13,6 +13,9 @@
 #                                      prints it
 #   profinet-interop print-capabilities | version
 set -eu
+# The upstream version: "TShark (Wireshark) 4.4.19." (4.4) or
+# "TShark (Wireshark) 4.0.17 (Git ...)." (4.0) gives 4.4.19 or 4.0.17.
+tversion() { tshark --version 2>/dev/null | head -1 | awk '{v = $3; sub(/\.$/, "", v); print v}'; }
 case "${1:-}" in
 version) tshark --version | head -1 ;;
 check)
@@ -32,7 +35,7 @@ check)
 	malformed=$(tshark -n $opts -r "$f" -Y '_ws.malformed' -T fields -e frame.number -e _ws.col.Info | jq -R -s -c 'split("\n") | map(select(length>0) | split("\t") | {frame: (.[0]|tonumber), info: .[1]})')
 	expert=$(tshark -n $opts -r "$f" -Y '_ws.expert.severity >= 6291456' -T fields -e frame.number -e _ws.expert.message -e _ws.col.Protocol | jq -R -s -c 'split("\n") | map(select(length>0) | split("\t") | {frame: (.[0]|tonumber), message: .[1], protocol: .[2]})')
 	printf '{"schemaVersion":"1.0","adapter":"tshark","version":"%s","frames":%s,"byProtocol":%s,"malformed":%s,"expert":%s}\n' \
-		"$(tshark --version 2>/dev/null | head -1 | awk '{print $3}')" "$total" "$protos" "$malformed" "$expert"
+		"$(tversion)" "$total" "$protos" "$malformed" "$expert"
 	;;
 fields)
 	[ $# -ge 4 ] || { echo "usage: profinet-interop fields FILE.pcap FILTER FIELD..." >&2; exit 2; }
@@ -51,7 +54,7 @@ fields)
 	done
 	# One tshark run per field: a line per matching frame, its number and,
 	# after a tab, every occurrence of the field in frame order, separated
-	# by commas (tshark 4.0 has no tab as aggregator; the numeric fields
+	# by commas (tshark 4.0 had no tab as aggregator; the numeric fields
 	# this is for never contain one). A filter or a field tshark does not
 	# know is a usage error.
 	lines=""
@@ -62,11 +65,11 @@ fields)
 		}
 		lines=$(printf '%s\n%s' "$lines" "$(printf '%s\n' "$out" | jq -R -c --arg name "$x" 'select(length > 0) | split("\t") | {name: $name, frame: (.[0] | tonumber), values: (.[1] // "" | split(",") | map(select(length > 0)))}')")
 	done
-	printf '%s\n' "$lines" | jq -s -c --arg v "$(tshark --version 2>/dev/null | head -1 | awk '{print $3}')" --arg filter "$filter" '
+	printf '%s\n' "$lines" | jq -s -c --arg v "$(tversion)" --arg filter "$filter" '
 		{schemaVersion: "1.0", adapter: "tshark", version: $v, filter: $filter,
 		 frames: (group_by(.frame) | map({frame: .[0].frame, fields: (map({(.name): .values}) | add)}))}'
 	;;
-print-capabilities) printf '{"schemaVersion":"1.0","adapter":"tshark","implementation":"Wireshark tshark","license":"GPL-2.0-or-later","roles":["decoder"],"upstream":{"name":"Wireshark tshark","version":"%s","independentEngine":true}}\n' "$(tshark --version 2>/dev/null | head -1 | awk '{print $3}')" ;;
+print-capabilities) printf '{"schemaVersion":"1.0","adapter":"tshark","implementation":"Wireshark tshark","license":"GPL-2.0-or-later","roles":["decoder"],"upstream":{"name":"Wireshark tshark","version":"%s","independentEngine":true}}\n' "$(tversion)" ;;
 *)
 	echo "unknown command ${1:-}: profinet-interop check FILE.pcap | fields FILE.pcap FILTER FIELD... | print-capabilities | version" >&2
 	exit 2

@@ -40,6 +40,20 @@ records, process and diagnosis alarms (its button 2), Release.
 
 - Builds only from the last complete public GPLv3 tree, older than the
   v1.0.2 security fixes; its Connect needs the veth speed check removed.
+- No Security Class 1 peer (checked 2026-12-01). The first public p-net
+  tree with Security Class 1 is `public/v2.0.0`
+  (67301c5fc7cf2fb78aaf73ebd95ec2a89a3e7766, 2026-11-24):
+  `PNET_OPTION_SECURITY_LEVEL_1`, the ARProperties bit RejectDCPsetRequests
+  refusing DCP Set while an AR that sets it is active (`src/common/pf_dcp.c`),
+  and the SNMP community names of the CIM records (`src/common/pf_snmp.c`,
+  `src/device/pf_cim.c`). It is an evaluation snapshot that "does not
+  contain any ports and cannot be built without adding additional
+  sources" (its `.github/README.md`): no CMake files, no `src/ports` (the
+  platform layer, including `pnal_snmp_configure()` that the option needs),
+  no `samples/pn_dev`; and unlike v1.0.0 to v1.0.4 its release has no
+  evaluation binaries. `public/v1.0.4` has binaries but no Security
+  Class 1. go-profinet's RejectDCPSet and CIM SNMP have no independent peer
+  here until rt-labs publishes a buildable tree or binaries of 2.0.
 - Plugs any module the controller expects (logs it as "unknown") instead
   of reporting it in a ModuleDiffBlock: a wrong configuration cannot be
   detected against p-net (tested as such).

@@ -19,6 +19,7 @@ check adapters/profinet-py/Dockerfile UPSTREAM_VERSION "$(yaml profinet-py versi
 check adapters/pnio-dcp/Dockerfile UPSTREAM_VERSION "$(yaml pnio-dcp version)"
 check adapters/pnio-dcp/Dockerfile UPSTREAM_SHA256 "$(yaml pnio-dcp sha256)"
 check adapters/scapy/Dockerfile UPSTREAM_VERSION "$(yaml scapy version)"
+check adapters/tshark/Dockerfile UPSTREAM_VERSION "$(yaml tshark version)"
 check adapters/umrp/Dockerfile UPSTREAM_VERSION "$(yaml umrp version)"
 check adapters/umrp/Dockerfile UPSTREAM_SHA "$(yaml umrp revision)"
 check adapters/umrp/Dockerfile CFM_SHA "$(yaml umrp cfm_revision)"

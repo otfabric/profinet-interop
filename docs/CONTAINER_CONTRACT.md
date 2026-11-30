@@ -219,7 +219,7 @@ in a frame, the API of a read header and of the block that follows,
 lists every occurrence:
 
 ```json
-{"schemaVersion":"1.0","adapter":"tshark","version":"4.0.17","filter":"pn_io.index == 0xf821",
+{"schemaVersion":"1.0","adapter":"tshark","version":"4.4.19","filter":"pn_io.index == 0xf821",
  "frames":[{"frame":17,"fields":{"pn_io.number_of_apis":["2"],"pn_io.api":["0x00000000","0x00000000","0x00004e01"]}}]}
 ```
 

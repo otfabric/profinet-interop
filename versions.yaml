@@ -16,6 +16,7 @@ base_images:
   rust: "docker.io/library/rust:1.90-bookworm@sha256:3914072ca0c3b8aad871db9169a651ccfce30cf58303e5d6f2db16d1d8a7e58f"
   # Used only by own/go-profinet (the otfabric image), not by an adapter.
   golang: "docker.io/library/golang:1.27.2-trixie@sha256:47667934874913a449b96faa7ef4777fa285d9ec29126ee80ed61c45b7cccf0e"
+  # own/go-profinet and the tshark adapter (Debian 13.7).
   debian-trixie: "docker.io/library/debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2"
 
 # OT Fabric's own stack behind the same contract (own/go-profinet/README.md,
@@ -64,7 +65,11 @@ implementations:
     note: >-
       Built locally (make image-pnet) from source fetched by commit; the
       image is not published. The tree predates the v1.0.2 fixes of
-      CVE-2025-32396..32405: a lab oracle only.
+      CVE-2025-32396..32405: a lab oracle only. Security Class 1
+      (RejectDCPsetRequests, CIM SNMP) is first in public/v2.0.0
+      (67301c5fc7cf2fb78aaf73ebd95ec2a89a3e7766, 2026-11-24), an evaluation
+      tree without ports, build files or sample and without binaries: not
+      buildable, so no Security Class 1 peer (docs/INTEROPERABILITY.md).
 
   pnet-profile:
     status: implemented
@@ -138,12 +143,20 @@ implementations:
 
   tshark:
     status: implemented
-    upstream: "Wireshark tshark (Debian bookworm package)"
-    version: "4.0.17"
+    upstream: "Wireshark tshark (Debian trixie package)"
+    version: "4.4.19-0+deb13u1"   # Debian version; upstream Wireshark 4.4.19
     license: "GPL-2.0-or-later"
     roles: [decoder]
     published: false
     publishable: false
+    note: >-
+      Pinned by its exact Debian version (ARG UPSTREAM_VERSION of the
+      Dockerfile, checked by scripts/check-versions.sh): the build installs
+      tshark, wireshark-common and libwireshark18 at that version and fails
+      when the trixie archive no longer has it. Wireshark 4.4 decodes the
+      SNMP control block of the CIM records (pn_io.snmp_control,
+      pn_io.snmp_read_community_name, pn_io.snmp_write_community_name),
+      which bookworm's 4.0.17 did not.
 
   netsnmp:
     status: implemented
@@ -156,8 +169,8 @@ implementations:
     published: false
     publishable: true
     note: >-
-      Pinned by Debian, like tshark: the image installs the bookworm package
-      current when it is built. Debian's package has no IETF MIB files, so
+      Pinned by Debian: the image installs the bookworm package current
+      when it is built. Debian's package has no IETF MIB files, so
       every OID is numeric.
 
   umrp:

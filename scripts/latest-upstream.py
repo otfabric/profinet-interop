@@ -39,9 +39,10 @@ How each upstream is looked up:
 - mrp (pinned by commit, past its last tag v1.2): the head of the default
   branch of microchip-ung/mrp; update = the head moved past the pin. The
   newest tag is reported.
-- tshark, netsnmp: the Debian bookworm packages wireshark and net-snmp
-  (Debian's madison service); the image installs whatever bookworm ships
-  when it is built, so they are pinned by Debian: reported, never a
+- tshark: the Debian trixie package wireshark (pinned by its Debian version);
+  netsnmp: the Debian bookworm package net-snmp (Debian's madison
+  service). tshark's image installs exactly its pinned version; netsnmp's
+  whatever bookworm ships when it is built. Both are reported, never a
   candidate build.
 
 Pre-releases are never "latest". GITHUB_TOKEN, when set, authenticates
@@ -251,27 +252,32 @@ def debian_key(version):
     return (key(upstream) or (), version)
 
 
-def debian(source, pin, full=False):
-    """The bookworm version of a Debian source package: its upstream
-    version, or (full) the whole Debian version."""
-    note = "pinned by Debian: the image installs the bookworm package current at build time, so a rebuild picks it up"
+def debian(source, pin, full=False, suite="bookworm", pinned=False):
+    """The version of a Debian source package in suite: its upstream
+    version, or (full) the whole Debian version. pinned: the Dockerfile
+    installs exactly the version of its UPSTREAM_VERSION (tshark)."""
+    if pinned:
+        note = f"pinned by its Debian version: the image installs exactly that {suite} package and fails to build when the archive no longer has it"
+    else:
+        note = f"pinned by Debian: the image installs the {suite} package current at build time, so a rebuild picks it up"
     try:
         data = fetch_json(f"https://api.ftp-master.debian.org/madison?package={source}"
-                          "&s=bookworm,bookworm-security,bookworm-updates&f=json")
+                          f"&s={suite},{suite}-security,{suite}-updates&f=json")
         versions = [v for entry in data for suites in entry.get(source, {}).values() for v in suites]
         package = max(versions, key=debian_key)
     except (OSError, ValueError, KeyError) as error:
-        return result("unknown", "", "Debian bookworm (madison)", f"{note}; package version not determinable ({error})",
+        return result("unknown", "", f"Debian {suite} (madison)", f"{note}; package version not determinable ({error})",
                       update=None, candidate=False)
     latest = package.split(":", 1)[-1] if full else package.split(":", 1)[-1].rsplit("-", 1)[0]
     if latest != pin["pin"]:
-        note += f"; versions.yaml records {pin['pin']}: update it"
-    return result(latest, "", "Debian bookworm (madison)", f"{note}; package {package}",
+        where = "the Dockerfile and versions.yaml record" if pinned else "versions.yaml records"
+        note += f"; {where} {pin['pin']}: update it"
+    return result(latest, "", f"Debian {suite} (madison)", f"{note}; package {package}",
                   update=latest != pin["pin"], candidate=False)
 
 
 def tshark(pin):
-    return debian("wireshark", pin)
+    return debian("wireshark", pin, full=True, suite="trixie", pinned=True)
 
 
 def netsnmp(pin):
@@ -297,7 +303,7 @@ def arg(dockerfile, name):
 
 
 def yaml_version(adapter):
-    """The version of an adapter in versions.yaml (tshark has no Dockerfile pin)."""
+    """The version of an adapter in versions.yaml (netsnmp has no Dockerfile pin)."""
     inside = False
     for line in (ROOT / "versions.yaml").read_text().splitlines():
         if line.strip() == f"{adapter}:":
