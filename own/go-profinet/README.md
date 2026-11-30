@@ -51,10 +51,15 @@ and `docker run --rm <image> version` prints the version.
 | Protocol engine | OT Fabric's own |
 | Roles | `device`, `controller`, `dcp-tool` |
 
-The sources are go-profinet's interop node (`interop/otfnode` of the
-go-profinet release, copied unchanged apart from `notify`) and `contract.go`,
-the contract's commands (`version`, `print-capabilities`, exit 2 for an
-unknown command, `--iface`). `notify` wakes the controller's wait for alarms
+The sources are go-profinet's interop node and `contract.go`, the
+contract's commands (`version`, `print-capabilities`, exit 2 for an unknown
+command, `--iface`). `main.go`, `flags.go`, `setip.go` and `flags_test.go`
+are `interop/otfnode` of go-profinet v0.26.0, copied unchanged apart from
+the package comment, `main` (the dispatch is `contract.go`'s, without the
+node's `mrp` command, so `mrp.go` and `mrp_other.go` are not copied) and
+`notify`. A `diff` against that release shows exactly these differences.
+After a go-profinet release that changes the node, the files are copied
+again, with the contract's section `otfabric` in the same change. `notify` wakes the controller's wait for alarms
 without blocking, as go-profinet requires of an `OnAlarm` callback: the
 callback runs before the alarm is acknowledged, and with the default
 `--wait-alarms 0` nothing reads the 64 wakeups the channel holds.
