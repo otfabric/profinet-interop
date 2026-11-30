@@ -37,6 +37,81 @@ Tags are immutable. A fix is a new version.
 
 ---
 
+## v0.16.1
+
+**Date:** 2026-12-01
+**Previous release:** v0.16.0
+
+## Summary
+
+The tshark decoder moves from Wireshark 4.0.17 (Debian bookworm) to
+4.4.19 (Debian trixie, `4.4.19-0+deb13u1`), now pinned by its exact Debian
+version. The contract, the other adapters, the scenarios and the matrix
+are unchanged. p-net gets no Security Class 1 peer: the only public tree
+with it cannot be built (below).
+
+## Changes
+
+### Changed
+
+- **tshark**: built on the `debian-trixie` base image
+  (`debian:trixie-slim@sha256:a72b4433…b6b2`, already in `versions.yaml`)
+  with `tshark`, `wireshark-common` and `libwireshark18` at exactly
+  `ARG UPSTREAM_VERSION=4.4.19-0+deb13u1`; the build fails when the
+  archive no longer has that version, and `scripts/check-versions.sh`
+  compares it with `versions.yaml`. Before, the image installed whatever
+  bookworm shipped. The image carries Debian's copyright file under
+  `/licenses/tshark`. Wireshark 4.4 also decodes the SNMP control block of
+  the CIM records (`pn_io.snmp_control`, `pn_io.snmp_read_community_name`,
+  `pn_io.snmp_write_community_name`), which 4.0.17 did not.
+- **tshark adapter**: 4.4 prints its version with a trailing period
+  (`TShark (Wireshark) 4.4.19.`); `version` in `check`, `fields` and
+  `print-capabilities` no longer includes it.
+- `scripts/latest-upstream.py` looks tshark up in trixie and compares the
+  whole Debian version; `make candidate-tshark`, the candidate workflow,
+  README.md and THIRD_PARTY_NOTICES.md say how tshark is pinned now.
+
+### Not added
+
+- **p-net with Security Class 1.** The first public p-net tree with it is
+  `public/v2.0.0` (`67301c5fc7cf2fb78aaf73ebd95ec2a89a3e7766`,
+  2026-11-24): `PNET_OPTION_SECURITY_LEVEL_1`, RejectDCPsetRequests in
+  `src/common/pf_dcp.c` and the CIM SNMP records in `src/device/pf_cim.c`
+  and `src/common/pf_snmp.c`. It is an evaluation tree without CMake files,
+  `src/ports` (the platform layer, including the `pnal_snmp_configure()`
+  that the option needs) or `samples/pn_dev`, and its release has no
+  evaluation binaries; `public/v1.0.4` has binaries but no Security
+  Class 1. The p-net pin stays at `ea5e5540`; go-profinet's RejectDCPSet
+  and CIM SNMP have no independent peer here (docs/INTEROPERABILITY.md).
+
+## Evidence
+
+- The 11 captures in go-profinet's `testdata/captures` (DCP, PNIO-CM,
+  LLDP of real devices): `check` and `fields` give the same frames,
+  protocols, malformed frames, expert infos and field values with 4.0.17
+  and 4.4.19, except that one non-PROFINET UDP datagram is now labelled
+  `UDP/XML`.
+- go-profinet's Interop workflow (go-profinet `main` at `fdbf3c1`)
+  dispatched against this tree (`0d4a44e`):
+  [run 46535117518](https://github.com/otfabric/go-profinet/actions/runs/46535117518),
+  success; the image build logged `TShark (Wireshark) 4.4.19.`. Its
+  matrix has no tshark failure: 19 tshark rows pass (the 3 others of the
+  committed matrix are the MRP captures of the Kernel MRP workflow, which
+  hosted runners do not run), the 10 tshark/scapy rows pass with 2 known
+  differences, every `fields` row passes.
+- Two decoder differences in that run: the DHCP option 12 deviation
+  (`tshark-dhcp-option-12`) is unchanged in 4.4.19, and
+  `tests/known-differences.tsv` now cites 4.4.19's source
+  (`packet-pn-dcp.c` at `bb1640e3`, lines 1277-1335, the `default` case);
+  4.4.19 no longer reports "Trailing stray characters" for profinet-py's
+  58-octet I&M1 block (the three PNIO-CM rows of `TestProfinetPyController`,
+  `TestProfinetPyReparameterize` and `TestProfinetPyAPI`). The deviation
+  itself is still recorded, by go-profinet's own I&M1 check
+  (`profinet-py-im1-block-length`, unchanged). docs/MATRIX.md is not
+  regenerated here: the next matrix run (with Kernel MRP) does that.
+
+---
+
 ## v0.16.0
 
 **Date:** 2026-11-30
