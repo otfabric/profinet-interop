@@ -37,6 +37,49 @@ Tags are immutable. A fix is a new version.
 
 ---
 
+## v0.15.1
+
+**Date:** 2026-11-30
+**Previous release:** v0.15.0
+
+## Summary
+
+OT Fabric's own image, `profinet-interop-otfabric` (own/go-profinet),
+builds against go-profinet v0.26.0 (go.mod was at v0.14.1). The image is
+not part of a harness release and no reference image, adapter, contract
+(1.5), scenario or matrix row changes; this release records the move.
+
+## Changes
+
+### Changed
+
+- **own/go-profinet**: go.mod and go.sum require go-profinet v0.26.0
+  (was v0.14.1), the version the Own stack workflow builds as the latest
+  release; the adapter's sources are unchanged and build, vet and test
+  against it. What the go-profinet releases mean for the image's roles:
+  - `device`: still accepts any IO-Controller, DCP Set and Reset (it sets
+    neither `device.Config.Authorize` nor a DCP `Policy.Authorize`, which
+    go-profinet v0.26.0 added for policy 1.7). Its LLDP TTL is 21 s (was
+    20 s, v0.25.0); a repeated identical diagnosis raises no second alarm
+    and a maintenance diagnosis' AlarmSpecifier advertises no fault
+    (v0.25.0); a DCP Set of an IP parameter longer than 12 octets is
+    refused (v0.25.0); fragmented RPC calls in mixed byte order are
+    refused (v0.25.0).
+  - `controller`: `OnAlarm` and `OnState` run guarded (v0.26.0): a
+    callback that panics is logged and the alarm acknowledged, instead of
+    ending the process. `notify` still wakes the alarm wait without
+    blocking, as `OnAlarm` must not block.
+  - Alarm endpoints (both roles, v0.25.0): a DATA PDU that never left
+    gives its sequence number back, and none is sent after a timed-out
+    one.
+- **versions.yaml**: `interop_version` 0.15.1.
+
+### Breaking
+
+None.
+
+---
+
 ## v0.15.0
 
 **Date:** 2026-11-24
