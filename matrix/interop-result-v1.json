@@ -1,7 +1,7 @@
 {
- "contractVersion": "1.5",
- "finishedAt": "2026-11-24T09:02:59+00:00",
- "gitSha": "fa732dfebdeee9f7effbba19e11193799517a7b8",
+ "contractVersion": "1.6",
+ "finishedAt": "2026-12-01T11:50:06+00:00",
+ "gitSha": "6d8642cc2713338672b29a22f68a4459328980ea",
  "host": {
   "arch": "unrecorded",
   "os": "unrecorded"
@@ -10,8 +10,8 @@
   {
    "independent": false,
    "name": "go-profinet",
-   "revision": "d3fc3c90406bd878a9b0aa62d31648dc7623a002",
-   "version": "v0.22.1-8-gd3fc3c9"
+   "revision": "580cbf1b9340a5ff78cdfa4dd90846efea8a3a3e",
+   "version": "v0.28.1"
   },
   {
    "independent": true,
@@ -70,7 +70,7 @@
    "independent": true,
    "license": "GPL-2.0-or-later",
    "name": "tshark",
-   "version": "4.0.17"
+   "version": "4.4.19-0+deb13u1"
   },
   {
    "independent": true,
@@ -80,7 +80,7 @@
    "version": "v4.0"
   }
  ],
- "interopVersion": "0.15.0",
+ "interopVersion": "0.16.2",
  "repository": "otfabric/profinet-interop",
  "reproduce": "PROFINET_INTEROP_RESULTS=dir make -C ../go-profinet interop && make matrix RESULTS=dir SUT_VERSION=<version>",
  "results": [
@@ -461,7 +461,7 @@
    "feature": "MRA: umrp MRA as a client keeps taking the manager role back",
    "id": "mrpauto.umrp.go-profinet-best.mra-umrp-mra-as-a-client-keeps-taking-the-manager-role-back",
    "outcome": "known-difference",
-   "reason": "16 role changes on n3 in 3 s of a settled ring: umrp's MRC test monitor ignores the tests of the manager it gave way to (state_machine.c, mrp_mra_recv_ring_test) and reclaims the role after TSTNRmax intervals; seen with a umrp manager too",
+   "reason": "18 role changes on n2 in 3 s of a settled ring: umrp's MRC test monitor ignores the tests of the manager it gave way to (state_machine.c, mrp_mra_recv_ring_test) and reclaims the role after TSTNRmax intervals; seen with a umrp manager too",
    "roles": {
     "peer": "umrp",
     "sut": "go-profinet",
@@ -3505,20 +3505,6 @@
   },
   {
    "durationMs": 0,
-   "feature": "tshark: PNIO-CM \"Trailing stray characters\"",
-   "id": "profinetpyapi.tshark-pnio-cm-trailing-stray-characters",
-   "outcome": "known-difference",
-   "reason": "profinet-py writes I&M1 with BlockLength 58 and two padding octets; the standard block is 56 octets (tshark flags the extra octets of its Write request)",
-   "roles": {
-    "peer": "profinet-py",
-    "sut": "go-profinet",
-    "sut-role": "IO-Device"
-   },
-   "suite": "profinetpyapi",
-   "waiver": "profinet-py-im1-block-length"
-  },
-  {
-   "durationMs": 0,
    "feature": "tshark check profinet-py-api.pcap",
    "id": "profinetpyapi.tshark-check-profinet-py-api-pcap",
    "outcome": "pass",
@@ -3768,20 +3754,6 @@
     "sut": "go-profinet"
    },
    "suite": "profinetpycontroller"
-  },
-  {
-   "durationMs": 0,
-   "feature": "tshark: PNIO-CM \"Trailing stray characters\"",
-   "id": "profinetpycontroller.tshark-pnio-cm-trailing-stray-characters",
-   "outcome": "known-difference",
-   "reason": "profinet-py writes I&M1 with BlockLength 58 and two padding octets; the standard block is 56 octets (tshark flags the extra octets of its Write request)",
-   "roles": {
-    "peer": "profinet-py",
-    "sut": "go-profinet",
-    "sut-role": "IO-Device"
-   },
-   "suite": "profinetpycontroller",
-   "waiver": "profinet-py-im1-block-length"
   },
   {
    "durationMs": 0,
@@ -4036,20 +4008,6 @@
   },
   {
    "durationMs": 0,
-   "feature": "tshark: PNIO-CM \"Trailing stray characters\"",
-   "id": "profinetpyreparameterize.tshark-pnio-cm-trailing-stray-characters",
-   "outcome": "known-difference",
-   "reason": "profinet-py writes I&M1 with BlockLength 58 and two padding octets (its scenario's write-im1 step)",
-   "roles": {
-    "peer": "profinet-py",
-    "sut": "go-profinet",
-    "sut-role": "IO-Device"
-   },
-   "suite": "profinetpyreparameterize",
-   "waiver": "profinet-py-im1-block-length"
-  },
-  {
-   "durationMs": 0,
    "feature": "tshark check profinet-py-reparameterize.pcap",
    "id": "profinetpyreparameterize.tshark-check-profinet-py-reparameterize-pcap",
    "outcome": "pass",
@@ -4164,11 +4122,11 @@
   }
  ],
  "schemaVersion": "1.0",
- "startedAt": "2026-11-24T09:02:59+00:00",
+ "startedAt": "2026-12-01T11:50:06+00:00",
  "summary": {
   "fail": 0,
   "infra-error": 0,
-  "known-difference": 16,
+  "known-difference": 13,
   "not-tested": 0,
   "pass": 319,
   "unsupported": 6
@@ -4187,7 +4145,7 @@
    "scope": "decoder@scapy"
   },
   {
-   "evidence": "https://gitlab.com/wireshark/wireshark/-/blob/882448bcf104995d64853a11b0d160783668d2fa/plugins/epan/profinet/packet-pn-dcp.c#L1277-1335",
+   "evidence": "https://gitlab.com/wireshark/wireshark/-/blob/bb1640e38673133d81c987707b1db65132afc7e6/plugins/epan/profinet/packet-pn-dcp.c#L1277-L1335",
    "id": "tshark-dhcp-option-12",
    "reproduced": true,
    "scope": "decoder@tshark"
