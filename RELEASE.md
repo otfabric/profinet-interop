@@ -37,6 +37,50 @@ Tags are immutable. A fix is a new version.
 
 ---
 
+## v0.16.2
+
+**Date:** 2026-12-01
+**Previous release:** v0.16.1
+
+## Summary
+
+The matrix is regenerated from a complete run against this harness's
+images (v0.16.1, tshark 4.4.19), the run v0.16.1 deferred. No image,
+adapter, contract (1.6) or scenario changes.
+
+## Changes
+
+### Changed
+
+- **Matrix** (docs/MATRIX.md, matrix/results.json,
+  matrix/interop-result-v1.json): regenerated with `make matrix` from
+  go-profinet `main` at 580cbf1 (v0.28.1), dispatched with
+  `interop_ref=v0.16.1`: the Interop workflow,
+  [run 46638584797](https://github.com/otfabric/go-profinet/actions/runs/46638584797),
+  and the Kernel MRP workflow,
+  [run 46638590161](https://github.com/otfabric/go-profinet/actions/runs/46638590161),
+  both successful. 42 result files: the Interop run's 41 without its 4
+  `TestMRP*_mrp.json` (n/a on hosted runners), and the 5 of the Kernel MRP
+  run. `sut` is v0.28.1 (580cbf1); `contractVersion` 1.6.
+  - **Compared with v0.15.0's matrix** by stable ID (341 rows, now 338):
+    no outcome changed, none added, 3 removed:
+    `profinetpy{controller,reparameterize,api}.tshark-pnio-cm-trailing-stray-characters`,
+    known differences that Wireshark 4.4.19 no longer reports (v0.16.1,
+    Evidence). The deviation itself is still recorded by go-profinet's own
+    I&M1 check (`profinet-py-im1-block-length`, unchanged). Now 319 pass,
+    0 fail, 6 n/a, 13 peer deviations; profinet-py has 1 deviation (was 4).
+  - The stable IDs of the three rows stay in matrix/ids.tsv (IDs are
+    permanent).
+- **versions.yaml**: `interop_version` 0.16.2.
+- Includes own/go-profinet built against go-profinet v0.28.1 (#49); the
+  own image is not part of a harness release.
+
+### Breaking
+
+None.
+
+---
+
 ## v0.16.1
 
 **Date:** 2026-12-01
