@@ -77,7 +77,10 @@ changed and none was removed; the 38 added rows are profinet-rs's.
   reads answered with invalid index, and profinet-rs exits 1, not killed.
   The capture shows Connect < Write < PrmEnd with one ARUUID. The
   unordered output check and the bare 0x8029-error check are gone (never
-  published).
+  published). IDs for the checks of go-profinet's next release, which
+  serves 0x8029: profinet-rs reads it before its takeover, a shutdown
+  without errors, tshark decoding go-profinet's 0x8029 answers, and p-net's
+  0x8029 answer decoded (`TestPnetController`).
 - **Matrix** (docs/MATRIX.md, matrix/results.json,
   matrix/interop-result-v1.json): regenerated with `make matrix` from
   go-profinet `ed3a01b` (v0.32.0 plus its profinet-rs tests; the library

@@ -204,6 +204,7 @@ TestPnetController	scapy decode pnet-controller.pcap	pnetcontroller.scapy-decode
 TestPnetController	tshark check pnet-controller.pcap	pnetcontroller.tshark-check-pnet-controller-pcap
 TestPnetController	APIData (0xF821) by ReadImplicit (no AR) decoded: API 0	pnetcontroller.apidata-0xf821-by-readimplicit-decoded
 TestPnetController	APIData (0xF821) in the AR decoded: API 0	pnetcontroller.apidata-0xf821-in-the-ar-decoded
+TestPnetController	RecordOutputDataObjectElement (0x8029) of p-net decoded: 8 octets of output data and a SubstituteValue block (mode zero)	pnetcontroller.recordoutputdataobjectelement-0x8029-of-p-net-decoded-8-octets
 TestPnetDCP	DCP Identify all	pnetdcp.dcp-identify-all
 TestPnetDCP	DCP Get (all blocks)	pnetdcp.dcp-get-all-blocks
 TestPnetDCP	DCP Set NameOfStation (temporary)	pnetdcp.dcp-set-nameofstation-temporary
@@ -359,13 +360,16 @@ TestProfinetRsController	Parameterisation record 2:1:0x10 = 0007 written to the 
 TestProfinetRsController	Device applies profinet-rs's output A5, then the safe image 00 as its last output	profinetrscontroller.cyclic-output-from-profinet-rs-at-the-device-then-its-safe
 TestProfinetRsController	Cyclic AR (IOCARSingle) closed by profinet-rs's release after the safe image	profinetrscontroller.cyclic-ar-iocarsingle-closed-by-profinet-rs-s-release-after
 TestProfinetRsController	Safe shutdown: no error besides the 0x8029 reads answered with invalid index	profinetrscontroller.safe-shutdown-no-error-besides-the-0x8029-reads-answered
+TestProfinetRsController	Safe shutdown without errors	profinetrscontroller.safe-shutdown-without-errors
 TestProfinetRsController	profinet-rs ran its safe shutdown to the end and exited unverified (1), not killed	profinetrscontroller.profinet-rs-ran-its-safe-shutdown-to-the-end-and-exited
 TestProfinetRsController	IOSAR (Device-Access) and IOCARSingle ARs from profinet-rs	profinetrscontroller.iosar-device-access-and-iocarsingle-ars-from-profinet-rs
 TestProfinetRsController	Diagnosis alarm acknowledged by profinet-rs	profinetrscontroller.diagnosis-alarm-acknowledged-by-profinet-rs
+TestProfinetRsController	profinet-rs reads the output state (0x8029) before it takes over	profinetrscontroller.profinet-rs-reads-the-output-state-0x8029-before-it-takes
 TestProfinetRsController	Safe output image read back by the controller (0x8029)	profinetrscontroller.safe-output-image-read-back-by-the-controller-0x8029
 TestProfinetRsController	scapy decode profinet-rs-controller.pcap	profinetrscontroller.scapy-decode-profinet-rs-controller-pcap
 TestProfinetRsController	tshark check profinet-rs-controller.pcap	profinetrscontroller.tshark-check-profinet-rs-controller-pcap
 TestProfinetRsController	tshark fields: parameterisation record written in the cyclic AR between Connect and PrmEnd (same ARUUID)	profinetrscontroller.parameterisation-record-written-between-connect-and-prmend
+TestProfinetRsController	tshark fields: go-profinet's RecordOutputDataObjectElement (0x8029) answers with a SubstituteValue block (mode zero); the safe-shutdown read back has substitute values inactive	profinetrscontroller.tshark-fields-go-profinet-s-recordoutputdataobjectelement
 TestProfinetRsController	tshark fields: profinet-rs's Connect has one ExpectedSubmoduleBlockReq per slot (slots 0 to 3), each with one API	profinetrscontroller.tshark-fields-profinet-rs-s-connect-has-one
 TestProfinetRsRejectDCPSet	DCP Set refused while profinet-rs's IO AR sets RejectDCPsetRequests	profinetrsrejectdcpset.dcp-set-refused-while-profinet-rs-s-io-ar-sets
 TestProfinetRsRejectDCPSet	IO AR with RejectDCPsetRequests established	profinetrsrejectdcpset.io-ar-with-rejectdcpsetrequests-established
