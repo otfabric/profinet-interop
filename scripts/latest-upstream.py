@@ -36,9 +36,10 @@ How each upstream is looked up:
   non-yanked PyPI release; for pnio-dcp also the sha256 of its wheel.
 - umrp (pinned by tag and commit): the newest tag of giometti/umrp; the
   head of its default branch is reported.
-- mrp (pinned by commit, past its last tag v1.2): the head of the default
-  branch of microchip-ung/mrp; update = the head moved past the pin. The
-  newest tag is reported.
+- mrp (pinned by commit, past its last tag v1.2) and profinet-rs (pinned by
+  a commit of main, past v0.6.0): the head of the default branch of
+  microchip-ung/mrp or pasrom/profinet-rs; update = the head moved past the
+  pin. The newest tag is reported.
 - tshark: the Debian trixie package wireshark (pinned by its Debian version);
   netsnmp: the Debian bookworm package net-snmp (Debian's madison
   service). tshark's image installs exactly its pinned version; netsnmp's
@@ -64,7 +65,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 AGENT = "profinet-interop latest-upstream (https://github.com/otfabric/profinet-interop)"
-ADAPTERS = ["pnet", "pnio-rs", "profinet-py", "pnio-dcp", "scapy", "tshark", "umrp", "mrp", "netsnmp"]
+ADAPTERS = ["pnet", "pnio-rs", "profinet-py", "profinet-rs", "pnio-dcp", "scapy", "tshark", "umrp", "mrp", "netsnmp"]
 
 
 def fetch(url):
@@ -170,7 +171,14 @@ def pnet(pin):
 
 
 def mrp(pin):
-    slug = "microchip-ung/mrp"
+    return head_of("microchip-ung/mrp", pin)
+
+
+def profinet_rs(pin):
+    return head_of("pasrom/profinet-rs", pin)
+
+
+def head_of(slug, pin):
     tags, head, branch = git_refs(f"https://github.com/{slug}.git")
     if not head:
         raise LookupError(f"no head of {slug}")
@@ -288,6 +296,7 @@ LOOKUPS = {
     "pnet": pnet,
     "pnio-rs": pnio_rs,
     "profinet-py": profinet_py,
+    "profinet-rs": profinet_rs,
     "pnio-dcp": pnio_dcp,
     "scapy": scapy,
     "tshark": tshark,

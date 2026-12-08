@@ -1,6 +1,11 @@
 # Container contract
 
-Version: **1.6** (`contract_version` in [versions.yaml](../versions.yaml))
+Version: **1.7** (`contract_version` in [versions.yaml](../versions.yaml))
+
+Version 1.7 adds the adapter `profinet-rs` (IO-Controller and DCP tool:
+its `controller` and `dcp` below), the capability `upstream.derivedFrom`
+(the stack an image's stack is derived from, when it is not independent of
+it) and the feature `rejectDCPSet`.
 
 Version 1.6 extends the `otfabric` controller: `--read`, `--write` and
 `--implicit` take a record of any API (`API@` before the address; the
@@ -128,11 +133,48 @@ answered). It prints one report:
 A step that fails has `"ok":false` and an `error`; the report itself is
 always written and the exit status is 0 unless the command line is wrong.
 
+### `controller` (profinet-rs, since 1.7)
+
+```text
+profinet-interop controller --station NAME [--iface eth0] [--discover S] [--timeout S]
+        [--write SLOT:SUBSLOT:INDEX:HEX]... [--read SLOT:SUBSLOT:INDEX[:LEN]]...
+        [--implicit SLOT:SUBSLOT:INDEX]... [--hold S] [--device-access-reject-dcp-set]
+        [--gsdml FILE [--cycle-ms N] [--duration S] [--watchdog-factor N]
+         [--initial-level BYTE] [--prm-write SLOT:SUBSLOT:INDEX:HEX]... [--reject-dcp-set]
+         [--exclude-zero-io-submodules] [--dap-ident IDENT] [--tolerate-missing-io-records]]
+```
+
+Runs DCP discovery (`discover`, a window of `--discover` seconds, default
+2), then, with `--write`, `--read` or `--hold`, a Device-Access AR whose
+records are read and written in the order given (steps `device-access`,
+`write SPEC`, `read SPEC` with the data in hex, `device-access-release`;
+`--hold` keeps the AR open that many seconds after the records; API 0
+only), each `--implicit` as a ReadImplicit (`implicit SPEC`), and, with
+`--gsdml`, a cyclic AR held for `--duration` seconds (steps
+`cyclic-session`, `start-cyclic` with profinet-rs's `cyclic_started`
+line, `cyclic-stats` with its `stopped` line (`tx`, `rx`, `missed`) and
+`stop-cyclic`, ok when profinet-rs exits 0). `--initial-level` drives
+that octet into the first octet of the output submodule profinet-rs
+chooses; `--prm-write` and the flags after it are profinet-rs's `serve`
+options of the same name. A refused read has `"ok":false`, the PNIO status
+as `value.pnio` and the error `PNIO <status>: <text>`. The report adds
+
+| Member | Content |
+|--------|---------|
+| `inputs` | per `SLOT:SUBSLOT`: the last input `data` (hex), the `frames` received and the distinct `values` seen |
+| `inputStatus` | profinet-rs's `input_status` lines (IOPS per submodule) |
+| `alarms` | its `device_alarm` and `alarm` lines |
+| `warnings`, `states` | its `warning` and `cyclic_state` lines |
+| `lines` | every other line of the cyclic session (`status`, `error`, `safe_shutdown`, …) |
+
+The exit status is 0 unless the command line is wrong.
+
 ### `dcp`
 
 | Adapter | Operations |
 |---------|------------|
 | `profinet-py` | `identify`, `get --mac M`, `set-name NAME --mac M [--permanent]`, `set-ip IP MASK GW --mac M [--permanent]`, `signal --mac M`, `reset --mac M` |
+| `profinet-rs` (1.7) | `identify [--timeout S]`, `set-name NAME --mac M [--permanent]`, `set-ip IP MASK GW --mac M [--permanent]`, `signal --mac M`, `reset --mac M [--mode MODE]` (a mode of profinet-rs's `reset`, default `communication`); the step's `value` is the device list (`identify`) or profinet-rs's answer line (`ok`, `error`, `dcp_error`, `detail`) |
 | `pnio-dcp` | `identify-all [--timeout S]`, `identify --mac M`, `get-name --mac M`, `get-ip --mac M`, `set-name --mac M NAME [--temporary]`, `set-ip --mac M IP MASK GW [--temporary]`, `blink --mac M`, `reset --mac M` |
 
 Each prints one JSON document with `ok` (or the steps of profinet-py), the
@@ -259,7 +301,9 @@ declares it.
 independent of the systems tested against it (OT Fabric's own,
 `profinet-interop-otfabric`). `results.json` of `scripts/interop.sh`
 records it as `independent`; an image of an earlier contract counts as
-independent.
+independent. `derivedFrom` (1.7) names the stack an image's stack is
+derived from when it is not independent of it: profinet-rs is a port of
+profinet-py.
 
 ```json
 "upstream":{"name":"pnio-rs","version":"v0.1.0","revision":"798500c1…","independentEngine":true}

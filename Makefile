@@ -7,7 +7,7 @@
 .PHONY: corpus-test corpus-fetch
 .PHONY: help images image-pnet-profile image-% capabilities check-versions lint unittests contract matrix smoke interop print-adapters versions release-notes latest-upstream clean FORCE
 
-ADAPTERS := pnet pnio-rs profinet-py pnio-dcp scapy tshark umrp mrp netsnmp
+ADAPTERS := pnet pnio-rs profinet-py profinet-rs pnio-dcp scapy tshark umrp mrp netsnmp
 # The adapters of the cross-stack self-test (scripts/interop.py has a driver
 # for them). The references among themselves: DCP only, since profinet-py
 # has no advanced startup, which pnio-rs needs. With GATE=<adapter> only the
@@ -80,7 +80,7 @@ versions: ## Print the version of every built image
 CANDIDATE_VERSION ?=
 CANDIDATE_SHA     ?=
 CANDIDATE_SHA256  ?=
-COMMIT_PINNED     := pnet pnio-rs umrp mrp
+COMMIT_PINNED     := pnet pnio-rs profinet-rs umrp mrp
 
 latest-upstream: ## Compare every pin with the latest upstream (decision table; JSON=file writes JSON too)
 	@scripts/latest-upstream.py $(if $(JSON),--json $(JSON))

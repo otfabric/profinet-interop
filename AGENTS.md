@@ -2,7 +2,7 @@
 
 ## What this is
 
-Independent PROFINET IO implementations (p-net, pnio-rs, profinet-py, pnio-dcp, umrp, mrp, Net-SNMP) and independent decoders (scapy, tshark) in containers behind one command-line contract, used as oracles by go-profinet on a real Layer 2 network. Profile: **interoperability**.
+Independent PROFINET IO implementations (p-net, pnio-rs, profinet-py, profinet-rs (derived from profinet-py), pnio-dcp, umrp, mrp, Net-SNMP) and independent decoders (scapy, tshark) in containers behind one command-line contract, used as oracles by go-profinet on a real Layer 2 network. Profile: **interoperability**.
 
 ## Organisation standards
 
