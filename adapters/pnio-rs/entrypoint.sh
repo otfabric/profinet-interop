@@ -22,7 +22,7 @@ print-capabilities)
 {"schemaVersion":"1.0","adapter":"pnio-rs","implementation":"pnio-rs","version":"v0.2.0","license":"MIT OR Apache-2.0","roles":["device"],
  "identity":{"vendorId":"0xFFFF","deviceId":"0x0001","gsdml":"print-gsdml"},
  "features":{"dcpIdentify":true,"dcpIdentifyFilters":["all","name"],"dcpGet":true,"dcpSetName":true,"dcpSetIP":"same-suite-only","dcpSignal":true,"dcpReset":true,
-   "lldp":false,"connect":true,"frameIdRange":"0x8000-0xBBFF","moduleDiff":false,"readWrite":true,"writeMultiple":true,"readImplicit":true,
+   "lldp":true,"connect":true,"frameIdRange":"0x8000-0xBBFF","moduleDiff":false,"readWrite":true,"writeMultiple":true,"readImplicit":true,
    "im0to3":true,"im4":false,"diagnosisRecords":false,"alarms":"low-priority diagnosis only","processAlarms":false,"multipleAR":false,"epm":false,"rpcFragmentation":false},
  "upstream":{"name":"pnio-rs","version":"v0.2.0","revision":"60ac7651495c10dc68a69c1680535ad868f83e94","independentEngine":true}}
 JSON

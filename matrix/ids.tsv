@@ -261,6 +261,8 @@ TestPnioRsController	Release ends the AR at pnio-rs	pniorscontroller.release-end
 TestPnioRsController	pnio-rs rejects RT_CLASS_1 FrameIDs (0xC000..) with a Connect error, which the controller reports	pniorscontroller.pnio-rs-rejects-rt-class-1-frameids-0xc000-with-a-connect-error
 TestPnioRsController	scapy decode pniors-controller.pcap	pniorscontroller.scapy-decode-pniors-controller-pcap
 TestPnioRsController	tshark check pniors-controller.pcap	pniorscontroller.tshark-check-pniors-controller-pcap
+TestPnioRsController	PDPortDataReal (0x802A) decoded	pniorscontroller.pdportdatareal-0x802a-decoded
+TestPnioRsController	PDRealData (0xF841) decoded	pniorscontroller.pdrealdata-0xf841-decoded
 TestPnioRsDCP	DCP Identify by name	pniorsdcp.dcp-identify-by-name
 TestPnioRsDCP	DCP Identify all	pniorsdcp.dcp-identify-all
 TestPnioRsDCP	DCP Get/Set NameOfStation/Signal/Reset (pnio-rs)	pniorsdcp.dcp-get-set-nameofstation-signal-reset-pnio-rs
@@ -271,6 +273,9 @@ TestPnioRsDCP	DCP Set NameOfStation back	pniorsdcp.dcp-set-nameofstation-back
 TestPnioRsDCP	DCP Signal	pniorsdcp.dcp-signal
 TestPnioRsDCP	DCP ResetToFactory (communication)	pniorsdcp.dcp-resettofactory-communication
 TestPnioRsDCP	Reset clears the station name	pniorsdcp.reset-clears-the-station-name
+TestPnioRsLLDP	LLDP neighbor (pnio-rs)	pniorslldp.lldp-neighbor-pnio-rs
+TestPnioRsLLDP	LLDP PNIO PortStatus TLV	pniorslldp.lldp-pnio-portstatus-tlv
+TestPnioRsLLDP	LLDP PNIO ChassisMAC TLV	pniorslldp.lldp-pnio-chassismac-tlv
 TestPnioRsReparameterize	Re-parameterization in Data (pnio-rs)	pniorsreparameterize.re-parameterization-in-data-pnio-rs
 TestPnioRsReparameterize	A refused PrmBegin leaves the AR running (pnio-rs)	pniorsreparameterize.a-refused-prmbegin-leaves-the-ar-running-pnio-rs
 TestProfinetPyController	DCP discovery by profinet-py	profinetpycontroller.dcp-discovery-by-profinet-py
