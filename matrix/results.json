@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0",
-  "generated": "2026-12-08T14:09:50+00:00",
-  "source": "go-profinet v0.32.0-2-ged3a01b against profinet-interop fix/profinet-rs-evidence (e0a8cc8)",
+  "generated": "2026-12-08T21:59:07+00:00",
+  "source": "go-profinet v0.33.0 against profinet-interop v0.20.0",
   "sut": {
     "name": "go-profinet",
-    "version": "v0.32.0-2-ged3a01b",
-    "revision": "ed3a01bcae317a09f1ed6456c15ffbd5aa6d7587"
+    "version": "v0.33.0",
+    "revision": "69e64700dc6943a201c337300f1bc73079bc8d1c"
   },
   "rows": [
     {
@@ -129,13 +129,143 @@
       "test": "TestDCPDHCPDecoders"
     },
     {
+      "feature": "p-net, first output 1s after the ApplicationReady (4xDHT): the capture shows the delay",
+      "peer": "p-net",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnet:dev",
+      "outcome": "pass",
+      "detail": "running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 1.008 s, first input frame 0.008 s, first alarm frame of the device none after the ApplicationReady (375 output, 500 input frames); p-net events [plug-submodule plug-submodule connect prmend appready-confirmed cyclic-started release abort closed]",
+      "test": "TestFirstOutputPnet"
+    },
+    {
+      "feature": "p-net, first output 1s after the ApplicationReady (4xDHT): the AR survives",
+      "peer": "p-net",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnet:dev",
+      "outcome": "pass",
+      "detail": "running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 1.008 s, first input frame 0.008 s, first alarm frame of the device none after the ApplicationReady (375 output, 500 input frames); p-net events [plug-submodule plug-submodule connect prmend appready-confirmed cyclic-started release abort closed]",
+      "test": "TestFirstOutputPnet"
+    },
+    {
+      "feature": "p-net, first output 3s after the ApplicationReady (12xDHT-records): the capture shows the delay",
+      "peer": "p-net",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnet:dev",
+      "outcome": "pass",
+      "detail": "running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 3.008 s, first input frame 0.008 s, first alarm frame of the device none after the ApplicationReady (375 output, 750 input frames); p-net events [connect prmend appready-confirmed cyclic-started release abort closed]",
+      "test": "TestFirstOutputPnet"
+    },
+    {
+      "feature": "p-net, first output 3s after the ApplicationReady (12xDHT-records): the AR survives",
+      "peer": "p-net",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnet:dev",
+      "outcome": "pass",
+      "detail": "running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 3.008 s, first input frame 0.008 s, first alarm frame of the device none after the ApplicationReady (375 output, 750 input frames); p-net events [connect prmend appready-confirmed cyclic-started release abort closed]",
+      "test": "TestFirstOutputPnet"
+    },
+    {
+      "feature": "p-net, first output 3s after the ApplicationReady (12xDHT-records): the records read while the outputs are held back are answered",
+      "peer": "p-net",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnet:dev",
+      "outcome": "pass",
+      "detail": "[map[data:00200038010004933132333435204162636465666768696a6b202020303037202020202020202020202020200003560002000000123456780101000e index:45040 op:read slot:0 subslot:1] map[data:00200038010004933132333435204162636465666768696a6b202020303037202020202020202020202020200003560002000000123456780101000e index:45040 op:read slot:0 subslot:1] map[data:00200038010004933132333435204162636465666768696a6b202020303037202020202020202020202020200003560002000000123456780101000e index:45040 op:read slot:0 subslot:1]]",
+      "test": "TestFirstOutputPnet"
+    },
+    {
+      "feature": "p-net, first output 12s after the ApplicationReady (beyond-CMI): the device aborts the AR at the CM activity timeout (10 s), before any output frame",
+      "peer": "p-net",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnet:dev",
+      "outcome": "pass",
+      "detail": "running=true state=Running connects=2 aborts=1 lastError=controller: pnet-dut: profinet: application relationship aborted by the device: CF 81 FD 06 (RTA: abort: CM initiator activity timeout); ApplicationReady confirmed after 0.000 s; first output frame none, first input frame 0.008 s, first alarm frame of the device 9.999 s after the ApplicationReady (0 output, 1848 input frames); p-net events [connect prmend appready-confirmed abort closed connect prmend appready-confirmed release abort closed]",
+      "test": "TestFirstOutputPnet"
+    },
+    {
+      "feature": "pnio-rs, first output 1s after the ApplicationReady (4xDHT): the capture shows the delay",
+      "peer": "pnio-rs",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnio-rs:dev",
+      "outcome": "pass",
+      "detail": "running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 1.001 s, first input frame 0.014 s, first alarm frame of the device none after the ApplicationReady (376 output, 499 input frames); pnio-rs AR states [Data Idle (abort: ControllerRelease)]",
+      "test": "TestFirstOutputPnioRs"
+    },
+    {
+      "feature": "pnio-rs, first output 1s after the ApplicationReady (4xDHT): the AR survives",
+      "peer": "pnio-rs",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnio-rs:dev",
+      "outcome": "pass",
+      "detail": "running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 1.001 s, first input frame 0.014 s, first alarm frame of the device none after the ApplicationReady (376 output, 499 input frames); pnio-rs AR states [Data Idle (abort: ControllerRelease)]",
+      "test": "TestFirstOutputPnioRs"
+    },
+    {
+      "feature": "pnio-rs, first output 3s after the ApplicationReady (12xDHT-records): the capture shows the delay",
+      "peer": "pnio-rs",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnio-rs:dev",
+      "outcome": "pass",
+      "detail": "running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 3.009 s, first input frame 0.014 s, first alarm frame of the device none after the ApplicationReady (375 output, 750 input frames); pnio-rs AR states [Data Idle (abort: ControllerRelease)]",
+      "test": "TestFirstOutputPnioRs"
+    },
+    {
+      "feature": "pnio-rs, first output 3s after the ApplicationReady (12xDHT-records): the AR survives",
+      "peer": "pnio-rs",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnio-rs:dev",
+      "outcome": "pass",
+      "detail": "running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 3.009 s, first input frame 0.014 s, first alarm frame of the device none after the ApplicationReady (375 output, 750 input frames); pnio-rs AR states [Data Idle (abort: ControllerRelease)]",
+      "test": "TestFirstOutputPnioRs"
+    },
+    {
+      "feature": "pnio-rs, first output 3s after the ApplicationReady (12xDHT-records): the records read while the outputs are held back are answered",
+      "peer": "pnio-rs",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnio-rs:dev",
+      "outcome": "pass",
+      "detail": "[map[data:002000380100ffff504e494f2d53414d504c45202020202020202020504e494f2d37313039314520202020200001560001000000000000000101000e index:45040 op:read slot:0 subslot:1] map[data:002000380100ffff504e494f2d53414d504c45202020202020202020504e494f2d37313039314520202020200001560001000000000000000101000e index:45040 op:read slot:0 subslot:1] map[data:002000380100ffff504e494f2d53414d504c45202020202020202020504e494f2d37313039314520202020200001560001000000000000000101000e index:45040 op:read slot:0 subslot:1]]",
+      "test": "TestFirstOutputPnioRs"
+    },
+    {
+      "feature": "pnio-rs, first output 12s after the ApplicationReady (beyond-CMI): the capture shows the delay",
+      "peer": "pnio-rs",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnio-rs:dev",
+      "outcome": "pass",
+      "detail": "running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 12.009 s, first input frame 0.013 s, first alarm frame of the device none after the ApplicationReady (375 output, 1874 input frames); pnio-rs AR states [Data Idle (abort: ControllerRelease)]",
+      "test": "TestFirstOutputPnioRs"
+    },
+    {
+      "feature": "pnio-rs, first output 12s after the ApplicationReady (beyond-CMI): the AR survives",
+      "peer": "pnio-rs",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnio-rs:dev",
+      "outcome": "pass",
+      "detail": "running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 12.009 s, first input frame 0.013 s, first alarm frame of the device none after the ApplicationReady (375 output, 1874 input frames); pnio-rs AR states [Data Idle (abort: ControllerRelease)]",
+      "test": "TestFirstOutputPnioRs"
+    },
+    {
       "feature": "MRA: go-profinet (best priority) manages, mrp MRAs give way",
       "peer": "mrp",
       "peerRole": "MRP automatic managers (go-profinet: MRA)",
       "goRole": "MRA",
       "image": "profinet-interop-mrp:dev",
       "outcome": "pass",
-      "detail": "otfnode {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:2 LinkChanges:0 TestsReceived:848 Malformed:0}, n2 {Ring:PT_IDLE Role:MRC Flushes:-1 Probes:0 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]}, n3 {Ring:PT_IDLE Role:MRC Flushes:-1 Probes:0 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]}",
+      "detail": "otfnode {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:1 LinkChanges:0 TestsReceived:880 Malformed:0}, n2 {Ring:PT_IDLE Role:MRC Flushes:-1 Probes:0 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]}, n3 {Ring:PT_IDLE Role:MRC Flushes:-1 Probes:0 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]}",
       "test": "TestMRPAuto/mrp/go-profinet-best"
     },
     {
@@ -175,7 +305,7 @@
       "goRole": "-",
       "image": "profinet-interop-mrp:dev",
       "outcome": "pass",
-      "detail": "1159 frames map[mrp:1159], 0 undecoded, 1159 without a scapy dissector",
+      "detail": "1207 frames map[mrp:1207], 0 undecoded, 1207 without a scapy dissector",
       "test": "TestMRPAuto/mrp/go-profinet-best"
     },
     {
@@ -195,7 +325,7 @@
       "goRole": "-",
       "image": "profinet-interop-mrp:dev",
       "outcome": "pass",
-      "detail": "1159 frames map[PN-MRP:1159], 0 malformed, 0 warnings",
+      "detail": "1207 frames map[PN-MRP:1207], 0 malformed, 0 warnings",
       "test": "TestMRPAuto/mrp/go-profinet-best"
     },
     {
@@ -205,7 +335,7 @@
       "goRole": "MRA",
       "image": "profinet-interop-mrp:dev",
       "outcome": "pass",
-      "detail": "otfnode {State:PT_IDLE Acting:client Manager:0a:f9:75:16:9b:2b Open:false Blocked:[false false] TopologyChanges:0 LinkChanges:0 TestsReceived:666 Malformed:0}, n2 {Ring:CHK_RC Role:MRM Flushes:-1 Probes:0 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:blocked Oper:up}]}, n3 {Ring:PT_IDLE Role:MRC Flushes:-1 Probes:0 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]}",
+      "detail": "otfnode {State:PT_IDLE Acting:client Manager:ca:43:c8:28:63:ad Open:false Blocked:[false false] TopologyChanges:0 LinkChanges:0 TestsReceived:654 Malformed:0}, n2 {Ring:CHK_RC Role:MRM Flushes:-1 Probes:0 Ports:[{Name:ringA State:blocked Oper:up} {Name:ringB State:forwarding Oper:up}]}, n3 {Ring:PT_IDLE Role:MRC Flushes:-1 Probes:0 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]}",
       "test": "TestMRPAuto/mrp/peer-best"
     },
     {
@@ -235,7 +365,7 @@
       "goRole": "MRA",
       "image": "profinet-interop-mrp:dev",
       "outcome": "pass",
-      "detail": "acting changes 0 in 3 s of the settled ring, {State:PT_IDLE Acting:client Manager:0a:f9:75:16:9b:2b Open:false Blocked:[false false] TopologyChanges:0 LinkChanges:0 TestsReceived:2626 Malformed:0}",
+      "detail": "acting changes 0 in 3 s of the settled ring, {State:PT_IDLE Acting:client Manager:ca:43:c8:28:63:ad Open:false Blocked:[false false] TopologyChanges:0 LinkChanges:0 TestsReceived:2790 Malformed:0}",
       "test": "TestMRPAuto/mrp/peer-best"
     },
     {
@@ -245,7 +375,7 @@
       "goRole": "MRA",
       "image": "profinet-interop-mrp:dev",
       "outcome": "pass",
-      "detail": "otfnode {State:PRM_UP Acting:manager Manager: Open:true Blocked:[false false] TopologyChanges:4 LinkChanges:6 TestsReceived:2977 Malformed:0}, n3 {Ring:DE_IDLE Role:MRC Flushes:-1 Probes:200 Ports:[{Name:ringA State:forwarding Oper:down} {Name:ringB State:forwarding Oper:up}]}",
+      "detail": "otfnode {State:PRM_UP Acting:manager Manager: Open:true Blocked:[false false] TopologyChanges:0 LinkChanges:3 TestsReceived:3162 Malformed:0}, n3 {Ring:DE_IDLE Role:MRC Flushes:-1 Probes:200 Ports:[{Name:ringA State:blocked Oper:down} {Name:ringB State:forwarding Oper:up}]}",
       "test": "TestMRPAuto/mrp/peer-best"
     },
     {
@@ -265,7 +395,7 @@
       "goRole": "MRA",
       "image": "profinet-interop-mrp:dev",
       "outcome": "pass",
-      "detail": "otfnode {State:PT_IDLE Acting:client Manager:0a:f9:75:16:9b:2b Open:false Blocked:[false false] TopologyChanges:16 LinkChanges:6 TestsReceived:3403 Malformed:0}, n2 {Ring:CHK_RC Role:MRM Flushes:-1 Probes:200 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:blocked Oper:up}]}, n3 {Ring:PT_IDLE Role:MRC Flushes:-1 Probes:300 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]}",
+      "detail": "otfnode {State:PT_IDLE Acting:client Manager:ca:43:c8:28:63:ad Open:false Blocked:[false false] TopologyChanges:10 LinkChanges:3 TestsReceived:3614 Malformed:0}, n2 {Ring:CHK_RC Role:MRM Flushes:-1 Probes:200 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:blocked Oper:up}]}, n3 {Ring:PT_IDLE Role:MRC Flushes:-1 Probes:300 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]}",
       "test": "TestMRPAuto/mrp/peer-best"
     },
     {
@@ -285,7 +415,7 @@
       "goRole": "MRA",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "otfnode {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:1 LinkChanges:0 TestsReceived:32 Malformed:0}, n2 {Ring:PT_IDLE Role:MRC Flushes:2 Probes:0 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]}, n3 {Ring:CHK_RO Role:MRM Flushes:2 Probes:0 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]}",
+      "detail": "otfnode {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:1 LinkChanges:0 TestsReceived:30 Malformed:0}, n2 {Ring:PT_IDLE Role:MRC Flushes:2 Probes:0 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]}, n3 {Ring:PT_IDLE Role:MRC Flushes:2 Probes:0 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]}",
       "test": "TestMRPAuto/umrp/go-profinet-best"
     },
     {
@@ -325,7 +455,7 @@
       "goRole": "MRA",
       "image": "profinet-interop-umrp:dev",
       "outcome": "peer-deviation",
-      "detail": "18 role changes on n2 in 3 s of a settled ring: umrp's MRC test monitor ignores the tests of the manager it gave way to (state_machine.c, mrp_mra_recv_ring_test) and reclaims the role after TSTNRmax intervals; seen with a umrp manager too",
+      "detail": "2 role changes on n2 in 3 s of a settled ring: umrp's MRC test monitor ignores the tests of the manager it gave way to (state_machine.c, mrp_mra_recv_ring_test) and reclaims the role after TSTNRmax intervals; seen with a umrp manager too",
       "test": "TestMRPAuto/umrp/go-profinet-best"
     },
     {
@@ -335,7 +465,7 @@
       "goRole": "-",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "155 frames map[mrp:155], 0 undecoded, 155 without a scapy dissector",
+      "detail": "175 frames map[mrp:175], 0 undecoded, 175 without a scapy dissector",
       "test": "TestMRPAuto/umrp/go-profinet-best"
     },
     {
@@ -355,7 +485,7 @@
       "goRole": "-",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "155 frames map[PN-MRP:155], 0 malformed, 0 warnings",
+      "detail": "175 frames map[PN-MRP:175], 0 malformed, 0 warnings",
       "test": "TestMRPAuto/umrp/go-profinet-best"
     },
     {
@@ -365,7 +495,7 @@
       "goRole": "MRA",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "otfnode {State:PT_IDLE Acting:client Manager:7a:7a:5f:76:d7:a2 Open:false Blocked:[false false] TopologyChanges:2 LinkChanges:1 TestsReceived:6 Malformed:0}, n2 {Ring:CHK_RC Role:MRM Flushes:4 Probes:0 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:blocked Oper:up}]}, n3 {Ring:PT_IDLE Role:MRC Flushes:6 Probes:0 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]}",
+      "detail": "otfnode {State:PT_IDLE Acting:client Manager:56:03:b1:f8:8d:3b Open:false Blocked:[false false] TopologyChanges:2 LinkChanges:1 TestsReceived:7 Malformed:0}, n2 {Ring:CHK_RC Role:MRM Flushes:4 Probes:0 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:blocked Oper:up}]}, n3 {Ring:PT_IDLE Role:MRC Flushes:6 Probes:0 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]}",
       "test": "TestMRPAuto/umrp/peer-best"
     },
     {
@@ -395,7 +525,7 @@
       "goRole": "MRA",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "acting changes 0 in 3 s of the settled ring, {State:PT_IDLE Acting:client Manager:7a:7a:5f:76:d7:a2 Open:false Blocked:[false false] TopologyChanges:6 LinkChanges:1 TestsReceived:201 Malformed:0}",
+      "detail": "acting changes 0 in 3 s of the settled ring, {State:PT_IDLE Acting:client Manager:56:03:b1:f8:8d:3b Open:false Blocked:[false false] TopologyChanges:6 LinkChanges:1 TestsReceived:168 Malformed:0}",
       "test": "TestMRPAuto/umrp/peer-best"
     },
     {
@@ -405,7 +535,7 @@
       "goRole": "MRA",
       "image": "profinet-interop-umrp:dev",
       "outcome": "peer-deviation",
-      "detail": "14 role changes on n3 in 3 s of a settled ring: umrp's MRC test monitor ignores the tests of the manager it gave way to (state_machine.c, mrp_mra_recv_ring_test) and reclaims the role after TSTNRmax intervals; seen with a umrp manager too",
+      "detail": "26 role changes on n3 in 3 s of a settled ring: umrp's MRC test monitor ignores the tests of the manager it gave way to (state_machine.c, mrp_mra_recv_ring_test) and reclaims the role after TSTNRmax intervals; seen with a umrp manager too",
       "test": "TestMRPAuto/umrp/peer-best"
     },
     {
@@ -415,7 +545,7 @@
       "goRole": "MRA",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "otfnode {State:PRM_UP Acting:manager Manager: Open:true Blocked:[false false] TopologyChanges:10 LinkChanges:2 TestsReceived:218 Malformed:0}, n3 {Ring:DE_IDLE Role:MRC Flushes:8 Probes:200 Ports:[{Name:ringA State:blocked Oper:down} {Name:ringB State:forwarding Oper:up}]}",
+      "detail": "otfnode {State:PRM_UP Acting:manager Manager: Open:true Blocked:[false false] TopologyChanges:10 LinkChanges:2 TestsReceived:211 Malformed:0}, n3 {Ring:DE_IDLE Role:MRC Flushes:8 Probes:200 Ports:[{Name:ringA State:blocked Oper:down} {Name:ringB State:forwarding Oper:up}]}",
       "test": "TestMRPAuto/umrp/peer-best"
     },
     {
@@ -435,7 +565,7 @@
       "goRole": "MRA",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "otfnode {State:PT_IDLE Acting:client Manager:7a:7a:5f:76:d7:a2 Open:false Blocked:[false false] TopologyChanges:12 LinkChanges:6 TestsReceived:233 Malformed:0}, n2 {Ring:CHK_RC Role:MRM Flushes:6 Probes:200 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:blocked Oper:up}]}, n3 {Ring:PT_IDLE Role:MRC Flushes:10 Probes:300 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]}",
+      "detail": "otfnode {State:PT_IDLE Acting:client Manager:56:03:b1:f8:8d:3b Open:false Blocked:[false false] TopologyChanges:12 LinkChanges:6 TestsReceived:222 Malformed:0}, n2 {Ring:CHK_RC Role:MRM Flushes:6 Probes:200 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:blocked Oper:up}]}, n3 {Ring:CHK_RO Role:MRM Flushes:10 Probes:300 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]}",
       "test": "TestMRPAuto/umrp/peer-best"
     },
     {
@@ -455,7 +585,7 @@
       "goRole": "MRP client",
       "image": "profinet-interop-mrp:dev",
       "outcome": "pass",
-      "detail": "n2 {Ring:CHK_RC Role:MRM Flushes:-1 Probes:0 Ports:[{Name:ringA State:blocked Oper:up} {Name:ringB State:forwarding Oper:up}]}, otfnode {State:PT_IDLE Acting:client Manager: Open:false Blocked:[false false] TopologyChanges:10 LinkChanges:1 TestsReceived:1288 Malformed:0}",
+      "detail": "n2 {Ring:CHK_RC Role:MRM Flushes:-1 Probes:0 Ports:[{Name:ringA State:blocked Oper:up} {Name:ringB State:forwarding Oper:up}]}, otfnode {State:PT_IDLE Acting:client Manager: Open:false Blocked:[false false] TopologyChanges:8 LinkChanges:1 TestsReceived:2573 Malformed:0}",
       "test": "TestMRPOtfClient/mrp"
     },
     {
@@ -465,7 +595,7 @@
       "goRole": "MRP client",
       "image": "profinet-interop-mrp:dev",
       "outcome": "pass",
-      "detail": "{State:PT_IDLE Acting:client Manager: Open:false Blocked:[false false] TopologyChanges:10 LinkChanges:1 TestsReceived:1288 Malformed:0}",
+      "detail": "{State:PT_IDLE Acting:client Manager: Open:false Blocked:[false false] TopologyChanges:8 LinkChanges:1 TestsReceived:2645 Malformed:0}",
       "test": "TestMRPOtfClient/mrp"
     },
     {
@@ -485,7 +615,7 @@
       "goRole": "MRP client",
       "image": "profinet-interop-mrp:dev",
       "outcome": "pass",
-      "detail": "n2 {Ring:CHK_RO Role:MRM Flushes:-1 Probes:4976 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]}",
+      "detail": "n2 {Ring:CHK_RO Role:MRM Flushes:-1 Probes:7187 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]}",
       "test": "TestMRPOtfClient/mrp"
     },
     {
@@ -505,7 +635,7 @@
       "goRole": "MRP client",
       "image": "profinet-interop-mrp:dev",
       "outcome": "pass",
-      "detail": "topology changes 10 \u2192 11",
+      "detail": "topology changes 8 \u2192 19",
       "test": "TestMRPOtfClient/mrp"
     },
     {
@@ -515,7 +645,7 @@
       "goRole": "MRP client",
       "image": "profinet-interop-mrp:dev",
       "outcome": "pass",
-      "detail": "9 ms without traffic at the far client (6 of 4882 probes lost); a measurement, not a conformance claim",
+      "detail": "4 ms without traffic at the far client (2 of 7089 probes lost); a measurement, not a conformance claim",
       "test": "TestMRPOtfClient/mrp"
     },
     {
@@ -535,7 +665,7 @@
       "goRole": "MRP client",
       "image": "profinet-interop-mrp:dev",
       "outcome": "pass",
-      "detail": "n2 {Ring:CHK_RC Role:MRM Flushes:-1 Probes:5076 Ports:[{Name:ringA State:blocked Oper:up} {Name:ringB State:forwarding Oper:up}]}",
+      "detail": "n2 {Ring:CHK_RC Role:MRM Flushes:-1 Probes:7287 Ports:[{Name:ringA State:blocked Oper:up} {Name:ringB State:forwarding Oper:up}]}",
       "test": "TestMRPOtfClient/mrp"
     },
     {
@@ -555,7 +685,7 @@
       "goRole": "-",
       "image": "profinet-interop-mrp:dev",
       "outcome": "pass",
-      "detail": "5482 frames map[mrp:5482], 0 undecoded, 5482 without a scapy dissector",
+      "detail": "10892 frames map[mrp:10892], 0 undecoded, 10892 without a scapy dissector",
       "test": "TestMRPOtfClient/mrp"
     },
     {
@@ -575,7 +705,7 @@
       "goRole": "-",
       "image": "profinet-interop-mrp:dev",
       "outcome": "pass",
-      "detail": "5482 frames map[PN-MRP:5482], 0 malformed, 0 warnings",
+      "detail": "10892 frames map[PN-MRP:10892], 0 malformed, 0 warnings",
       "test": "TestMRPOtfClient/mrp"
     },
     {
@@ -585,7 +715,7 @@
       "goRole": "MRP client",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "n2 {Ring:CHK_RC Role:MRM Flushes:2 Probes:0 Ports:[{Name:ringA State:blocked Oper:up} {Name:ringB State:forwarding Oper:up}]}, otfnode {State:PT_IDLE Acting:client Manager: Open:false Blocked:[false false] TopologyChanges:6 LinkChanges:1 TestsReceived:98 Malformed:0}",
+      "detail": "n2 {Ring:CHK_RC Role:MRM Flushes:2 Probes:0 Ports:[{Name:ringA State:blocked Oper:up} {Name:ringB State:forwarding Oper:up}]}, otfnode {State:PT_IDLE Acting:client Manager: Open:false Blocked:[false false] TopologyChanges:7 LinkChanges:1 TestsReceived:98 Malformed:0}",
       "test": "TestMRPOtfClient/umrp"
     },
     {
@@ -595,7 +725,7 @@
       "goRole": "MRP client",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "{State:PT_IDLE Acting:client Manager: Open:false Blocked:[false false] TopologyChanges:6 LinkChanges:1 TestsReceived:98 Malformed:0}",
+      "detail": "{State:PT_IDLE Acting:client Manager: Open:false Blocked:[false false] TopologyChanges:7 LinkChanges:1 TestsReceived:98 Malformed:0}",
       "test": "TestMRPOtfClient/umrp"
     },
     {
@@ -615,7 +745,7 @@
       "goRole": "MRP client",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "n2 {Ring:CHK_RO Role:MRM Flushes:3 Probes:2435 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]}",
+      "detail": "n2 {Ring:CHK_RO Role:MRM Flushes:3 Probes:2413 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]}",
       "test": "TestMRPOtfClient/umrp"
     },
     {
@@ -635,7 +765,7 @@
       "goRole": "MRP client",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "topology changes 6 \u2192 7",
+      "detail": "topology changes 7 \u2192 8",
       "test": "TestMRPOtfClient/umrp"
     },
     {
@@ -645,7 +775,7 @@
       "goRole": "MRP client",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "11 ms without traffic at the far client (10 of 2345 probes lost); a measurement, not a conformance claim",
+      "detail": "7 ms without traffic at the far client (7 of 2320 probes lost); a measurement, not a conformance claim",
       "test": "TestMRPOtfClient/umrp"
     },
     {
@@ -665,7 +795,7 @@
       "goRole": "MRP client",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "n2 {Ring:CHK_RC Role:MRM Flushes:8 Probes:2535 Ports:[{Name:ringA State:blocked Oper:up} {Name:ringB State:forwarding Oper:up}]}",
+      "detail": "n2 {Ring:CHK_RC Role:MRM Flushes:8 Probes:2513 Ports:[{Name:ringA State:blocked Oper:up} {Name:ringB State:forwarding Oper:up}]}",
       "test": "TestMRPOtfClient/umrp"
     },
     {
@@ -685,7 +815,7 @@
       "goRole": "-",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "445 frames map[mrp:445], 0 undecoded, 445 without a scapy dissector",
+      "detail": "491 frames map[mrp:491], 0 undecoded, 491 without a scapy dissector",
       "test": "TestMRPOtfClient/umrp"
     },
     {
@@ -705,7 +835,7 @@
       "goRole": "-",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "445 frames map[PN-MRP:445], 0 malformed, 0 warnings",
+      "detail": "491 frames map[PN-MRP:491], 0 malformed, 0 warnings",
       "test": "TestMRPOtfClient/umrp"
     },
     {
@@ -715,7 +845,7 @@
       "goRole": "MRP manager",
       "image": "profinet-interop-mrp:dev",
       "outcome": "pass",
-      "detail": "otfnode {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:1 LinkChanges:0 TestsReceived:2776 Malformed:0}, n2 PT_IDLE, n3 PT_IDLE",
+      "detail": "otfnode {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:1 LinkChanges:0 TestsReceived:3016 Malformed:0}, n2 PT_IDLE, n3 PT_IDLE",
       "test": "TestMRPOtfManager/mrp"
     },
     {
@@ -725,7 +855,7 @@
       "goRole": "MRP manager",
       "image": "profinet-interop-mrp:dev",
       "outcome": "pass",
-      "detail": "{State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:1 LinkChanges:0 TestsReceived:2776 Malformed:0}",
+      "detail": "{State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:1 LinkChanges:0 TestsReceived:3016 Malformed:0}",
       "test": "TestMRPOtfManager/mrp"
     },
     {
@@ -745,7 +875,7 @@
       "goRole": "MRP manager",
       "image": "profinet-interop-mrp:dev",
       "outcome": "pass",
-      "detail": "{State:CHK_RO Acting:manager Manager: Open:true Blocked:[false false] TopologyChanges:2 LinkChanges:4 TestsReceived:7566 Malformed:0}",
+      "detail": "{State:CHK_RO Acting:manager Manager: Open:true Blocked:[false false] TopologyChanges:2 LinkChanges:4 TestsReceived:8304 Malformed:0}",
       "test": "TestMRPOtfManager/mrp"
     },
     {
@@ -765,7 +895,7 @@
       "goRole": "MRP manager",
       "image": "profinet-interop-mrp:dev",
       "outcome": "pass",
-      "detail": "22 ms without traffic at the far client (11 of 7213 probes lost); a measurement, not a conformance claim",
+      "detail": "24 ms without traffic at the far client (12 of 7481 probes lost); a measurement, not a conformance claim",
       "test": "TestMRPOtfManager/mrp"
     },
     {
@@ -785,7 +915,7 @@
       "goRole": "MRP manager",
       "image": "profinet-interop-mrp:dev",
       "outcome": "pass",
-      "detail": "{State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:3 LinkChanges:14 TestsReceived:7912 Malformed:0}",
+      "detail": "{State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:3 LinkChanges:14 TestsReceived:8693 Malformed:0}",
       "test": "TestMRPOtfManager/mrp"
     },
     {
@@ -805,7 +935,7 @@
       "goRole": "-",
       "image": "profinet-interop-mrp:dev",
       "outcome": "pass",
-      "detail": "11276 frames map[mrp:11276], 0 undecoded, 11276 without a scapy dissector",
+      "detail": "11886 frames map[mrp:11886], 0 undecoded, 11886 without a scapy dissector",
       "test": "TestMRPOtfManager/mrp"
     },
     {
@@ -825,7 +955,7 @@
       "goRole": "-",
       "image": "profinet-interop-mrp:dev",
       "outcome": "pass",
-      "detail": "11276 frames map[PN-MRP:11276], 0 malformed, 0 warnings",
+      "detail": "11886 frames map[PN-MRP:11886], 0 malformed, 0 warnings",
       "test": "TestMRPOtfManager/mrp"
     },
     {
@@ -835,7 +965,7 @@
       "goRole": "MRP manager",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "otfnode {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:2 LinkChanges:4 TestsReceived:90 Malformed:0}, n2 PT_IDLE, n3 PT_IDLE",
+      "detail": "otfnode {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:2 LinkChanges:1 TestsReceived:96 Malformed:0}, n2 PT_IDLE, n3 PT_IDLE",
       "test": "TestMRPOtfManager/umrp"
     },
     {
@@ -845,7 +975,7 @@
       "goRole": "MRP manager",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "{State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:2 LinkChanges:4 TestsReceived:90 Malformed:0}",
+      "detail": "{State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:2 LinkChanges:1 TestsReceived:96 Malformed:0}",
       "test": "TestMRPOtfManager/umrp"
     },
     {
@@ -865,7 +995,7 @@
       "goRole": "MRP manager",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "{State:CHK_RO Acting:manager Manager: Open:true Blocked:[false false] TopologyChanges:3 LinkChanges:6 TestsReceived:268 Malformed:0}",
+      "detail": "{State:CHK_RO Acting:manager Manager: Open:true Blocked:[false false] TopologyChanges:3 LinkChanges:3 TestsReceived:264 Malformed:0}",
       "test": "TestMRPOtfManager/umrp"
     },
     {
@@ -875,7 +1005,7 @@
       "goRole": "MRP manager",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "flushes 5 \u2192 8",
+      "detail": "flushes 7 \u2192 10",
       "test": "TestMRPOtfManager/umrp"
     },
     {
@@ -885,7 +1015,7 @@
       "goRole": "MRP manager",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "4 ms without traffic at the far client (4 of 2360 probes lost); a measurement, not a conformance claim",
+      "detail": "4 ms without traffic at the far client (4 of 2317 probes lost); a measurement, not a conformance claim",
       "test": "TestMRPOtfManager/umrp"
     },
     {
@@ -905,7 +1035,7 @@
       "goRole": "MRP manager",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "{State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:4 LinkChanges:8 TestsReceived:269 Malformed:0}",
+      "detail": "{State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:4 LinkChanges:5 TestsReceived:266 Malformed:0}",
       "test": "TestMRPOtfManager/umrp"
     },
     {
@@ -925,7 +1055,7 @@
       "goRole": "-",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "422 frames map[mrp:422], 0 undecoded, 422 without a scapy dissector",
+      "detail": "483 frames map[mrp:483], 0 undecoded, 483 without a scapy dissector",
       "test": "TestMRPOtfManager/umrp"
     },
     {
@@ -945,7 +1075,7 @@
       "goRole": "-",
       "image": "profinet-interop-umrp:dev",
       "outcome": "pass",
-      "detail": "422 frames map[PN-MRP:422], 0 malformed, 0 warnings",
+      "detail": "483 frames map[PN-MRP:483], 0 malformed, 0 warnings",
       "test": "TestMRPOtfManager/umrp"
     },
     {
@@ -1035,7 +1165,7 @@
       "goRole": "SNMP agent of the IO-Device",
       "image": "profinet-interop-netsnmp:dev",
       "outcome": "pass",
-      "detail": "{Exit:1 VarBinds:[] ErrorStatus: FailedObject: Timeout:true OK:false Stderr:Created directory: /var/lib/snmp/cert_indexes\nTimeout: No Response from udp:10.108.14.2:161.}",
+      "detail": "{Exit:1 VarBinds:[] ErrorStatus: FailedObject: Timeout:true OK:false Stderr:Created directory: /var/lib/snmp/cert_indexes\nTimeout: No Response from udp:10.127.16.2:161.}",
       "test": "TestNetSNMPErrors"
     },
     {
@@ -1075,7 +1205,7 @@
       "goRole": "SNMP agent of the IO-Device",
       "image": "profinet-interop-netsnmp:dev",
       "outcome": "pass",
-      "detail": "221 answers to 3000 requests sent in 0.022 s (limit 322)",
+      "detail": "210 answers to 3000 requests sent in 0.011 s (limit 311)",
       "test": "TestNetSNMPFlood"
     },
     {
@@ -1125,7 +1255,7 @@
       "goRole": "SNMP agent of the IO-Device",
       "image": "profinet-interop-netsnmp:dev",
       "outcome": "pass",
-      "detail": "[{OID:1.0.8802.1.1.2.1.4.1.1.9.1.1.2 Type:Hex-STRING Value:6E 62 32  Hex:6e6232} {OID:1.0.8802.1.1.2.1.4.1.1.9.1133.1.2 Type:noSuchInstance Value: Hex:}]",
+      "detail": "[{OID:1.0.8802.1.1.2.1.4.1.1.9.1.1.2 Type:Hex-STRING Value:6E 62 32  Hex:6e6232} {OID:1.0.8802.1.1.2.1.4.1.1.9.1101.1.2 Type:noSuchInstance Value: Hex:}]",
       "test": "TestNetSNMPLLDP"
     },
     {
@@ -1185,7 +1315,7 @@
       "goRole": "SNMP agent of the IO-Device",
       "image": "profinet-interop-netsnmp:dev",
       "outcome": "pass",
-      "detail": "[{OID:1.3.6.1.2.1.1.1.0 Type:Hex-STRING Value:67 6F 2D 70 72 6F 66 69 6E 65 74 20 69 6E 74 65  72 6F 70 20 64 65 76 69 63 65 Hex:676f2d70726f66696e657420696e7465726f7020646576696365} {OID:1.3.6.1.2.1.1.2.0 Type:OID Value:.0.0 Hex:} {OID:1.3.6.1.2.1.1.3.0 Type:Timeticks Value:152 Hex:} {OID:1.3.6.1.2.1.1.5.0 Type:Hex-STRING Value:64 75 74  Hex:647574}]",
+      "detail": "[{OID:1.3.6.1.2.1.1.1.0 Type:Hex-STRING Value:67 6F 2D 70 72 6F 66 69 6E 65 74 20 69 6E 74 65  72 6F 70 20 64 65 76 69 63 65 Hex:676f2d70726f66696e657420696e7465726f7020646576696365} {OID:1.3.6.1.2.1.1.2.0 Type:OID Value:.0.0 Hex:} {OID:1.3.6.1.2.1.1.3.0 Type:Timeticks Value:139 Hex:} {OID:1.3.6.1.2.1.1.5.0 Type:Hex-STRING Value:64 75 74  Hex:647574}]",
       "test": "TestNetSNMPRead"
     },
     {
@@ -1225,7 +1355,7 @@
       "goRole": "SNMP agent of the IO-Device",
       "image": "profinet-interop-netsnmp:dev",
       "outcome": "pass",
-      "detail": "[{OID:1.3.6.1.2.1.2.1.0 Type:INTEGER Value:1 Hex:} {OID:1.3.6.1.2.1.2.2.1.6.1 Type:Hex-STRING Value:02 42 0A 5D 0D 02  Hex:02420a5d0d02} {OID:1.3.6.1.2.1.2.2.1.3.1 Type:INTEGER Value:6 Hex:}]",
+      "detail": "[{OID:1.3.6.1.2.1.2.1.0 Type:INTEGER Value:1 Hex:} {OID:1.3.6.1.2.1.2.2.1.6.1 Type:Hex-STRING Value:02 42 0A 65 0F 02  Hex:02420a650f02} {OID:1.3.6.1.2.1.2.2.1.3.1 Type:INTEGER Value:6 Hex:}]",
       "test": "TestNetSNMPRead"
     },
     {
@@ -1265,7 +1395,7 @@
       "goRole": "-",
       "image": "profinet-interop-netsnmp:dev",
       "outcome": "pass",
-      "detail": "143 frames map[ARP:29 IP:1 IPv6:9 udp:104], 0 undecoded, 0 without a scapy dissector",
+      "detail": "236 frames map[ARP:38 IP:1 IPv6:9 udp:188], 0 undecoded, 0 without a scapy dissector",
       "test": "TestNetSNMPRead"
     },
     {
@@ -1275,7 +1405,7 @@
       "goRole": "-",
       "image": "profinet-interop-netsnmp:dev",
       "outcome": "pass",
-      "detail": "143 frames map[ARP:29 ICMPv6:9 IGMPv3:1 SNMP:104], 0 malformed, 0 warnings",
+      "detail": "236 frames map[ARP:38 ICMPv6:9 IGMPv3:1 SNMP:188], 0 malformed, 0 warnings",
       "test": "TestNetSNMPRead"
     },
     {
@@ -1295,7 +1425,7 @@
       "goRole": "-",
       "image": "profinet-interop-tshark:dev",
       "outcome": "pass",
-      "detail": "14 frames map[ARP:3 IP:1 IPv6:7 dcp:3], 0 undecoded, 0 without a scapy dissector",
+      "detail": "16 frames map[ARP:4 IPv6:9 dcp:3], 0 undecoded, 0 without a scapy dissector",
       "test": "TestOtfHelloDecoders"
     },
     {
@@ -1305,7 +1435,7 @@
       "goRole": "-",
       "image": "profinet-interop-tshark:dev",
       "outcome": "pass",
-      "detail": "14 frames map[ARP:3 ICMPv6:7 IGMPv3:1 PN-DCP:3], 0 malformed, 0 warnings",
+      "detail": "16 frames map[ARP:4 ICMPv6:9 PN-DCP:3], 0 malformed, 0 warnings",
       "test": "TestOtfHelloDecoders"
     },
     {
@@ -1465,7 +1595,7 @@
       "goRole": "-",
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
-      "detail": "1016 frames map[ARP:7 IP:1 IPv6:8 Raw:1 dcp:3 rt:966 udp:30], 0 undecoded, 0 without a scapy dissector",
+      "detail": "1056 frames map[ARP:7 IP:1 IPv6:9 Raw:1 alarm:1 dcp:3 rt:1002 udp:32], 0 undecoded, 0 without a scapy dissector",
       "test": "TestPnetAPI"
     },
     {
@@ -1475,7 +1605,7 @@
       "goRole": "-",
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
-      "detail": "1016 frames map[ARP:7 ICMPv6:8 IGMPv3:1 LLDP:1 PN-DCP:3 PNIO-CM:30 PNIO_PS:966], 0 malformed, 0 warnings",
+      "detail": "1056 frames map[ARP:7 ICMPv6:9 IGMPv3:1 LLDP:1 PN-DCP:3 PNIO-AL:1 PNIO-CM:32 PNIO_PS:1002], 0 malformed, 0 warnings",
       "test": "TestPnetAPI"
     },
     {
@@ -1485,7 +1615,7 @@
       "goRole": "IO-Controller",
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
-      "detail": "[{Frame:14 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:15 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:20 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:21 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:22 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:23 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:24 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:25 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]}]",
+      "detail": "[{Frame:15 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:16 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:21 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:22 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:23 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:24 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:25 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:26 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]}]",
       "test": "TestPnetAPI"
     },
     {
@@ -1495,7 +1625,7 @@
       "goRole": "IO-Controller",
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
-      "detail": "map[0x00000000 0x8001:true 0x00000000 0xc001:true 0x00004e01 0x8001:true 0x00004e01 0xc001:true] [{Frame:32 Fields:map[pn_io.api:[0x00004e01] pn_io.index:[0xc001]]} {Frame:35 Fields:map[pn_io.api:[0x00004e01] pn_io.index:[0x8001]]} {Frame:38 Fields:map[pn_io.api:[0x00000000] pn_io.index:[0xc001]]} {Frame:40 Fields:map[pn_io.api:[0x00000000] pn_io.index:[0x8001]]}]",
+      "detail": "map[0x00000000 0x8001:true 0x00000000 0xc001:true 0x00004e01 0x8001:true 0x00004e01 0xc001:true] [{Frame:33 Fields:map[pn_io.api:[0x00004e01] pn_io.index:[0xc001]]} {Frame:36 Fields:map[pn_io.api:[0x00004e01] pn_io.index:[0x8001]]} {Frame:39 Fields:map[pn_io.api:[0x00000000] pn_io.index:[0xc001]]} {Frame:41 Fields:map[pn_io.api:[0x00000000] pn_io.index:[0x8001]]}]",
       "test": "TestPnetAPI"
     },
     {
@@ -1505,7 +1635,7 @@
       "goRole": "IO-Controller",
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
-      "detail": "[{Frame:11 Fields:map[pn_io.api:[0x00000000 0x00004e01 0x00004e01 0x00000000 0x00000000 0x00004e01 0x00000000]]}]",
+      "detail": "[{Frame:12 Fields:map[pn_io.api:[0x00000000 0x00004e01 0x00004e01 0x00000000 0x00000000 0x00004e01 0x00000000]]}]",
       "test": "TestPnetAPI"
     },
     {
@@ -1645,7 +1775,7 @@
       "goRole": "IO-Controller",
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
-      "detail": "[{Slot:0 Subslot:32769 OwnPortID:port-001 Peers:[] MAUType:0 DomainBoundary:0 MulticastBoundary:0 LinkState:1 MediaType:3}] <nil> map[data:0400005001000000000000000000800002400020010008706e65742d6475740002420a6b1d0a00000a6b1d0affffff000a6b1d010251001c01000000000012ef0000111a0000000100000000000000000000000004000058010000000000000000008001020f0028010000000000800108706f72742d30303100000000000000000000000000000000010000000000030251001c01000000000012ef0000111a00000001000000000000000000000000 index:63553 op:read slot:0 subslot:1]",
+      "detail": "[{Slot:0 Subslot:32769 OwnPortID:port-001 Peers:[] MAUType:0 DomainBoundary:0 MulticastBoundary:0 LinkState:1 MediaType:3}] <nil> map[data:0400005001000000000000000000800002400020010008706e65742d6475740002420a7f200a00000a7f200affffff000a7f20010251001c010000000000135d0000111a0000000100000000000000000000000004000058010000000000000000008001020f0028010000000000800108706f72742d30303100000000000000000000000000000000010000000000030251001c010000000000135d0000111a00000001000000000000000000000000 index:63553 op:read slot:0 subslot:1]",
       "test": "TestPnetController"
     },
     {
@@ -1696,6 +1826,16 @@
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
       "detail": "[0] <nil> map[data:001a00080100000100000000 index:63521 op:read slot:0 subslot:1]",
+      "test": "TestPnetController"
+    },
+    {
+      "feature": "RecordOutputDataObjectElement (0x8029) of p-net decoded: 8 octets of output data and a SubstituteValue block (mode zero)",
+      "peer": "p-net",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnet:dev",
+      "outcome": "pass",
+      "detail": "{SubstituteActive:0 IOCS:[128] Data:[17 34 51 68 85 102 119 136] IOPS:[128] Substitute:0x2e0e67a3e230} &{Mode:zero IOCS:[128] Data:[17 34 51 68 85 102 119 136] IOPS:[128]} <nil> map[data:001600240100000001010008801122334455667788800014000e0100000080112233445566778880 index:32809 op:read slot:2 subslot:1]",
       "test": "TestPnetController"
     },
     {
@@ -1825,7 +1965,7 @@
       "goRole": "-",
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
-      "detail": "1024 frames map[ARP:7 IP:1 IPv6:8 Raw:1 dcp:3 rt:962 udp:42], 0 undecoded, 0 without a scapy dissector",
+      "detail": "1071 frames map[ARP:7 IP:1 IPv6:7 Raw:1 alarm:2 dcp:3 rt:1004 udp:46], 0 undecoded, 0 without a scapy dissector",
       "test": "TestPnetController"
     },
     {
@@ -1835,7 +1975,7 @@
       "goRole": "-",
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
-      "detail": "1024 frames map[ARP:7 ICMPv6:8 IGMPv3:1 LLDP:1 PN-DCP:3 PNIO-CM:42 PNIO_PS:962], 0 malformed, 0 warnings",
+      "detail": "1071 frames map[ARP:7 ICMPv6:7 IGMPv3:1 LLDP:1 PN-DCP:3 PNIO-AL:2 PNIO-CM:46 PNIO_PS:1004], 0 malformed, 0 warnings",
       "test": "TestPnetController"
     },
     {
@@ -1845,7 +1985,7 @@
       "goRole": "IO-Controller",
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
-      "detail": "[map[deviceId:2 ip:map[Addr:10.90.34.10 Gateway:10.90.34.1 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:5a:22:0a nameOfStation:pnet-dut options:[258 257 513 514 515 516 517 518 1281 1282 1283 1285 1286 65535] role:1 typeOfStation:P-Net Sample Application vendorId:1171]]",
+      "detail": "[map[deviceId:2 ip:map[Addr:10.108.37.10 Gateway:10.108.37.1 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:6c:25:0a nameOfStation:pnet-dut options:[258 257 513 514 515 516 517 518 1281 1282 1283 1285 1286 65535] role:1 typeOfStation:P-Net Sample Application vendorId:1171]]",
       "test": "TestPnetDCP"
     },
     {
@@ -1855,7 +1995,7 @@
       "goRole": "IO-Controller",
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
-      "detail": "map[event:dcp identity:map[deviceId:2 ip:map[Addr:10.90.34.10 Gateway:10.90.34.1 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:5a:22:0a nameOfStation:pnet-dut role:1 typeOfStation:P-Net Sample Application vendorId:1171] op:get]",
+      "detail": "map[event:dcp identity:map[deviceId:2 ip:map[Addr:10.108.37.10 Gateway:10.108.37.1 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:6c:25:0a nameOfStation:pnet-dut role:1 typeOfStation:P-Net Sample Application vendorId:1171] op:get]",
       "test": "TestPnetDCP"
     },
     {
@@ -1875,7 +2015,7 @@
       "goRole": "IO-Controller",
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
-      "detail": "[map[deviceId:2 ip:map[Addr:10.90.34.10 Gateway:10.90.34.1 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:5a:22:0a nameOfStation:pnet-renamed options:[258 257 513 514 515 516 517 518 1281 1282 1283 1285 1286 65535] role:1 typeOfStation:P-Net Sample Application vendorId:1171]]",
+      "detail": "[map[deviceId:2 ip:map[Addr:10.108.37.10 Gateway:10.108.37.1 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:6c:25:0a nameOfStation:pnet-renamed options:[258 257 513 514 515 516 517 518 1281 1282 1283 1285 1286 65535] role:1 typeOfStation:P-Net Sample Application vendorId:1171]]",
       "test": "TestPnetDCP"
     },
     {
@@ -1925,7 +2065,7 @@
       "goRole": "IO-Controller",
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
-      "detail": "map[Addr:10.90.34.11 Gateway:0.0.0.0 Mask:255.255.255.0]",
+      "detail": "map[Addr:10.108.37.11 Gateway:0.0.0.0 Mask:255.255.255.0]",
       "test": "TestPnetDCP"
     },
     {
@@ -1945,7 +2085,7 @@
       "goRole": "IO-Controller",
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
-      "detail": "[map[deviceId:2 ip:map[Addr:0.0.0.0 Gateway:0.0.0.0 Mask:0.0.0.0] ipInfo:0 mac:02:42:0a:5a:22:0a nameOfStation: options:[258 257 513 514 515 516 517 518 1281 1282 1283 1285 1286 65535] role:1 typeOfStation:P-Net Sample Application vendorId:1171]]",
+      "detail": "[map[deviceId:2 ip:map[Addr:0.0.0.0 Gateway:0.0.0.0 Mask:0.0.0.0] ipInfo:0 mac:02:42:0a:6c:25:0a nameOfStation: options:[258 257 513 514 515 516 517 518 1281 1282 1283 1285 1286 65535] role:1 typeOfStation:P-Net Sample Application vendorId:1171]]",
       "test": "TestPnetDCP"
     },
     {
@@ -1965,7 +2105,7 @@
       "goRole": "IO-Controller",
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
-      "detail": "running true, stats map[Aborts:0 Alarms:0 Connects:1 Consumer:map[Expired:0 Failed:0 Invalid:0 LastCounter:64256 Malformed:0 Overrun:0 Received:250 Stale:0 WrongSource:0] Cycle:map[Cycles:250 MaxInterval:8.680472e+06 MaxLateness:1.01858e+06 MeanLateness:702169 MinInterval:7.138191e+06 Missed:0] Hellos:1 Notifications:map[Abandoned:0 Delivered:7 Dropped:0 Failed:0] Provider:map[FillFailed:0 FillOverrun:0 Running:0 SendErrors:0 SendFailed:0 SendOverrun:0 Sent:250]], 2.416727394s after p-net started",
+      "detail": "running true, stats map[Aborts:0 Alarms:0 Connects:1 Consumer:map[Expired:0 Failed:0 Invalid:0 LastCounter:64256 Malformed:0 Overrun:0 Received:250 Stale:0 WrongSource:0] Cycle:map[Cycles:250 MaxInterval:8.889551e+06 MaxLateness:1.077317e+06 MeanLateness:691176 MinInterval:7.084026e+06 Missed:0] Hellos:1 Notifications:map[Abandoned:0 Delivered:7 Dropped:0 Failed:0] Provider:map[FillFailed:0 FillOverrun:0 Running:0 SendErrors:0 SendFailed:0 SendOverrun:0 Sent:250]], 2.350279861s after p-net started",
       "test": "TestPnetHello"
     },
     {
@@ -1975,7 +2115,7 @@
       "goRole": "-",
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
-      "detail": "19 frames map[ARP:8 IP:1 IPv6:8 dcp:2], 0 undecoded, 0 without a scapy dissector",
+      "detail": "21 frames map[ARP:9 IP:1 IPv6:9 dcp:2], 0 undecoded, 0 without a scapy dissector",
       "test": "TestPnetHello"
     },
     {
@@ -1985,7 +2125,7 @@
       "goRole": "-",
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
-      "detail": "19 frames map[ARP:8 ICMPv6:8 IGMPv3:1 PN-DCP:2], 0 malformed, 0 warnings",
+      "detail": "21 frames map[ARP:9 ICMPv6:9 IGMPv3:1 PN-DCP:2], 0 malformed, 0 warnings",
       "test": "TestPnetHello"
     },
     {
@@ -1995,7 +2135,7 @@
       "goRole": "IO-Controller",
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
-      "detail": "map[alias:port-001.pnet-dut chassis:P-Net Sample Application  12345 Abcdefghijk    007                  3 V  0  2  0 chassisMac:02:42:0a:6b:23:0a mac:02:42:0a:6b:23:0a port:port-001.pnet-dut portStatus:map[rtClass2:0 rtClass3:0] systemDescription: ttl:20]",
+      "detail": "map[alias:port-001.pnet-dut chassis:P-Net Sample Application  12345 Abcdefghijk    007                  3 V  0  2  0 chassisMac:02:42:0a:61:26:0a mac:02:42:0a:61:26:0a port:port-001.pnet-dut portStatus:map[rtClass2:0 rtClass3:0] systemDescription: ttl:20]",
       "test": "TestPnetLLDP"
     },
     {
@@ -2005,7 +2145,7 @@
       "goRole": "IO-Controller",
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
-      "detail": "map[alias:port-001.pnet-dut chassis:P-Net Sample Application  12345 Abcdefghijk    007                  3 V  0  2  0 chassisMac:02:42:0a:6b:23:0a mac:02:42:0a:6b:23:0a port:port-001.pnet-dut portStatus:map[rtClass2:0 rtClass3:0] systemDescription: ttl:20]",
+      "detail": "map[alias:port-001.pnet-dut chassis:P-Net Sample Application  12345 Abcdefghijk    007                  3 V  0  2  0 chassisMac:02:42:0a:61:26:0a mac:02:42:0a:61:26:0a port:port-001.pnet-dut portStatus:map[rtClass2:0 rtClass3:0] systemDescription: ttl:20]",
       "test": "TestPnetLLDP"
     },
     {
@@ -2015,7 +2155,7 @@
       "goRole": "IO-Controller",
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
-      "detail": "[map[alias:port-001.pnet-dut chassis:P-Net Sample Application  12345 Abcdefghijk    007                  3 V  0  2  0 chassisMac:02:42:0a:6b:23:0a mac:02:42:0a:6b:23:0a port:port-001.pnet-dut portStatus:map[rtClass2:0 rtClass3:0] systemDescription: ttl:20]]",
+      "detail": "[map[alias:port-001.pnet-dut chassis:P-Net Sample Application  12345 Abcdefghijk    007                  3 V  0  2  0 chassisMac:02:42:0a:61:26:0a mac:02:42:0a:61:26:0a port:port-001.pnet-dut portStatus:map[rtClass2:0 rtClass3:0] systemDescription: ttl:20]]",
       "test": "TestPnetLLDP"
     },
     {
@@ -2195,7 +2335,7 @@
       "goRole": "-",
       "image": "profinet-interop-pnet-profile:dev",
       "outcome": "pass",
-      "detail": "970 frames map[ARP:11 IP:1 IPv6:8 Raw:2 alarm:2 dcp:5 rt:903 udp:38], 0 undecoded, 0 without a scapy dissector",
+      "detail": "1072 frames map[ARP:12 IP:1 IPv6:9 Raw:2 alarm:2 dcp:5 rt:1001 udp:40], 0 undecoded, 0 without a scapy dissector",
       "test": "TestPnetProfile"
     },
     {
@@ -2205,7 +2345,7 @@
       "goRole": "-",
       "image": "profinet-interop-pnet-profile:dev",
       "outcome": "pass",
-      "detail": "970 frames map[ARP:11 ICMPv6:8 IGMPv3:1 LLDP:2 PN-DCP:5 PNIO-AL:2 PNIO-CM:38 PNIO_PS:903], 0 malformed, 0 warnings",
+      "detail": "1072 frames map[ARP:12 ICMPv6:9 IGMPv3:1 LLDP:2 PN-DCP:5 PNIO-AL:2 PNIO-CM:40 PNIO_PS:1001], 0 malformed, 0 warnings",
       "test": "TestPnetProfile"
     },
     {
@@ -2215,7 +2355,7 @@
       "goRole": "IO-Controller",
       "image": "profinet-interop-pnet-profile:dev",
       "outcome": "pass",
-      "detail": "[{Frame:15 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:16 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:21 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:22 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:31 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:32 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:553 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:554 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:559 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:560 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:561 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:562 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:565 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:566 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]}]",
+      "detail": "[{Frame:15 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:16 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:21 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:22 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:31 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:32 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:554 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:555 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:560 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:561 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:562 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:563 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:566 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]} {Frame:567 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0001] pn_io.subslot_nr:[0x0001]]}]",
       "test": "TestPnetProfile"
     },
     {
@@ -2265,7 +2405,7 @@
       "goRole": "-",
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
-      "detail": "494 frames map[ARP:6 IPv6:8 Raw:1 dcp:3 rt:464 udp:12], 0 undecoded, 0 without a scapy dissector",
+      "detail": "536 frames map[ARP:7 IP:1 IPv6:9 Raw:1 alarm:1 dcp:3 rt:500 udp:14], 0 undecoded, 0 without a scapy dissector",
       "test": "TestPnetReparameterize"
     },
     {
@@ -2275,7 +2415,7 @@
       "goRole": "-",
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
-      "detail": "494 frames map[ARP:6 ICMPv6:8 LLDP:1 PN-DCP:3 PNIO-CM:12 PNIO_PS:464], 0 malformed, 0 warnings",
+      "detail": "536 frames map[ARP:7 ICMPv6:9 IGMPv3:1 LLDP:1 PN-DCP:3 PNIO-AL:1 PNIO-CM:14 PNIO_PS:500], 0 malformed, 0 warnings",
       "test": "TestPnetReparameterize"
     },
     {
@@ -2345,7 +2485,7 @@
       "goRole": "IO-Controller",
       "image": "profinet-interop-pnet:dev",
       "outcome": "pass",
-      "detail": "true Running map[Aborts:0 Alarms:0 Connects:1 Consumer:map[Expired:0 Failed:0 Invalid:0 LastCounter:30528 Malformed:0 Overrun:0 Received:3001 Stale:0 WrongSource:0] Cycle:map[Cycles:2997 MaxInterval:2.355245e+06 MaxLateness:979105 MeanLateness:816489 MinInterval:224441 Missed:4] Hellos:0 Notifications:map[Abandoned:0 Delivered:5 Dropped:0 Failed:0] Provider:map[FillFailed:0 FillOverrun:0 Running:0 SendErrors:0 SendFailed:0 SendOverrun:0 Sent:2997]]",
+      "detail": "true Running map[Aborts:0 Alarms:0 Connects:1 Consumer:map[Expired:0 Failed:0 Invalid:0 LastCounter:30528 Malformed:0 Overrun:0 Received:3001 Stale:0 WrongSource:0] Cycle:map[Cycles:2987 MaxInterval:2.200637e+06 MaxLateness:998450 MeanLateness:860427 MinInterval:23426 Missed:14] Hellos:0 Notifications:map[Abandoned:0 Delivered:5 Dropped:0 Failed:0] Provider:map[FillFailed:0 FillOverrun:0 Running:0 SendErrors:0 SendFailed:0 SendOverrun:0 Sent:2987]]",
       "test": "TestPnetStartupModes"
     },
     {
@@ -2355,7 +2495,7 @@
       "goRole": "DCP responder",
       "image": "profinet-interop-pnio-dcp:dev",
       "outcome": "pass",
-      "detail": "map[adapter:pnio-dcp devices:[map[family:go-profinet interop device gateway:0.0.0.0 ip:10.91.27.20 mac:02:42:0a:5b:1b:14 mask:255.255.255.0 name:otf-dut]] ok:true op:identify-all schemaVersion:1.0 version:1.2.0]",
+      "detail": "map[adapter:pnio-dcp devices:[map[family:go-profinet interop device gateway:0.0.0.0 ip:10.123.30.20 mac:02:42:0a:7b:1e:14 mask:255.255.255.0 name:otf-dut]] ok:true op:identify-all schemaVersion:1.0 version:1.2.0]",
       "test": "TestPnioDCP"
     },
     {
@@ -2405,7 +2545,7 @@
       "goRole": "DCP responder",
       "image": "profinet-interop-pnio-dcp:dev",
       "outcome": "pass",
-      "detail": "map[adapter:pnio-dcp ok:true op:get-ip schemaVersion:1.0 value:10.91.27.22 version:1.2.0]",
+      "detail": "map[adapter:pnio-dcp ok:true op:get-ip schemaVersion:1.0 value:10.123.30.22 version:1.2.0]",
       "test": "TestPnioDCP"
     },
     {
@@ -2435,7 +2575,7 @@
       "goRole": "-",
       "image": "profinet-interop-pnio-dcp:dev",
       "outcome": "pass",
-      "detail": "38 frames map[ARP:12 IP:1 IPv6:9 Raw:2 dcp:14], 0 undecoded, 0 without a scapy dissector",
+      "detail": "41 frames map[ARP:12 IP:1 IPv6:10 Raw:2 dcp:16], 0 undecoded, 0 without a scapy dissector",
       "test": "TestPnioDCP"
     },
     {
@@ -2445,7 +2585,7 @@
       "goRole": "-",
       "image": "profinet-interop-pnio-dcp:dev",
       "outcome": "pass",
-      "detail": "38 frames map[ARP:12 ICMPv6:9 IGMPv3:1 LLDP:2 PN-DCP:14], 0 malformed, 0 warnings",
+      "detail": "41 frames map[ARP:12 ICMPv6:10 IGMPv3:1 LLDP:2 PN-DCP:16], 0 malformed, 0 warnings",
       "test": "TestPnioDCP"
     },
     {
@@ -2465,7 +2605,7 @@
       "goRole": "IO-Controller",
       "image": "profinet-interop-pnio-rs:dev",
       "outcome": "pass",
-      "detail": "map[HardwareRevision:1 OrderID:PNIO-SAMPLE ProfileID:0 ProfileType:0 RevisionCounter:0 SerialNumber:PNIO-7C121E SoftwareRevision:map[BugFix:1 FunctionalEnhance:0 InternalChange:0 Prefix:86] Supported:14 VendorID:65535 VersionMajor:1 VersionMinor:1]",
+      "detail": "map[HardwareRevision:1 OrderID:PNIO-SAMPLE ProfileID:0 ProfileType:0 RevisionCounter:0 SerialNumber:PNIO-71141E SoftwareRevision:map[BugFix:1 FunctionalEnhance:0 InternalChange:0 Prefix:86] Supported:14 VendorID:65535 VersionMajor:1 VersionMinor:1]",
       "test": "TestPnioRsController"
     },
     {
@@ -2509,6 +2649,26 @@
       "test": "TestPnioRsController"
     },
     {
+      "feature": "PDPortDataReal (0x802A) decoded",
+      "peer": "pnio-rs",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnio-rs:dev",
+      "outcome": "pass",
+      "detail": "{Slot:0 Subslot:32769 OwnPortID:port-001.pnio-dut Peers:[] MAUType:16 DomainBoundary:0 MulticastBoundary:0 LinkState:1 MediaType:1} <nil> <nil> map[data:020f0030010000000000800111706f72742d3030312e706e696f2d64757400000010000000000000000000000001000000000001 index:32810 op:read slot:0 subslot:32769]",
+      "test": "TestPnioRsController"
+    },
+    {
+      "feature": "PDRealData (0xF841) decoded",
+      "peer": "pnio-rs",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnio-rs:dev",
+      "outcome": "pass",
+      "detail": "[{Slot:0 Subslot:32769 OwnPortID:port-001.pnio-dut Peers:[] MAUType:16 DomainBoundary:0 MulticastBoundary:0 LinkState:1 MediaType:1}] <nil> map[data:0400003001000000000000000000800002400020010008706e696f2d6475740002420a71141e00000a71141effffff000a71141e04000040010000000000000000008001020f0030010000000000800111706f72742d3030312e706e696f2d64757400000010000000000000000000000001000000000001 index:63553 op:read slot:0 subslot:1]",
+      "test": "TestPnioRsController"
+    },
+    {
       "feature": "Cyclic echo of 16 REAL outputs",
       "peer": "pnio-rs",
       "peerRole": "device",
@@ -2535,7 +2695,7 @@
       "goRole": "IO-Controller",
       "image": "profinet-interop-pnio-rs:dev",
       "outcome": "pass",
-      "detail": "[map[adapter:pnio-rs event:start iface:eth0 ip:10.124.18.30 mac:02:42:0a:7c:12:1e station:pnio-dut] map[event:ar-state state:Idle] map[event:rt-stats] map[event:ar-state state:Data] map[event:rt-stats] map[event:rt-stats] map[event:rt-stats] map[event:rt-stats] map[event:ar-state state:Idle (abort: ControllerRelease)]]",
+      "detail": "[map[adapter:pnio-rs event:start iface:eth0 ip:10.113.20.30 mac:02:42:0a:71:14:1e station:pnio-dut] map[event:ar-state state:Idle] map[event:rt-stats] map[event:ar-state state:Data] map[event:rt-stats] map[event:rt-stats] map[event:rt-stats] map[event:rt-stats] map[event:ar-state state:Idle (abort: ControllerRelease)]]",
       "test": "TestPnioRsController"
     },
     {
@@ -2565,7 +2725,7 @@
       "goRole": "-",
       "image": "profinet-interop-pnio-rs:dev",
       "outcome": "pass",
-      "detail": "1070 frames map[ARP:14 IP:1 IPv6:10 dcp:14 rt:1001 udp:30], 0 undecoded, 0 without a scapy dissector",
+      "detail": "1075 frames map[ARP:14 IP:1 IPv6:10 Raw:2 dcp:14 rt:1000 udp:34], 0 undecoded, 0 without a scapy dissector",
       "test": "TestPnioRsController"
     },
     {
@@ -2575,7 +2735,7 @@
       "goRole": "-",
       "image": "profinet-interop-pnio-rs:dev",
       "outcome": "pass",
-      "detail": "1070 frames map[ARP:14 ICMPv6:10 IGMPv3:1 PN-DCP:14 PNIO:1 PNIO-CM:30 PNIO_PS:1000], 0 malformed, 0 warnings",
+      "detail": "1075 frames map[ARP:14 ICMPv6:10 IGMPv3:1 LLDP:2 PN-DCP:14 PNIO-CM:34 PNIO_PS:1000], 0 malformed, 0 warnings",
       "test": "TestPnioRsController"
     },
     {
@@ -2585,7 +2745,7 @@
       "goRole": "IO-Controller",
       "image": "profinet-interop-pnio-rs:dev",
       "outcome": "pass",
-      "detail": "[map[deviceId:1 instance:1 ip:map[Addr:10.104.19.30 Gateway:10.104.19.30 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:68:13:1e nameOfStation:pnio-dut options:[258 514 515] role:1 typeOfStation:pnio sample device vendorId:65535]]",
+      "detail": "[map[deviceId:1 instance:1 ip:map[Addr:10.118.21.30 Gateway:10.118.21.30 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:76:15:1e nameOfStation:pnio-dut options:[258 513 514 515 516 517 519 1283 1285 1286] role:1 typeOfStation:pnio sample device vendorId:65535]]",
       "test": "TestPnioRsDCP"
     },
     {
@@ -2595,18 +2755,108 @@
       "goRole": "IO-Controller",
       "image": "profinet-interop-pnio-rs:dev",
       "outcome": "pass",
-      "detail": "[map[deviceId:1 instance:1 ip:map[Addr:10.104.19.30 Gateway:10.104.19.30 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:68:13:1e nameOfStation:pnio-dut options:[258 514 515] role:1 typeOfStation:pnio sample device vendorId:65535]]",
+      "detail": "[map[deviceId:1 instance:1 ip:map[Addr:10.118.21.30 Gateway:10.118.21.30 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:76:15:1e nameOfStation:pnio-dut options:[258 513 514 515 516 517 519 1283 1285 1286] role:1 typeOfStation:pnio sample device vendorId:65535]]",
       "test": "TestPnioRsDCP"
     },
     {
-      "feature": "DCP Get/Set NameOfStation/Signal/Reset (pnio-rs)",
+      "feature": "DCP Get (all blocks)",
       "peer": "pnio-rs",
       "peerRole": "device",
       "goRole": "IO-Controller",
       "image": "profinet-interop-pnio-rs:dev",
-      "outcome": "n/a",
-      "detail": "pnio-rs v0.1.0 does not implement them",
+      "outcome": "pass",
+      "detail": "map[event:dcp identity:map[deviceId:1 instance:1 ip:map[Addr:10.118.21.30 Gateway:10.118.21.30 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:76:15:1e nameOfStation:pnio-dut role:1 typeOfStation:pnio sample device vendorId:65535] op:get]",
       "test": "TestPnioRsDCP"
+    },
+    {
+      "feature": "DCP Set NameOfStation (temporary)",
+      "peer": "pnio-rs",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnio-rs:dev",
+      "outcome": "pass",
+      "detail": "map[event:dcp op:set-name]",
+      "test": "TestPnioRsDCP"
+    },
+    {
+      "feature": "DCP Identify by the new name",
+      "peer": "pnio-rs",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnio-rs:dev",
+      "outcome": "pass",
+      "detail": "[map[deviceId:1 instance:1 ip:map[Addr:10.118.21.30 Gateway:10.118.21.30 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:76:15:1e nameOfStation:pnio-renamed options:[258 513 514 515 516 517 519 1283 1285 1286] role:1 typeOfStation:pnio sample device vendorId:65535]]",
+      "test": "TestPnioRsDCP"
+    },
+    {
+      "feature": "DCP Set NameOfStation back",
+      "peer": "pnio-rs",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnio-rs:dev",
+      "outcome": "pass",
+      "detail": "map[event:dcp op:set-name]",
+      "test": "TestPnioRsDCP"
+    },
+    {
+      "feature": "DCP Signal",
+      "peer": "pnio-rs",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnio-rs:dev",
+      "outcome": "pass",
+      "detail": "map[event:dcp op:signal]",
+      "test": "TestPnioRsDCP"
+    },
+    {
+      "feature": "DCP ResetToFactory (communication)",
+      "peer": "pnio-rs",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnio-rs:dev",
+      "outcome": "pass",
+      "detail": "map[event:dcp op:reset]",
+      "test": "TestPnioRsDCP"
+    },
+    {
+      "feature": "Reset clears the station name",
+      "peer": "pnio-rs",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnio-rs:dev",
+      "outcome": "pass",
+      "detail": "[map[deviceId:1 instance:1 ip:map[Addr:0.0.0.0 Gateway:0.0.0.0 Mask:0.0.0.0] ipInfo:0 mac:02:42:0a:76:15:1e nameOfStation: options:[258 513 514 515 516 517 519 1283 1285 1286] role:1 typeOfStation:pnio sample device vendorId:65535]]",
+      "test": "TestPnioRsDCP"
+    },
+    {
+      "feature": "LLDP neighbor (pnio-rs)",
+      "peer": "pnio-rs",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnio-rs:dev",
+      "outcome": "pass",
+      "detail": "[map[alias:port-001.pnio-dut chassis:pnio-dut chassisMac:02:42:0a:75:16:1e mac:02:42:0a:75:16:1e port:port-001.pnio-dut portStatus:map[rtClass2:0 rtClass3:0] systemDescription: ttl:20]]",
+      "test": "TestPnioRsLLDP"
+    },
+    {
+      "feature": "LLDP PNIO PortStatus TLV",
+      "peer": "pnio-rs",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnio-rs:dev",
+      "outcome": "pass",
+      "detail": "map[alias:port-001.pnio-dut chassis:pnio-dut chassisMac:02:42:0a:75:16:1e mac:02:42:0a:75:16:1e port:port-001.pnio-dut portStatus:map[rtClass2:0 rtClass3:0] systemDescription: ttl:20]",
+      "test": "TestPnioRsLLDP"
+    },
+    {
+      "feature": "LLDP PNIO ChassisMAC TLV",
+      "peer": "pnio-rs",
+      "peerRole": "device",
+      "goRole": "IO-Controller",
+      "image": "profinet-interop-pnio-rs:dev",
+      "outcome": "pass",
+      "detail": "map[alias:port-001.pnio-dut chassis:pnio-dut chassisMac:02:42:0a:75:16:1e mac:02:42:0a:75:16:1e port:port-001.pnio-dut portStatus:map[rtClass2:0 rtClass3:0] systemDescription: ttl:20]",
+      "test": "TestPnioRsLLDP"
     },
     {
       "feature": "Re-parameterization in Data (pnio-rs)",
@@ -2835,7 +3085,7 @@
       "goRole": "IO-Device",
       "image": "profinet-interop-profinet-py:dev",
       "outcome": "pass",
-      "detail": "map[2:1=a1b2c3d4:true 3:1=beef:true]",
+      "detail": "map[2:1=00000000:true 2:1=a1b2c3d4:true 3:1=0000:true 3:1=beef:true]",
       "test": "TestProfinetPyAPI"
     },
     {
@@ -2865,7 +3115,7 @@
       "goRole": "-",
       "image": "profinet-interop-profinet-py:dev",
       "outcome": "pass",
-      "detail": "274 frames map[ARP:7 IP:2 IPv6:8 dcp:2 rt:169 udp:86], 0 undecoded, 0 without a scapy dissector",
+      "detail": "301 frames map[ARP:7 IP:2 IPv6:8 dcp:2 rt:194 udp:88], 0 undecoded, 0 without a scapy dissector",
       "test": "TestProfinetPyAPI"
     },
     {
@@ -2875,7 +3125,7 @@
       "goRole": "-",
       "image": "profinet-interop-profinet-py:dev",
       "outcome": "pass",
-      "detail": "274 frames map[ARP:7 ICMP:1 ICMPv6:8 IGMPv3:1 PN-DCP:2 PNIO-CM:86 PNIO_PS:169], 0 malformed, 0 warnings",
+      "detail": "301 frames map[ARP:7 ICMP:2 ICMPv6:8 PN-DCP:2 PNIO-CM:88 PNIO_PS:194], 0 malformed, 0 warnings",
       "test": "TestProfinetPyAPI"
     },
     {
@@ -2885,7 +3135,7 @@
       "goRole": "IO-Device",
       "image": "profinet-interop-profinet-py:dev",
       "outcome": "pass",
-      "detail": "[{Frame:93 Fields:map[pn_io.api:[0x00000000 0x00004e01 0x00000000 0x00004e01 0x00000000 0x00000000 0x00000000 0x00004e01]]}]",
+      "detail": "[{Frame:91 Fields:map[pn_io.api:[0x00000000 0x00004e01 0x00000000 0x00004e01 0x00000000 0x00000000 0x00000000 0x00004e01]]}]",
       "test": "TestProfinetPyAPI"
     },
     {
@@ -2895,7 +3145,7 @@
       "goRole": "IO-Device",
       "image": "profinet-interop-profinet-py:dev",
       "outcome": "pass",
-      "detail": "map[0x00000000:1 0x00004e01:6 0x00004e02:1] [{Frame:50 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0003] pn_io.subslot_nr:[0x0001]]} {Frame:51 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0003] pn_io.subslot_nr:[0x0001]]} {Frame:52 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0003] pn_io.subslot_nr:[0x0001]]} {Frame:53 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0003] pn_io.subslot_nr:[0x0001]]} {Frame:54 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0003] pn_io.subslot_nr:[0x0001]]} {Frame:55 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0003] pn_io.subslot_nr:[0x0001]]} {Frame:56 Fields:map[pn_io.api:[0x00000000] pn_io.slot_nr:[0x0003] pn_io.subslot_nr:[0x0001]]} {Frame:58 Fields:map[pn_io.api:[0x00004e02] pn_io.slot_nr:[0x0003] pn_io.subslot_nr:[0x0001]]}]",
+      "detail": "map[0x00000000:1 0x00004e01:6 0x00004e02:1] [{Frame:48 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0003] pn_io.subslot_nr:[0x0001]]} {Frame:49 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0003] pn_io.subslot_nr:[0x0001]]} {Frame:50 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0003] pn_io.subslot_nr:[0x0001]]} {Frame:51 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0003] pn_io.subslot_nr:[0x0001]]} {Frame:52 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0003] pn_io.subslot_nr:[0x0001]]} {Frame:53 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0003] pn_io.subslot_nr:[0x0001]]} {Frame:54 Fields:map[pn_io.api:[0x00000000] pn_io.slot_nr:[0x0003] pn_io.subslot_nr:[0x0001]]} {Frame:56 Fields:map[pn_io.api:[0x00004e02] pn_io.slot_nr:[0x0003] pn_io.subslot_nr:[0x0001]]}]",
       "test": "TestProfinetPyAPI"
     },
     {
@@ -2905,7 +3155,7 @@
       "goRole": "IO-Device",
       "image": "profinet-interop-profinet-py:dev",
       "outcome": "pass",
-      "detail": "[{Frame:66 Fields:map[pn.user_data:[data] pn_io.api:[0x00004e01] pn_io.index:[0xb600] pn_io.record_data_length:[16] pn_io.slot_nr:[0x0003] pn_io.subslot_nr:[0x0001]]}]",
+      "detail": "[{Frame:64 Fields:map[pn.user_data:[data] pn_io.api:[0x00004e01] pn_io.index:[0xb600] pn_io.record_data_length:[16] pn_io.slot_nr:[0x0003] pn_io.subslot_nr:[0x0001]]}]",
       "test": "TestProfinetPyAPI"
     },
     {
@@ -2915,7 +3165,7 @@
       "goRole": "IO-Device",
       "image": "profinet-interop-profinet-py:dev",
       "outcome": "pass",
-      "detail": "map[0x00000000 0x8001:true 0x00000000 0xc001:true 0x00004e01 0x8001:true 0x00004e01 0xc001:true] [{Frame:82 Fields:map[pn_io.api:[0x00004e01] pn_io.index:[0xc001]]} {Frame:84 Fields:map[pn_io.api:[0x00004e01] pn_io.index:[0x8001]]} {Frame:86 Fields:map[pn_io.api:[0x00000000] pn_io.index:[0xc001]]} {Frame:88 Fields:map[pn_io.api:[0x00000000] pn_io.index:[0x8001]]}]",
+      "detail": "map[0x00000000 0x8001:true 0x00000000 0xc001:true 0x00004e01 0x8001:true 0x00004e01 0xc001:true] [{Frame:80 Fields:map[pn_io.api:[0x00004e01] pn_io.index:[0xc001]]} {Frame:82 Fields:map[pn_io.api:[0x00004e01] pn_io.index:[0x8001]]} {Frame:84 Fields:map[pn_io.api:[0x00000000] pn_io.index:[0xc001]]} {Frame:86 Fields:map[pn_io.api:[0x00000000] pn_io.index:[0x8001]]}]",
       "test": "TestProfinetPyAPI"
     },
     {
@@ -2925,7 +3175,7 @@
       "goRole": "IO-Device",
       "image": "profinet-interop-profinet-py:dev",
       "outcome": "pass",
-      "detail": "[{discover true map[ip:10.98.20.20 mac:02:42:0a:62:14:14 name:otf-dut] } {read-im0 true map[hardwareRevision:1 orderId:b'OTF-INTEROP-1' serial:b'0001' vendorId:61440] } {write-im1 false <nil> PNIOError: Unknown error (Decode=0xB8) [ErrorCode1=0x80, ErrorCode2=0xDF]} {read-im1 true map[tagFunction:b'' tagLocation:b''] } {read-im2 true PNInM2 packet (22 bytes)\n  block_header: b'\\x00\"\\x00\\x12\\x01\\x00'\n  im_date:                  } {read-im3 true PNInM3 packet (60 bytes)\n  block_header: b'\\x00#\\x008\\x01\\x00'\n  im_descriptor:                                                        } {read-im4 true PNInM4 packet (60 bytes)\n  block_header: b'\\x00$\\x008\\x01\\x00'\n  im_signature: b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00' } {write-record true <nil> } {read-record true 0005 } {read-implicit-im0 true 002000380100f0004f54462d494e5445524f502d3120202020202020303030312020202020202020202020200001560100000000000000000101001e } {read-invalid-index false <nil> PNIOError: Unknown error (Decode=0xB0) [ErrorCode1=0x80, ErrorCode2=0xDE]} {module-diff true ModuleDiffBlock(modules=[]) } {diagnosis true {61440: DiagnosisData(api=0, slot=0, subslot=0, entries=[ChannelDiagnosis(api=0, slot=0, subslot=0, channel_number=19, channel_properties=ChannelProperties(raw=78, channel_type=<ChannelType.ALL: 2>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=True, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=1, error_type_name='Short circuit'), ChannelDiagnosis(api=0, slot=4, subslot=0, channel_number=0, channel_properties=ChannelProperties(raw=256, channel_type=<ChannelType.RESERVED: 0>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.APPEARS: 1>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=1, error_type_name='Short circuit'), ChannelDiagnosis(api=0, slot=4, subslot=0, channel_number=0, channel_properties=ChannelProperties(raw=1, channel_type=<ChannelType.SPECIFIC: 1>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=0, error_type_name='Reserved'), ChannelDiagnosis(api=0, slot=4, subslot=0, channel_number=32768, channel_properties=ChannelProperties(raw=32769, channel_type=<ChannelType.SPECIFIC: 1>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=32769, error_type_name='Remote mismatch'), ChannelDiagnosis(api=0, slot=4, subslot=0, channel_number=1, channel_properties=ChannelProperties(raw=0, channel_type=<ChannelType.RESERVED: 0>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=1, error_type_name='Short circuit'), ChannelDiagnosis(api=0, slot=4, subslot=0, channel_number=1, channel_properties=ChannelProperties(raw=0, channel_type=<ChannelType.RESERVED: 0>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=2, error_type_name='Undervoltage'), ChannelDiagnosis(api=32, slot=1, subslot=1, channel_number=0, channel_properties=ChannelProperties(raw=33, channel_type=<ChannelType.SPECIFIC: 1>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=True, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=0, error_type_name='Reserved'), ChannelDiagnosis(api=32, slot=1, subslot=1, channel_number=48, channel_properties=ChannelProperties(raw=1, channel_type=<ChannelType.SPECIFIC: 1>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=0, error_type_name='Reserved')], raw_data=b'\\x00\\x13\\x00N\\x01\\x01\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x04\\x00\\x00\\x00\\x00\\x01\\x00\\x00\\x03\\x00\\x01\\x00\\x00\\x00\\x01\\x80\\x00\\x00\\x00\\x80\\x00\\x80\\x01\\x00\\x00\\x80\\x01\\x00\\x01\\x00\\x00\\x00\\x10\\x00\\x01\\x00\\x01\\x00\\x00\\x00\\x11\\x00\\x02\\x00\\x00\\x00 \\x00\\x01\\x00\\x01\\x00\\x00\\x00!\\x00\\x03\\x00\\x00\\x000\\x00\\x01\\x00\\x01\\x00\\x00\\x001')} } {discover-slots true [SlotInfo(api=0, slot=0, subslot=0x0001) SlotInfo(api=0, slot=0, subslot=0x8000) SlotInfo(api=0, slot=0, subslot=0x8001) SlotInfo(api=0, slot=1, subslot=0x0001) SlotInfo(api=0, slot=2, subslot=0x0001) SlotInfo(api=0, slot=3, subslot=0x0001)] } {start-cyclic true [map[in:0 out:0 slot:0 subslot:1] map[in:0 out:0 slot:0 subslot:32768] map[in:0 out:0 slot:0 subslot:32769] map[in:8 out:0 slot:1 subslot:1] map[in:0 out:4 slot:2 subslot:1] map[in:2 out:2 slot:3 subslot:1]] } {set-output 2:1 true <nil> } {set-output 3:1 true <nil> } {input 1:1 true 2b2c2d2e2f303132 } {input 3:1 true 2b2c } {cyclic-stats true map[_cycle_count:93 _cycle_time_sum_us:2.975939e+06 consecutive_timeouts:0 frames_duplicate:0 frames_invalid:0 frames_missed:0 frames_out_of_order:0 frames_received:94 frames_sent:94 last_cycle_time_us:31999 last_receive_time:422.914658809 max_cycle_time_us:32001 max_jitter_us:12 min_cycle_time_us:31988] } {stop-cyclic true <nil> } {close true <nil> }]",
+      "detail": "[{discover true map[ip:10.124.23.20 mac:02:42:0a:7c:17:14 name:otf-dut] } {read-im0 true map[hardwareRevision:1 orderId:b'OTF-INTEROP-1' serial:b'0001' vendorId:61440] } {write-im1 false <nil> PNIOError: Unknown error (Decode=0xB8) [ErrorCode1=0x80, ErrorCode2=0xDF]} {read-im1 true map[tagFunction:b'' tagLocation:b''] } {read-im2 true PNInM2 packet (22 bytes)\n  block_header: b'\\x00\"\\x00\\x12\\x01\\x00'\n  im_date:                  } {read-im3 true PNInM3 packet (60 bytes)\n  block_header: b'\\x00#\\x008\\x01\\x00'\n  im_descriptor:                                                        } {read-im4 true PNInM4 packet (60 bytes)\n  block_header: b'\\x00$\\x008\\x01\\x00'\n  im_signature: b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00' } {write-record true <nil> } {read-record true 0005 } {read-implicit-im0 true 002000380100f0004f54462d494e5445524f502d3120202020202020303030312020202020202020202020200001560100000000000000000101001e } {read-invalid-index false <nil> PNIOError: Unknown error (Decode=0xB0) [ErrorCode1=0x80, ErrorCode2=0xDE]} {module-diff true ModuleDiffBlock(modules=[]) } {diagnosis true {61440: DiagnosisData(api=0, slot=0, subslot=0, entries=[ChannelDiagnosis(api=0, slot=0, subslot=0, channel_number=19, channel_properties=ChannelProperties(raw=78, channel_type=<ChannelType.ALL: 2>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=True, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=1, error_type_name='Short circuit'), ChannelDiagnosis(api=0, slot=4, subslot=0, channel_number=0, channel_properties=ChannelProperties(raw=256, channel_type=<ChannelType.RESERVED: 0>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.APPEARS: 1>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=1, error_type_name='Short circuit'), ChannelDiagnosis(api=0, slot=4, subslot=0, channel_number=0, channel_properties=ChannelProperties(raw=1, channel_type=<ChannelType.SPECIFIC: 1>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=0, error_type_name='Reserved'), ChannelDiagnosis(api=0, slot=4, subslot=0, channel_number=32768, channel_properties=ChannelProperties(raw=32769, channel_type=<ChannelType.SPECIFIC: 1>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=32769, error_type_name='Remote mismatch'), ChannelDiagnosis(api=0, slot=4, subslot=0, channel_number=1, channel_properties=ChannelProperties(raw=0, channel_type=<ChannelType.RESERVED: 0>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=1, error_type_name='Short circuit'), ChannelDiagnosis(api=0, slot=4, subslot=0, channel_number=1, channel_properties=ChannelProperties(raw=0, channel_type=<ChannelType.RESERVED: 0>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=2, error_type_name='Undervoltage'), ChannelDiagnosis(api=32, slot=1, subslot=1, channel_number=0, channel_properties=ChannelProperties(raw=33, channel_type=<ChannelType.SPECIFIC: 1>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=True, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=0, error_type_name='Reserved'), ChannelDiagnosis(api=32, slot=1, subslot=1, channel_number=48, channel_properties=ChannelProperties(raw=1, channel_type=<ChannelType.SPECIFIC: 1>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=0, error_type_name='Reserved')], raw_data=b'\\x00\\x13\\x00N\\x01\\x01\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x04\\x00\\x00\\x00\\x00\\x01\\x00\\x00\\x03\\x00\\x01\\x00\\x00\\x00\\x01\\x80\\x00\\x00\\x00\\x80\\x00\\x80\\x01\\x00\\x00\\x80\\x01\\x00\\x01\\x00\\x00\\x00\\x10\\x00\\x01\\x00\\x01\\x00\\x00\\x00\\x11\\x00\\x02\\x00\\x00\\x00 \\x00\\x01\\x00\\x01\\x00\\x00\\x00!\\x00\\x03\\x00\\x00\\x000\\x00\\x01\\x00\\x01\\x00\\x00\\x001')} } {discover-slots true [SlotInfo(api=0, slot=0, subslot=0x0001) SlotInfo(api=0, slot=0, subslot=0x8000) SlotInfo(api=0, slot=0, subslot=0x8001) SlotInfo(api=0, slot=1, subslot=0x0001) SlotInfo(api=0, slot=2, subslot=0x0001) SlotInfo(api=0, slot=3, subslot=0x0001)] } {start-cyclic true [map[in:0 out:0 slot:0 subslot:1] map[in:0 out:0 slot:0 subslot:32768] map[in:0 out:0 slot:0 subslot:32769] map[in:8 out:0 slot:1 subslot:1] map[in:0 out:4 slot:2 subslot:1] map[in:2 out:2 slot:3 subslot:1]] } {set-output 2:1 true <nil> } {set-output 3:1 true <nil> } {input 1:1 true 2b2c2d2e2f303132 } {input 3:1 true 2b2c } {cyclic-stats true map[_cycle_count:93 _cycle_time_sum_us:2.975938e+06 consecutive_timeouts:0 frames_duplicate:0 frames_invalid:0 frames_missed:0 frames_out_of_order:0 frames_received:94 frames_sent:94 last_cycle_time_us:31999 last_receive_time:476.557287874 max_cycle_time_us:32047 max_jitter_us:48 min_cycle_time_us:31952] } {stop-cyclic true <nil> } {close true <nil> }]",
       "test": "TestProfinetPyController"
     },
     {
@@ -3015,7 +3265,7 @@
       "goRole": "IO-Device",
       "image": "profinet-interop-profinet-py:dev",
       "outcome": "pass",
-      "detail": "[{discover true map[ip:10.98.20.20 mac:02:42:0a:62:14:14 name:otf-dut] } {read-im0 true map[hardwareRevision:1 orderId:b'OTF-INTEROP-1' serial:b'0001' vendorId:61440] } {write-im1 false <nil> PNIOError: Unknown error (Decode=0xB8) [ErrorCode1=0x80, ErrorCode2=0xDF]} {read-im1 true map[tagFunction:b'' tagLocation:b''] } {read-im2 true PNInM2 packet (22 bytes)\n  block_header: b'\\x00\"\\x00\\x12\\x01\\x00'\n  im_date:                  } {read-im3 true PNInM3 packet (60 bytes)\n  block_header: b'\\x00#\\x008\\x01\\x00'\n  im_descriptor:                                                        } {read-im4 true PNInM4 packet (60 bytes)\n  block_header: b'\\x00$\\x008\\x01\\x00'\n  im_signature: b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00' } {write-record true <nil> } {read-record true 0005 } {read-implicit-im0 true 002000380100f0004f54462d494e5445524f502d3120202020202020303030312020202020202020202020200001560100000000000000000101001e } {read-invalid-index false <nil> PNIOError: Unknown error (Decode=0xB0) [ErrorCode1=0x80, ErrorCode2=0xDE]} {module-diff true ModuleDiffBlock(modules=[]) } {diagnosis true {61440: DiagnosisData(api=0, slot=0, subslot=0, entries=[ChannelDiagnosis(api=0, slot=0, subslot=0, channel_number=19, channel_properties=ChannelProperties(raw=78, channel_type=<ChannelType.ALL: 2>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=True, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=1, error_type_name='Short circuit'), ChannelDiagnosis(api=0, slot=4, subslot=0, channel_number=0, channel_properties=ChannelProperties(raw=256, channel_type=<ChannelType.RESERVED: 0>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.APPEARS: 1>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=1, error_type_name='Short circuit'), ChannelDiagnosis(api=0, slot=4, subslot=0, channel_number=0, channel_properties=ChannelProperties(raw=1, channel_type=<ChannelType.SPECIFIC: 1>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=0, error_type_name='Reserved'), ChannelDiagnosis(api=0, slot=4, subslot=0, channel_number=32768, channel_properties=ChannelProperties(raw=32769, channel_type=<ChannelType.SPECIFIC: 1>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=32769, error_type_name='Remote mismatch'), ChannelDiagnosis(api=0, slot=4, subslot=0, channel_number=1, channel_properties=ChannelProperties(raw=0, channel_type=<ChannelType.RESERVED: 0>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=1, error_type_name='Short circuit'), ChannelDiagnosis(api=0, slot=4, subslot=0, channel_number=1, channel_properties=ChannelProperties(raw=0, channel_type=<ChannelType.RESERVED: 0>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=2, error_type_name='Undervoltage'), ChannelDiagnosis(api=32, slot=1, subslot=1, channel_number=0, channel_properties=ChannelProperties(raw=33, channel_type=<ChannelType.SPECIFIC: 1>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=True, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=0, error_type_name='Reserved'), ChannelDiagnosis(api=32, slot=1, subslot=1, channel_number=48, channel_properties=ChannelProperties(raw=1, channel_type=<ChannelType.SPECIFIC: 1>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=0, error_type_name='Reserved')], raw_data=b'\\x00\\x13\\x00N\\x01\\x01\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x04\\x00\\x00\\x00\\x00\\x01\\x00\\x00\\x03\\x00\\x01\\x00\\x00\\x00\\x01\\x80\\x00\\x00\\x00\\x80\\x00\\x80\\x01\\x00\\x00\\x80\\x01\\x00\\x01\\x00\\x00\\x00\\x10\\x00\\x01\\x00\\x01\\x00\\x00\\x00\\x11\\x00\\x02\\x00\\x00\\x00 \\x00\\x01\\x00\\x01\\x00\\x00\\x00!\\x00\\x03\\x00\\x00\\x000\\x00\\x01\\x00\\x01\\x00\\x00\\x001')} } {discover-slots true [SlotInfo(api=0, slot=0, subslot=0x0001) SlotInfo(api=0, slot=0, subslot=0x8000) SlotInfo(api=0, slot=0, subslot=0x8001) SlotInfo(api=0, slot=1, subslot=0x0001) SlotInfo(api=0, slot=2, subslot=0x0001) SlotInfo(api=0, slot=3, subslot=0x0001)] } {start-cyclic true [map[in:0 out:0 slot:0 subslot:1] map[in:0 out:0 slot:0 subslot:32768] map[in:0 out:0 slot:0 subslot:32769] map[in:8 out:0 slot:1 subslot:1] map[in:0 out:4 slot:2 subslot:1] map[in:2 out:2 slot:3 subslot:1]] } {set-output 2:1 true <nil> } {set-output 3:1 true <nil> } {input 1:1 true 2b2c2d2e2f303132 } {input 3:1 true 2b2c } {cyclic-stats true map[_cycle_count:93 _cycle_time_sum_us:2.975939e+06 consecutive_timeouts:0 frames_duplicate:0 frames_invalid:0 frames_missed:0 frames_out_of_order:0 frames_received:94 frames_sent:94 last_cycle_time_us:31999 last_receive_time:422.914658809 max_cycle_time_us:32001 max_jitter_us:12 min_cycle_time_us:31988] } {stop-cyclic true <nil> } {close true <nil> }]",
+      "detail": "[{discover true map[ip:10.124.23.20 mac:02:42:0a:7c:17:14 name:otf-dut] } {read-im0 true map[hardwareRevision:1 orderId:b'OTF-INTEROP-1' serial:b'0001' vendorId:61440] } {write-im1 false <nil> PNIOError: Unknown error (Decode=0xB8) [ErrorCode1=0x80, ErrorCode2=0xDF]} {read-im1 true map[tagFunction:b'' tagLocation:b''] } {read-im2 true PNInM2 packet (22 bytes)\n  block_header: b'\\x00\"\\x00\\x12\\x01\\x00'\n  im_date:                  } {read-im3 true PNInM3 packet (60 bytes)\n  block_header: b'\\x00#\\x008\\x01\\x00'\n  im_descriptor:                                                        } {read-im4 true PNInM4 packet (60 bytes)\n  block_header: b'\\x00$\\x008\\x01\\x00'\n  im_signature: b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00' } {write-record true <nil> } {read-record true 0005 } {read-implicit-im0 true 002000380100f0004f54462d494e5445524f502d3120202020202020303030312020202020202020202020200001560100000000000000000101001e } {read-invalid-index false <nil> PNIOError: Unknown error (Decode=0xB0) [ErrorCode1=0x80, ErrorCode2=0xDE]} {module-diff true ModuleDiffBlock(modules=[]) } {diagnosis true {61440: DiagnosisData(api=0, slot=0, subslot=0, entries=[ChannelDiagnosis(api=0, slot=0, subslot=0, channel_number=19, channel_properties=ChannelProperties(raw=78, channel_type=<ChannelType.ALL: 2>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=True, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=1, error_type_name='Short circuit'), ChannelDiagnosis(api=0, slot=4, subslot=0, channel_number=0, channel_properties=ChannelProperties(raw=256, channel_type=<ChannelType.RESERVED: 0>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.APPEARS: 1>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=1, error_type_name='Short circuit'), ChannelDiagnosis(api=0, slot=4, subslot=0, channel_number=0, channel_properties=ChannelProperties(raw=1, channel_type=<ChannelType.SPECIFIC: 1>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=0, error_type_name='Reserved'), ChannelDiagnosis(api=0, slot=4, subslot=0, channel_number=32768, channel_properties=ChannelProperties(raw=32769, channel_type=<ChannelType.SPECIFIC: 1>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=32769, error_type_name='Remote mismatch'), ChannelDiagnosis(api=0, slot=4, subslot=0, channel_number=1, channel_properties=ChannelProperties(raw=0, channel_type=<ChannelType.RESERVED: 0>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=1, error_type_name='Short circuit'), ChannelDiagnosis(api=0, slot=4, subslot=0, channel_number=1, channel_properties=ChannelProperties(raw=0, channel_type=<ChannelType.RESERVED: 0>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=2, error_type_name='Undervoltage'), ChannelDiagnosis(api=32, slot=1, subslot=1, channel_number=0, channel_properties=ChannelProperties(raw=33, channel_type=<ChannelType.SPECIFIC: 1>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=True, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=0, error_type_name='Reserved'), ChannelDiagnosis(api=32, slot=1, subslot=1, channel_number=48, channel_properties=ChannelProperties(raw=1, channel_type=<ChannelType.SPECIFIC: 1>, accumulative=<ChannelAccumulative.NO: 0>, maintenance_required=False, maintenance_demanded=False, specifier=<ChannelSpecifier.ALL_DISAPPEARS: 0>, direction=<ChannelDirection.MANUFACTURER: 0>), error_type=0, error_type_name='Reserved')], raw_data=b'\\x00\\x13\\x00N\\x01\\x01\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x04\\x00\\x00\\x00\\x00\\x01\\x00\\x00\\x03\\x00\\x01\\x00\\x00\\x00\\x01\\x80\\x00\\x00\\x00\\x80\\x00\\x80\\x01\\x00\\x00\\x80\\x01\\x00\\x01\\x00\\x00\\x00\\x10\\x00\\x01\\x00\\x01\\x00\\x00\\x00\\x11\\x00\\x02\\x00\\x00\\x00 \\x00\\x01\\x00\\x01\\x00\\x00\\x00!\\x00\\x03\\x00\\x00\\x000\\x00\\x01\\x00\\x01\\x00\\x00\\x001')} } {discover-slots true [SlotInfo(api=0, slot=0, subslot=0x0001) SlotInfo(api=0, slot=0, subslot=0x8000) SlotInfo(api=0, slot=0, subslot=0x8001) SlotInfo(api=0, slot=1, subslot=0x0001) SlotInfo(api=0, slot=2, subslot=0x0001) SlotInfo(api=0, slot=3, subslot=0x0001)] } {start-cyclic true [map[in:0 out:0 slot:0 subslot:1] map[in:0 out:0 slot:0 subslot:32768] map[in:0 out:0 slot:0 subslot:32769] map[in:8 out:0 slot:1 subslot:1] map[in:0 out:4 slot:2 subslot:1] map[in:2 out:2 slot:3 subslot:1]] } {set-output 2:1 true <nil> } {set-output 3:1 true <nil> } {input 1:1 true 2b2c2d2e2f303132 } {input 3:1 true 2b2c } {cyclic-stats true map[_cycle_count:93 _cycle_time_sum_us:2.975938e+06 consecutive_timeouts:0 frames_duplicate:0 frames_invalid:0 frames_missed:0 frames_out_of_order:0 frames_received:94 frames_sent:94 last_cycle_time_us:31999 last_receive_time:476.557287874 max_cycle_time_us:32047 max_jitter_us:48 min_cycle_time_us:31952] } {stop-cyclic true <nil> } {close true <nil> }]",
       "test": "TestProfinetPyController"
     },
     {
@@ -3035,7 +3285,7 @@
       "goRole": "IO-Device",
       "image": "profinet-interop-profinet-py:dev",
       "outcome": "pass",
-      "detail": "map[_cycle_count:93 _cycle_time_sum_us:2.975939e+06 consecutive_timeouts:0 frames_duplicate:0 frames_invalid:0 frames_missed:0 frames_out_of_order:0 frames_received:94 frames_sent:94 last_cycle_time_us:31999 last_receive_time:422.914658809 max_cycle_time_us:32001 max_jitter_us:12 min_cycle_time_us:31988]",
+      "detail": "map[_cycle_count:93 _cycle_time_sum_us:2.975938e+06 consecutive_timeouts:0 frames_duplicate:0 frames_invalid:0 frames_missed:0 frames_out_of_order:0 frames_received:94 frames_sent:94 last_cycle_time_us:31999 last_receive_time:476.557287874 max_cycle_time_us:32047 max_jitter_us:48 min_cycle_time_us:31952]",
       "test": "TestProfinetPyController"
     },
     {
@@ -3045,7 +3295,7 @@
       "goRole": "IO-Device",
       "image": "profinet-interop-profinet-py:dev",
       "outcome": "pass",
-      "detail": "map[2:1=00000000:true 2:1=a1b2c3d4:true 3:1=0000:true 3:1=beef:true]",
+      "detail": "map[2:1=a1b2c3d4:true 3:1=beef:true]",
       "test": "TestProfinetPyController"
     },
     {
@@ -3075,7 +3325,7 @@
       "goRole": "-",
       "image": "profinet-interop-profinet-py:dev",
       "outcome": "pass",
-      "detail": "238 frames map[ARP:7 IP:2 IPv6:7 alarm:4 dcp:2 rt:170 udp:46], 0 undecoded, 0 without a scapy dissector",
+      "detail": "267 frames map[ARP:7 IP:3 IPv6:9 alarm:4 dcp:2 rt:194 udp:48], 0 undecoded, 0 without a scapy dissector",
       "test": "TestProfinetPyController"
     },
     {
@@ -3085,7 +3335,7 @@
       "goRole": "-",
       "image": "profinet-interop-profinet-py:dev",
       "outcome": "pass",
-      "detail": "238 frames map[ARP:7 ICMP:1 ICMPv6:7 IGMPv3:1 PN-DCP:2 PNIO-AL:4 PNIO-CM:46 PNIO_PS:170], 0 malformed, 0 warnings",
+      "detail": "267 frames map[ARP:7 ICMP:2 ICMPv6:9 IGMPv3:1 PN-DCP:2 PNIO-AL:4 PNIO-CM:48 PNIO_PS:194], 0 malformed, 0 warnings",
       "test": "TestProfinetPyController"
     },
     {
@@ -3095,7 +3345,7 @@
       "goRole": "DCP responder",
       "image": "profinet-interop-profinet-py:dev",
       "outcome": "pass",
-      "detail": "[map[deviceId:257 ip:10.122.26.20 mac:02:42:0a:7a:1a:14 name:otf-dut vendorId:61440]]",
+      "detail": "[map[deviceId:257 ip:10.123.29.20 mac:02:42:0a:7b:1d:14 name:otf-dut vendorId:61440]]",
       "test": "TestProfinetPyDCP"
     },
     {
@@ -3205,7 +3455,7 @@
       "goRole": "IO-Device",
       "image": "profinet-interop-profinet-py:dev",
       "outcome": "pass",
-      "detail": "ok 1718191a1b",
+      "detail": "ok 161718191a",
       "test": "TestProfinetPyFixtures/DAP_C"
     },
     {
@@ -3285,7 +3535,7 @@
       "goRole": "-",
       "image": "profinet-interop-profinet-py:dev",
       "outcome": "pass",
-      "detail": "243 frames map[ARP:7 IP:2 IPv6:9 dcp:2 rt:169 udp:54], 0 undecoded, 0 without a scapy dissector",
+      "detail": "270 frames map[ARP:7 IP:2 IPv6:9 dcp:2 rt:194 udp:56], 0 undecoded, 0 without a scapy dissector",
       "test": "TestProfinetPyReparameterize"
     },
     {
@@ -3295,7 +3545,7 @@
       "goRole": "-",
       "image": "profinet-interop-profinet-py:dev",
       "outcome": "pass",
-      "detail": "243 frames map[ARP:7 ICMP:1 ICMPv6:9 IGMPv3:1 PN-DCP:2 PNIO-CM:54 PNIO_PS:169], 0 malformed, 0 warnings",
+      "detail": "270 frames map[ARP:7 ICMP:2 ICMPv6:9 PN-DCP:2 PNIO-CM:56 PNIO_PS:194], 0 malformed, 0 warnings",
       "test": "TestProfinetPyReparameterize"
     },
     {
@@ -3305,7 +3555,7 @@
       "goRole": "IO-Device",
       "image": "profinet-interop-profinet-rs:dev",
       "outcome": "pass",
-      "detail": "capture tick: active, every 20 ms, 351 frames; [{discover true map[device_id:257 device_type:go-profinet interop device gateway:0.0.0.0 ip:10.122.37.20 ip_block_info:1 mac:02:42:0a:7a:25:14 name:otf-dut netmask:255.255.255.0 role:1 vendor_id:61440 vendor_name:PROFIBUS Nutzerorganisation e.V. / GSD] } {device-access true map[allow_mask:0 cyclic:false gap_ms:0 proto:11 read_only:false station:otf-dut type:hello version:0.6.0] } {read 0:1:0xAFF0 true 002000380100f0004f54462d494e5445524f502d3120202020202020303030312020202020202020202020200001560100000000000000000101001e } {write 2:1:0x10:0005 true <nil> } {read 2:1:0x10 true 0005 } {read 1:1:0x7777 false map[pnio:DE80B000] PNIO DE80B000: PNIO error status 0xDE80B000 (Index not supported [ErrorCode1=0xB0, ErrorCode2=0x00])} {device-access-release true map[exit:0] } {implicit 0:1:0xAFF0 true 002000380100f0004f54462d494e5445524f502d3120202020202020303030312020202020202020202020200001560100000000000000000101001e } {cyclic-session true map[allow_mask:165 cyclic:true gap_ms:0 proto:11 read_only:false station:otf-dut type:hello version:0.6.0] } {start-cyclic true map[cycle_ms:32 input_frame_id:49153 input_len:8 out_slot:2 out_subslot:1 output_frame_id:49152 type:cyclic_started] } {cyclic-stats true map[missed:0 rx:129 tx:132 type:stopped] } {stop-cyclic false map[exit:1] PNIO error status 0xDE80B000 (Index not supported [ErrorCode1=0xB0, ErrorCode2=0x00]); PNIO error status 0xDE80B000 (Index not supported [ErrorCode1=0xB0, ErrorCode2=0x00]); PNIO error status 0xDE80B000 (Index not supported [ErrorCode1=0xB0, ErrorCode2=0x00]); PNIO error status 0xDE80B000 (Index not supported [ErrorCode1=0xB0, ErrorCode2=0x00]); PNIO error status 0xDE80B000 (Index not supported [ErrorCode1=0xB0, ErrorCode2=0x00]); PNIO error status 0xDE80B000 (Index not supported [ErrorCode1=0xB0, ErrorCode2=0x00]); PNIO error status 0xDE80B000 (Index not supported [ErrorCode1=0xB0, ErrorCode2=0x00]); PNIO error status 0xDE80B000 (Index not supported [ErrorCode1=0xB0, ErrorCode2=0x00]); PNIO error status 0xDE80B000 (Index not supported [ErrorCode1=0xB0, ErrorCode2=0x00]); PNIO error status 0xDE80B000 (Index not supported [ErrorCode1=0xB0, ErrorCode2=0x00])}]",
+      "detail": "capture tick: active, every 20 ms, 303 frames; [{discover true map[device_id:257 device_type:go-profinet interop device gateway:0.0.0.0 ip:10.110.40.20 ip_block_info:1 mac:02:42:0a:6e:28:14 name:otf-dut netmask:255.255.255.0 role:1 vendor_id:61440 vendor_name:PROFIBUS Nutzerorganisation e.V. / GSD] } {device-access true map[allow_mask:0 cyclic:false gap_ms:0 proto:11 read_only:false station:otf-dut type:hello version:0.6.0] } {read 0:1:0xAFF0 true 002000380100f0004f54462d494e5445524f502d3120202020202020303030312020202020202020202020200001560100000000000000000101001e } {write 2:1:0x10:0005 true <nil> } {read 2:1:0x10 true 0005 } {read 1:1:0x7777 false map[pnio:DE80B000] PNIO DE80B000: PNIO error status 0xDE80B000 (Index not supported [ErrorCode1=0xB0, ErrorCode2=0x00])} {device-access-release true map[exit:0] } {implicit 0:1:0xAFF0 true 002000380100f0004f54462d494e5445524f502d3120202020202020303030312020202020202020202020200001560100000000000000000101001e } {cyclic-session true map[allow_mask:165 cyclic:true gap_ms:0 proto:11 read_only:false station:otf-dut type:hello version:0.6.0] } {start-cyclic true map[cycle_ms:32 input_frame_id:49153 input_len:8 out_slot:2 out_subslot:1 output_frame_id:49152 type:cyclic_started] } {cyclic-stats true map[missed:0 rx:100 tx:103 type:stopped] } {stop-cyclic true map[exit:0] }]",
       "test": "TestProfinetRsController"
     },
     {
@@ -3385,7 +3635,7 @@
       "goRole": "IO-Device",
       "image": "profinet-interop-profinet-rs:dev",
       "outcome": "pass",
-      "detail": "map[1:1:{Data:5253545556575859 Frames:129 Values:42} 3:1:{Data:5253 Frames:129 Values:42}]",
+      "detail": "map[1:1:{Data:48494a4b4c4d4e4f Frames:100 Values:32} 3:1:{Data:4849 Frames:100 Values:32}]",
       "test": "TestProfinetRsController"
     },
     {
@@ -3395,7 +3645,7 @@
       "goRole": "IO-Device",
       "image": "profinet-interop-profinet-rs:dev",
       "outcome": "pass",
-      "detail": "map[missed:0 rx:129 tx:132 type:stopped]",
+      "detail": "map[missed:0 rx:100 tx:103 type:stopped]",
       "test": "TestProfinetRsController"
     },
     {
@@ -3405,7 +3655,7 @@
       "goRole": "IO-Device",
       "image": "profinet-interop-profinet-rs:dev",
       "outcome": "pass",
-      "detail": "[map[alarm_type:1 api:0 high_priority:false host_us:1.796738640611613e+15 name:Diagnosis seq:0 slot:1 subslot:1 type:device_alarm] map[readback_hex: reason:safe output NOT verified shutdown_reason:timer type:alarm]]",
+      "detail": "[map[alarm_type:1 api:0 high_priority:false host_us:1.796767075779797e+15 name:Diagnosis seq:0 slot:1 subslot:1 type:device_alarm]]",
       "test": "TestProfinetRsController"
     },
     {
@@ -3439,6 +3689,16 @@
       "test": "TestProfinetRsController"
     },
     {
+      "feature": "profinet-rs reads the output state (0x8029) before it takes over",
+      "peer": "profinet-rs",
+      "peerRole": "controller",
+      "goRole": "IO-Device",
+      "image": "profinet-interop-profinet-rs:dev",
+      "outcome": "pass",
+      "detail": "[map[code:io_controller_mode msg:--cyclic claims the device's single IO AR: this process is now its IO-controller and provides the outputs. Any controller that held that AR has been displaced. Bench and commissioning only. type:warning]]",
+      "test": "TestProfinetRsController"
+    },
+    {
       "feature": "Device applies profinet-rs's output A5, then the safe image 00 as its last output",
       "peer": "profinet-rs",
       "peerRole": "controller",
@@ -3459,7 +3719,7 @@
       "test": "TestProfinetRsController"
     },
     {
-      "feature": "Safe shutdown: no error besides the 0x8029 reads answered with invalid index",
+      "feature": "Safe shutdown without errors",
       "peer": "profinet-rs",
       "peerRole": "controller",
       "goRole": "IO-Device",
@@ -3469,23 +3729,13 @@
       "test": "TestProfinetRsController"
     },
     {
-      "feature": "profinet-rs ran its safe shutdown to the end and exited unverified (1), not killed",
-      "peer": "profinet-rs",
-      "peerRole": "controller",
-      "goRole": "IO-Device",
-      "image": "profinet-interop-profinet-rs:dev",
-      "outcome": "pass",
-      "detail": "safe map[readback_hex: reason:timer type:safe_shutdown verified_safe:false] stop map[exit:1]",
-      "test": "TestProfinetRsController"
-    },
-    {
       "feature": "Safe output image read back by the controller (0x8029)",
       "peer": "profinet-rs",
       "peerRole": "controller",
       "goRole": "IO-Device",
       "image": "profinet-interop-profinet-rs:dev",
-      "outcome": "n/a",
-      "detail": "go-profinet does not serve RecordOutputDataObjectElement (0x8029); profinet-rs reports an unverified safe shutdown",
+      "outcome": "pass",
+      "detail": "safe map[readback_hex:0016001c01000000010100048000000000800014000a01000000800000000080 reason:timer type:safe_shutdown verified_safe:true] stop map[exit:0] record {SubstituteActive:0 IOCS:[128] Data:[0 0 0 0] IOPS:[128] Substitute:0x2e0e67a3e190} <nil>",
       "test": "TestProfinetRsController"
     },
     {
@@ -3495,7 +3745,17 @@
       "goRole": "IO-Device",
       "image": "profinet-interop-profinet-rs:dev",
       "outcome": "pass",
-      "detail": "AR 626f56e3-1b77-d5e1-0146-29fcc8356994: Connect 58, Write 60, PrmEnd 64",
+      "detail": "AR 6f8f0a7d-956a-b8d7-15bb-4703551ec07c: Connect 58, Write 60, PrmEnd 64",
+      "test": "TestProfinetRsController"
+    },
+    {
+      "feature": "tshark fields: go-profinet's RecordOutputDataObjectElement (0x8029) answers with a SubstituteValue block (mode zero); the safe-shutdown read back has substitute values inactive",
+      "peer": "profinet-rs",
+      "peerRole": "controller",
+      "goRole": "IO-Device",
+      "image": "profinet-interop-profinet-rs:dev",
+      "outcome": "pass",
+      "detail": "[{Frame:53 Fields:map[pn_io.length_data:[4] pn_io.length_iocs:[1] pn_io.length_iops:[1] pn_io.substitute_active_flag:[0x0001] pn_io.substitutionmode:[0x0000]]} {Frame:274 Fields:map[pn_io.length_data:[4] pn_io.length_iocs:[1] pn_io.length_iops:[1] pn_io.substitute_active_flag:[0x0000] pn_io.substitutionmode:[0x0000]]} {Frame:275 Fields:map[pn_io.length_data:[4] pn_io.length_iocs:[1] pn_io.length_iops:[1] pn_io.substitute_active_flag:[0x0000] pn_io.substitutionmode:[0x0000]]}]",
       "test": "TestProfinetRsController"
     },
     {
@@ -3505,7 +3765,7 @@
       "goRole": "-",
       "image": "profinet-interop-profinet-rs:dev",
       "outcome": "pass",
-      "detail": "336 frames map[ARP:7 IP:11 IPv6:10 Raw:1 alarm:4 dcp:10 rt:247 udp:46], 0 undecoded, 0 without a scapy dissector",
+      "detail": "283 frames map[ARP:7 IP:9 IPv6:10 Raw:1 alarm:4 dcp:10 rt:206 udp:36], 0 undecoded, 0 without a scapy dissector",
       "test": "TestProfinetRsController"
     },
     {
@@ -3515,7 +3775,7 @@
       "goRole": "-",
       "image": "profinet-interop-profinet-rs:dev",
       "outcome": "pass",
-      "detail": "336 frames map[ARP:7 ICMP:10 ICMPv6:10 IGMPv3:1 LLDP:1 PN-DCP:10 PNIO-AL:4 PNIO-CM:46 PNIO_PS:247], 0 malformed, 0 warnings",
+      "detail": "283 frames map[ARP:7 ICMP:8 ICMPv6:10 IGMPv3:1 LLDP:1 PN-DCP:10 PNIO-AL:4 PNIO-CM:36 PNIO_PS:206], 0 malformed, 0 warnings",
       "test": "TestProfinetRsController"
     },
     {
@@ -3535,7 +3795,7 @@
       "goRole": "DCP responder",
       "image": "profinet-interop-profinet-rs:dev",
       "outcome": "pass",
-      "detail": "capture tick: active, every 20 ms, 151 frames; [map[device_id:257 device_type:go-profinet interop device gateway:0.0.0.0 ip:10.129.39.20 ip_block_info:1 mac:02:42:0a:81:27:14 name:otf-dut netmask:255.255.255.0 role:1 vendor_id:61440 vendor_name:PROFIBUS Nutzerorganisation e.V. / GSD]]",
+      "detail": "capture tick: active, every 20 ms, 152 frames; [map[device_id:257 device_type:go-profinet interop device gateway:0.0.0.0 ip:10.92.42.20 ip_block_info:1 mac:02:42:0a:5c:2a:14 name:otf-dut netmask:255.255.255.0 role:1 vendor_id:61440 vendor_name:PROFIBUS Nutzerorganisation e.V. / GSD]]",
       "test": "TestProfinetRsDCP"
     },
     {
@@ -3545,7 +3805,7 @@
       "goRole": "DCP responder",
       "image": "profinet-interop-profinet-rs:dev",
       "outcome": "pass",
-      "detail": "map[action:set_name captureTick:capture tick: active, every 20 ms, 1 frames mac:02:42:0a:81:27:14 ok:true proto:11 type:result]",
+      "detail": "map[action:set_name captureTick:capture tick: active, every 20 ms, 1 frames mac:02:42:0a:5c:2a:14 ok:true proto:11 type:result]",
       "test": "TestProfinetRsDCP"
     },
     {
@@ -3565,7 +3825,7 @@
       "goRole": "DCP responder",
       "image": "profinet-interop-profinet-rs:dev",
       "outcome": "pass",
-      "detail": "map[action:set_ip captureTick:capture tick: active, every 20 ms, 2 frames mac:02:42:0a:81:27:14 ok:true proto:11 type:result]",
+      "detail": "map[action:set_ip captureTick:capture tick: active, every 20 ms, 2 frames mac:02:42:0a:5c:2a:14 ok:true proto:11 type:result]",
       "test": "TestProfinetRsDCP"
     },
     {
@@ -3575,7 +3835,7 @@
       "goRole": "DCP responder",
       "image": "profinet-interop-profinet-rs:dev",
       "outcome": "pass",
-      "detail": "map[action:reset captureTick:capture tick: active, every 20 ms, 1 frames mac:02:42:0a:81:27:14 ok:true proto:11 type:result]",
+      "detail": "map[action:reset captureTick:capture tick: active, every 20 ms, 2 frames mac:02:42:0a:5c:2a:14 ok:true proto:11 type:result]",
       "test": "TestProfinetRsDCP"
     },
     {
@@ -3605,7 +3865,7 @@
       "goRole": "DCP responder",
       "image": "profinet-interop-profinet-rs:dev",
       "outcome": "pass",
-      "detail": "map[action:signal captureTick:capture tick: active, every 20 ms, 1 frames dcp_error:5 detail:SET not possible by local reasons error:refused mac:02:42:0a:81:27:14 ok:false proto:11 type:result]",
+      "detail": "map[action:signal captureTick:capture tick: active, every 20 ms, 2 frames dcp_error:5 detail:SET not possible by local reasons error:refused mac:02:42:0a:5c:2a:14 ok:false proto:11 type:result]",
       "test": "TestProfinetRsDCP"
     },
     {
@@ -3615,7 +3875,7 @@
       "goRole": "-",
       "image": "profinet-interop-profinet-rs:dev",
       "outcome": "pass",
-      "detail": "20 frames map[ARP:7 IPv6:8 Raw:1 dcp:4], 0 undecoded, 0 without a scapy dissector",
+      "detail": "29 frames map[ARP:9 IPv6:9 Raw:1 dcp:10], 0 undecoded, 0 without a scapy dissector",
       "test": "TestProfinetRsDCP"
     },
     {
@@ -3625,7 +3885,7 @@
       "goRole": "-",
       "image": "profinet-interop-profinet-rs:dev",
       "outcome": "pass",
-      "detail": "20 frames map[ARP:7 ICMPv6:8 LLDP:1 PN-DCP:4], 0 malformed, 0 warnings",
+      "detail": "29 frames map[ARP:9 ICMPv6:9 LLDP:1 PN-DCP:10], 0 malformed, 0 warnings",
       "test": "TestProfinetRsDCP"
     },
     {
@@ -3635,7 +3895,7 @@
       "goRole": "IO-Device",
       "image": "profinet-interop-profinet-rs:dev",
       "outcome": "pass",
-      "detail": "map[error:dcp: 02:42:0a:67:26:14 rejected Device/NameOfStation: SET not possible by local reasons event:dcp op:set-name]",
+      "detail": "map[error:dcp: 02:42:0a:6a:29:14 rejected Device/NameOfStation: SET not possible by local reasons event:dcp op:set-name]",
       "test": "TestProfinetRsRejectDCPSet"
     },
     {
@@ -3645,7 +3905,7 @@
       "goRole": "IO-Device",
       "image": "profinet-interop-profinet-rs:dev",
       "outcome": "pass",
-      "detail": "capture tick: active, every 20 ms, 591 frames; ",
+      "detail": "capture tick: active, every 20 ms, 546 frames; ",
       "test": "TestProfinetRsRejectDCPSet"
     },
     {
@@ -3655,7 +3915,7 @@
       "goRole": "IO-Device",
       "image": "profinet-interop-profinet-rs:dev",
       "outcome": "pass",
-      "detail": "map[error:dcp: 02:42:0a:67:26:14 rejected Device/NameOfStation: SET not possible by local reasons event:dcp op:set-name]",
+      "detail": "map[error:dcp: 02:42:0a:6a:29:14 rejected Device/NameOfStation: SET not possible by local reasons event:dcp op:set-name]",
       "test": "TestProfinetRsRejectDCPSet"
     },
     {
@@ -3665,7 +3925,7 @@
       "goRole": "IO-Device",
       "image": "profinet-interop-profinet-rs:dev",
       "outcome": "pass",
-      "detail": "[{discover true map[device_id:257 device_type:go-profinet interop device gateway:0.0.0.0 ip:10.103.38.20 ip_block_info:1 mac:02:42:0a:67:26:14 name:otf-dut netmask:255.255.255.0 role:1 vendor_id:61440 vendor_name:PROFIBUS Nutzerorganisation e.V. / GSD] } {device-access true map[allow_mask:0 cyclic:false gap_ms:0 proto:11 read_only:false station:otf-dut type:hello version:0.6.0] } {read 0:1:0xAFF0 true 002000380100f0004f54462d494e5445524f502d3120202020202020303030312020202020202020202020200001560100000000000000000101001e } {device-access-release true map[exit:0] }]",
+      "detail": "[{discover true map[device_id:257 device_type:go-profinet interop device gateway:0.0.0.0 ip:10.106.41.20 ip_block_info:1 mac:02:42:0a:6a:29:14 name:otf-dut netmask:255.255.255.0 role:1 vendor_id:61440 vendor_name:PROFIBUS Nutzerorganisation e.V. / GSD] } {device-access true map[allow_mask:0 cyclic:false gap_ms:0 proto:11 read_only:false station:otf-dut type:hello version:0.6.0] } {read 0:1:0xAFF0 true 002000380100f0004f54462d494e5445524f502d3120202020202020303030312020202020202020202020200001560100000000000000000101001e } {device-access-release true map[exit:0] }]",
       "test": "TestProfinetRsRejectDCPSet"
     },
     {
