@@ -218,17 +218,26 @@ octet of one output submodule (`--initial-level`), as `serve` does.
   reports an unverified safe shutdown (exit 1), when the device does not
   serve it; `--tolerate-missing-io-records` lets it go on.
 - Control/Signal carries BlockQualifier 0x0001 and the duration in 100 ms
-  units as SignalValue (0x001E for its 3 s); profinet-py sends SignalValue
-  0x0100.
+  units as SignalValue (0x001E for its 3 s). Wireshark's dissector names
+  one SignalValue, 0x0100 "Flash Once"; profinet-py sends BlockQualifier
+  0x0000 with 0x0100 and calls it the only value IEC 61158-6-10 defines
+  (its duration argument is ignored); p-net ignores the value. This is
+  likely an encoding defect of profinet-rs, whose encoder cites
+  profinet-py's `signal_device`; IEC 61158-6-10 is not public and was not
+  read, so it stays a waiver (`profinet-rs-signal-value`), not a verdict.
 - **Quiet networks**: profinet-rs reads frames with libpcap (immediate
   mode, 1 ms timeout). On the harness's veth network (Docker Desktop's
   linuxkit kernel 7.0 with Debian's libpcap 1.10.3 and 1.10.5) a read
   returns only when a later frame arrives, so a DCP Identify answered once
   waits for ever. The adapter sends a PROFINET frame (FrameID 0xFFFF) to
-  its own MAC every 20 ms: profinet-rs's capture sees it as an outgoing
-  frame, and the bridge does not forward it (a capture at the peer shows
-  none). A network with other traffic
-  needs no such frame.
+  its own MAC every 20 ms (`--capture-tick-ms`, 0 turns it off; since
+  contract 1.8 every `controller` and `dcp` document reports it as
+  `captureTick`): profinet-rs's capture sees it as an outgoing frame, and
+  the bridge does not forward it (a capture at the peer shows none). It
+  still wakes profinet-rs's reads, so quiet-network and startup-latency
+  findings with profinet-rs are qualified by it. A network with other
+  traffic needs no such frame; the read-deadline handling deserves a fix
+  upstream (libpcap or profinet-rs).
 - Cyclic exchange from a process on a general-purpose OS: its default
   watchdog factor 6 at 16 ms can end the link on a scheduling pause; its
   own help advises a larger factor there.
