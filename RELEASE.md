@@ -37,6 +37,45 @@ Tags are immutable. A fix is a new version.
 
 ---
 
+## v0.20.0
+
+**Date:** 2026-12-08
+**Previous release:** v0.19.0
+
+## Summary
+
+pnio-rs v0.2.0's LLDP and PDEV records are tested: its capability
+document declares `lldp`, and the matrix gets IDs for go-profinet's new
+checks of them.
+
+## Changes
+
+### Added
+
+- **matrix/ids.tsv**: `TestPnioRsLLDP` (LLDP neighbor, PNIO PortStatus
+  TLV, PNIO ChassisMAC TLV) and two `TestPnioRsController` checks
+  (PDPortDataReal 0x802A and PDRealData 0xF841 decoded). In a local run of
+  go-profinet against the v0.19.0 images all pass: pnio-rs announces
+  `port-001.pnio-dut` with its MAC as ChassisMAC, and both records decode
+  with port 0x8001.
+
+### Changed
+
+- **adapters/pnio-rs**: the capability document declares `lldp: true`.
+- **docs/INTEROPERABILITY.md**: pnio-rs's LLDP and PDEV records.
+- **versions.yaml**: `interop_version` 0.20.0.
+
+### Notes
+
+- The matrix (docs/MATRIX.md) is still v0.18.0's; the new checks join it
+  when it is regenerated from go-profinet's Interop workflow.
+
+### Breaking
+
+None.
+
+---
+
 ## v0.19.0
 
 **Date:** 2026-12-08

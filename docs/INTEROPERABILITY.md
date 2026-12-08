@@ -155,9 +155,10 @@ from which go-profinet derives the expected configuration
   such).
 - Since v0.2.0 answers DCP Get, Set NameOfStation (temporary), Signal and
   ResetToFactory, which go-profinet's `TestPnioRsDCP` exercises (v0.1.0
-  answered Identify only). v0.2.0 also sends LLDP and serves PDEV records
-  (its release notes); the adapter still declares `lldp: false` because no
-  test here has checked them. No ModuleDiffBlock (a mismatch rejects
+  answered Identify only). Since v0.2.0 it also sends LLDP with the PNIO
+  PortStatus and ChassisMAC TLVs (`TestPnioRsLLDP`) and serves
+  PDPortDataReal (0x802A) and PDRealData (0xF841) for its port 0x8001
+  (`TestPnioRsController`). No ModuleDiffBlock (a mismatch rejects
   Connect); no diagnosis records or I&M4 (invalid index); low-priority
   diagnosis alarms only.
 - Agrees with go-profinet and p-net on the 56-octet I&M1 record.
