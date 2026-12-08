@@ -37,6 +37,52 @@ Tags are immutable. A fix is a new version.
 
 ---
 
+## v0.20.1
+
+**Date:** 2026-12-08
+**Previous release:** v0.20.0
+
+## Summary
+
+The matrix is regenerated with pnio-rs v0.2.0: 402 checks, 383 pass,
+0 fail, 5 n/a, 14 known differences (v0.18.0's: 376, 355, 0, 7, 14).
+
+## Changes
+
+### Changed
+
+- **Matrix** (docs/MATRIX.md, matrix/results.json,
+  matrix/interop-result-v1.json): regenerated with `make matrix` from
+  go-profinet v0.33.0 (`69e6470`) with the images of this repository's
+  v0.20.0: Interop run 48169238210 and Kernel MRP run 48169245332 of
+  go-profinet, both successful (49 result files; the Interop run's
+  TestMRP*_mrp.json left out, as go-profinet's Matrix step does).
+- **versions.yaml**: `interop_version` 0.20.1.
+
+Compared with v0.18.0's matrix by stable ID:
+
+- **Added (29, all pass)**: pnio-rs v0.2.0's DCP Get, Set NameOfStation
+  and back, Signal and ResetToFactory (7), LLDP neighbor with the PNIO
+  PortStatus and ChassisMAC TLVs (3), PDPortDataReal and PDRealData (2);
+  the first-output campaign against p-net (6) and pnio-rs (7); p-net's
+  0x8029 answer decoded; profinet-rs reading go-profinet's 0x8029 before
+  its takeover, its safe shutdown without errors, and tshark decoding
+  go-profinet's 0x8029 answer.
+- **Changed (1)**: profinet-rs's safe output image read back (0x8029)
+  goes from n/a to pass: go-profinet v0.33.0 serves 0x8029.
+- **Removed (3)**: pnio-rs's n/a "DCP Get/Set NameOfStation/Signal/Reset",
+  replaced by the seven DCP checks; profinet-rs's "safe shutdown: no error
+  besides the 0x8029 reads answered with invalid index" and "ran its safe
+  shutdown to the end and exited unverified", replaced by the 0x8029
+  checks above (announced in v0.18.0's notes). Their IDs stay in
+  matrix/ids.tsv for older results.
+
+### Breaking
+
+None.
+
+---
+
 ## v0.20.0
 
 **Date:** 2026-12-08

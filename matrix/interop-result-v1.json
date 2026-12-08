@@ -1,7 +1,7 @@
 {
  "contractVersion": "1.8",
- "finishedAt": "2026-12-08T14:09:50+00:00",
- "gitSha": "e0a8cc80432838ea2d418299a0c4e60309e200ca",
+ "finishedAt": "2026-12-08T21:59:07+00:00",
+ "gitSha": "b3ad4b7cdfc4635a9c94fffbe96e2c5905e0bc7a",
  "host": {
   "arch": "unrecorded",
   "os": "unrecorded"
@@ -10,8 +10,8 @@
   {
    "independent": false,
    "name": "go-profinet",
-   "revision": "ed3a01bcae317a09f1ed6456c15ffbd5aa6d7587",
-   "version": "v0.32.0-2-ged3a01b"
+   "revision": "69e64700dc6943a201c337300f1bc73079bc8d1c",
+   "version": "v0.33.0"
   },
   {
    "independent": true,
@@ -50,8 +50,8 @@
    "independent": true,
    "license": "MIT OR Apache-2.0",
    "name": "pnio-rs",
-   "revision": "798500c1bf3726a1bf015c43f39c6ae2a2d55b28",
-   "version": "v0.1.0"
+   "revision": "60ac7651495c10dc68a69c1680535ad868f83e94",
+   "version": "v0.2.0"
   },
   {
    "independent": true,
@@ -87,7 +87,7 @@
    "version": "v4.0"
   }
  ],
- "interopVersion": "0.18.0",
+ "interopVersion": "0.20.0",
  "repository": "otfabric/profinet-interop",
  "reproduce": "PROFINET_INTEROP_RESULTS=dir make -C ../go-profinet interop && make matrix RESULTS=dir SUT_VERSION=<version>",
  "results": [
@@ -235,6 +235,162 @@
     "sut": "go-profinet"
    },
    "suite": "dcpdhcpdecoders"
+  },
+  {
+   "durationMs": 0,
+   "feature": "p-net, first output 1s after the ApplicationReady (4xDHT): the capture shows the delay",
+   "id": "firstoutputpnet.1s-4xdht-the-capture-shows-the-delay",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnet",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "firstoutputpnet"
+  },
+  {
+   "durationMs": 0,
+   "feature": "p-net, first output 1s after the ApplicationReady (4xDHT): the AR survives",
+   "id": "firstoutputpnet.1s-4xdht-the-ar-survives",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnet",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "firstoutputpnet"
+  },
+  {
+   "durationMs": 0,
+   "feature": "p-net, first output 3s after the ApplicationReady (12xDHT-records): the capture shows the delay",
+   "id": "firstoutputpnet.3s-12xdht-records-the-capture-shows-the-delay",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnet",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "firstoutputpnet"
+  },
+  {
+   "durationMs": 0,
+   "feature": "p-net, first output 3s after the ApplicationReady (12xDHT-records): the AR survives",
+   "id": "firstoutputpnet.3s-12xdht-records-the-ar-survives",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnet",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "firstoutputpnet"
+  },
+  {
+   "durationMs": 0,
+   "feature": "p-net, first output 3s after the ApplicationReady (12xDHT-records): the records read while the outputs are held back are answered",
+   "id": "firstoutputpnet.3s-12xdht-records-the-records-read-while-the-outputs-are",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnet",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "firstoutputpnet"
+  },
+  {
+   "durationMs": 0,
+   "feature": "p-net, first output 12s after the ApplicationReady (beyond-CMI): the device aborts the AR at the CM activity timeout (10 s), before any output frame",
+   "id": "firstoutputpnet.12s-beyond-cmi-the-device-aborts-the-ar-at-the-cm-activity",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnet",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "firstoutputpnet"
+  },
+  {
+   "durationMs": 0,
+   "feature": "pnio-rs, first output 1s after the ApplicationReady (4xDHT): the capture shows the delay",
+   "id": "firstoutputpniors.1s-4xdht-the-capture-shows-the-delay",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnio-rs",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "firstoutputpniors"
+  },
+  {
+   "durationMs": 0,
+   "feature": "pnio-rs, first output 1s after the ApplicationReady (4xDHT): the AR survives",
+   "id": "firstoutputpniors.1s-4xdht-the-ar-survives",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnio-rs",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "firstoutputpniors"
+  },
+  {
+   "durationMs": 0,
+   "feature": "pnio-rs, first output 3s after the ApplicationReady (12xDHT-records): the capture shows the delay",
+   "id": "firstoutputpniors.3s-12xdht-records-the-capture-shows-the-delay",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnio-rs",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "firstoutputpniors"
+  },
+  {
+   "durationMs": 0,
+   "feature": "pnio-rs, first output 3s after the ApplicationReady (12xDHT-records): the AR survives",
+   "id": "firstoutputpniors.3s-12xdht-records-the-ar-survives",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnio-rs",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "firstoutputpniors"
+  },
+  {
+   "durationMs": 0,
+   "feature": "pnio-rs, first output 3s after the ApplicationReady (12xDHT-records): the records read while the outputs are held back are answered",
+   "id": "firstoutputpniors.3s-12xdht-records-the-records-read-while-the-outputs-are",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnio-rs",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "firstoutputpniors"
+  },
+  {
+   "durationMs": 0,
+   "feature": "pnio-rs, first output 12s after the ApplicationReady (beyond-CMI): the capture shows the delay",
+   "id": "firstoutputpniors.12s-beyond-cmi-the-capture-shows-the-delay",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnio-rs",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "firstoutputpniors"
+  },
+  {
+   "durationMs": 0,
+   "feature": "pnio-rs, first output 12s after the ApplicationReady (beyond-CMI): the AR survives",
+   "id": "firstoutputpniors.12s-beyond-cmi-the-ar-survives",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnio-rs",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "firstoutputpniors"
   },
   {
    "durationMs": 0,
@@ -468,7 +624,7 @@
    "feature": "MRA: umrp MRA as a client keeps taking the manager role back",
    "id": "mrpauto.umrp.go-profinet-best.mra-umrp-mra-as-a-client-keeps-taking-the-manager-role-back",
    "outcome": "known-difference",
-   "reason": "18 role changes on n2 in 3 s of a settled ring: umrp's MRC test monitor ignores the tests of the manager it gave way to (state_machine.c, mrp_mra_recv_ring_test) and reclaims the role after TSTNRmax intervals; seen with a umrp manager too",
+   "reason": "2 role changes on n2 in 3 s of a settled ring: umrp's MRC test monitor ignores the tests of the manager it gave way to (state_machine.c, mrp_mra_recv_ring_test) and reclaims the role after TSTNRmax intervals; seen with a umrp manager too",
    "roles": {
     "peer": "umrp",
     "sut": "go-profinet",
@@ -565,7 +721,7 @@
    "feature": "MRA: umrp MRA as a client keeps taking the manager role back",
    "id": "mrpauto.umrp.peer-best.mra-umrp-mra-as-a-client-keeps-taking-the-manager-role-back",
    "outcome": "known-difference",
-   "reason": "14 role changes on n3 in 3 s of a settled ring: umrp's MRC test monitor ignores the tests of the manager it gave way to (state_machine.c, mrp_mra_recv_ring_test) and reclaims the role after TSTNRmax intervals; seen with a umrp manager too",
+   "reason": "26 role changes on n3 in 3 s of a settled ring: umrp's MRC test monitor ignores the tests of the manager it gave way to (state_machine.c, mrp_mra_recv_ring_test) and reclaims the role after TSTNRmax intervals; seen with a umrp manager too",
    "roles": {
     "peer": "umrp",
     "sut": "go-profinet",
@@ -2117,6 +2273,18 @@
   },
   {
    "durationMs": 0,
+   "feature": "RecordOutputDataObjectElement (0x8029) of p-net decoded: 8 octets of output data and a SubstituteValue block (mode zero)",
+   "id": "pnetcontroller.recordoutputdataobjectelement-0x8029-of-p-net-decoded-8-octets",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnet",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "pnetcontroller"
+  },
+  {
+   "durationMs": 0,
    "feature": "WriteMultiple of two records",
    "id": "pnetcontroller.writemultiple-of-two-records",
    "outcome": "pass",
@@ -3081,6 +3249,30 @@
   },
   {
    "durationMs": 0,
+   "feature": "PDPortDataReal (0x802A) decoded",
+   "id": "pniorscontroller.pdportdatareal-0x802a-decoded",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnio-rs",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "pniorscontroller"
+  },
+  {
+   "durationMs": 0,
+   "feature": "PDRealData (0xF841) decoded",
+   "id": "pniorscontroller.pdrealdata-0xf841-decoded",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnio-rs",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "pniorscontroller"
+  },
+  {
+   "durationMs": 0,
    "feature": "Cyclic echo of 16 REAL outputs",
    "id": "pniorscontroller.cyclic-echo-of-16-real-outputs",
    "outcome": "pass",
@@ -3187,16 +3379,123 @@
   },
   {
    "durationMs": 0,
-   "feature": "DCP Get/Set NameOfStation/Signal/Reset (pnio-rs)",
-   "id": "pniorsdcp.dcp-get-set-nameofstation-signal-reset-pnio-rs",
-   "outcome": "unsupported",
-   "reason": "pnio-rs v0.1.0 does not implement them",
+   "feature": "DCP Get (all blocks)",
+   "id": "pniorsdcp.dcp-get-all-blocks",
+   "outcome": "pass",
    "roles": {
     "peer": "pnio-rs",
     "sut": "go-profinet",
     "sut-role": "IO-Controller"
    },
    "suite": "pniorsdcp"
+  },
+  {
+   "durationMs": 0,
+   "feature": "DCP Set NameOfStation (temporary)",
+   "id": "pniorsdcp.dcp-set-nameofstation-temporary",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnio-rs",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "pniorsdcp"
+  },
+  {
+   "durationMs": 0,
+   "feature": "DCP Identify by the new name",
+   "id": "pniorsdcp.dcp-identify-by-the-new-name",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnio-rs",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "pniorsdcp"
+  },
+  {
+   "durationMs": 0,
+   "feature": "DCP Set NameOfStation back",
+   "id": "pniorsdcp.dcp-set-nameofstation-back",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnio-rs",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "pniorsdcp"
+  },
+  {
+   "durationMs": 0,
+   "feature": "DCP Signal",
+   "id": "pniorsdcp.dcp-signal",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnio-rs",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "pniorsdcp"
+  },
+  {
+   "durationMs": 0,
+   "feature": "DCP ResetToFactory (communication)",
+   "id": "pniorsdcp.dcp-resettofactory-communication",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnio-rs",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "pniorsdcp"
+  },
+  {
+   "durationMs": 0,
+   "feature": "Reset clears the station name",
+   "id": "pniorsdcp.reset-clears-the-station-name",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnio-rs",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "pniorsdcp"
+  },
+  {
+   "durationMs": 0,
+   "feature": "LLDP neighbor (pnio-rs)",
+   "id": "pniorslldp.lldp-neighbor-pnio-rs",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnio-rs",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "pniorslldp"
+  },
+  {
+   "durationMs": 0,
+   "feature": "LLDP PNIO PortStatus TLV",
+   "id": "pniorslldp.lldp-pnio-portstatus-tlv",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnio-rs",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "pniorslldp"
+  },
+  {
+   "durationMs": 0,
+   "feature": "LLDP PNIO ChassisMAC TLV",
+   "id": "pniorslldp.lldp-pnio-chassismac-tlv",
+   "outcome": "pass",
+   "roles": {
+    "peer": "pnio-rs",
+    "sut": "go-profinet",
+    "sut-role": "IO-Controller"
+   },
+   "suite": "pniorslldp"
   },
   {
    "durationMs": 0,
@@ -4194,6 +4493,18 @@
   },
   {
    "durationMs": 0,
+   "feature": "profinet-rs reads the output state (0x8029) before it takes over",
+   "id": "profinetrscontroller.profinet-rs-reads-the-output-state-0x8029-before-it-takes",
+   "outcome": "pass",
+   "roles": {
+    "peer": "profinet-rs",
+    "sut": "go-profinet",
+    "sut-role": "IO-Device"
+   },
+   "suite": "profinetrscontroller"
+  },
+  {
+   "durationMs": 0,
    "feature": "Device applies profinet-rs's output A5, then the safe image 00 as its last output",
    "id": "profinetrscontroller.cyclic-output-from-profinet-rs-at-the-device-then-its-safe",
    "outcome": "pass",
@@ -4218,20 +4529,8 @@
   },
   {
    "durationMs": 0,
-   "feature": "Safe shutdown: no error besides the 0x8029 reads answered with invalid index",
-   "id": "profinetrscontroller.safe-shutdown-no-error-besides-the-0x8029-reads-answered",
-   "outcome": "pass",
-   "roles": {
-    "peer": "profinet-rs",
-    "sut": "go-profinet",
-    "sut-role": "IO-Device"
-   },
-   "suite": "profinetrscontroller"
-  },
-  {
-   "durationMs": 0,
-   "feature": "profinet-rs ran its safe shutdown to the end and exited unverified (1), not killed",
-   "id": "profinetrscontroller.profinet-rs-ran-its-safe-shutdown-to-the-end-and-exited",
+   "feature": "Safe shutdown without errors",
+   "id": "profinetrscontroller.safe-shutdown-without-errors",
    "outcome": "pass",
    "roles": {
     "peer": "profinet-rs",
@@ -4244,8 +4543,7 @@
    "durationMs": 0,
    "feature": "Safe output image read back by the controller (0x8029)",
    "id": "profinetrscontroller.safe-output-image-read-back-by-the-controller-0x8029",
-   "outcome": "unsupported",
-   "reason": "go-profinet does not serve RecordOutputDataObjectElement (0x8029); profinet-rs reports an unverified safe shutdown",
+   "outcome": "pass",
    "roles": {
     "peer": "profinet-rs",
     "sut": "go-profinet",
@@ -4257,6 +4555,18 @@
    "durationMs": 0,
    "feature": "tshark fields: parameterisation record written in the cyclic AR between Connect and PrmEnd (same ARUUID)",
    "id": "profinetrscontroller.parameterisation-record-written-between-connect-and-prmend",
+   "outcome": "pass",
+   "roles": {
+    "peer": "profinet-rs",
+    "sut": "go-profinet",
+    "sut-role": "IO-Device"
+   },
+   "suite": "profinetrscontroller"
+  },
+  {
+   "durationMs": 0,
+   "feature": "tshark fields: go-profinet's RecordOutputDataObjectElement (0x8029) answers with a SubstituteValue block (mode zero); the safe-shutdown read back has substitute values inactive",
+   "id": "profinetrscontroller.tshark-fields-go-profinet-s-recordoutputdataobjectelement",
    "outcome": "pass",
    "roles": {
     "peer": "profinet-rs",
@@ -4584,14 +4894,14 @@
   }
  ],
  "schemaVersion": "1.0",
- "startedAt": "2026-12-08T14:09:50+00:00",
+ "startedAt": "2026-12-08T21:59:07+00:00",
  "summary": {
   "fail": 0,
   "infra-error": 0,
   "known-difference": 14,
   "not-tested": 0,
-  "pass": 355,
-  "unsupported": 7
+  "pass": 383,
+  "unsupported": 5
  },
  "waivers": [
   {
