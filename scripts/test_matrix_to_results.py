@@ -81,6 +81,16 @@ class Convert(unittest.TestCase):
         self.assertFalse(impl["pnet-profile"]["independent"])
         self.assertTrue(convert(row("pass"))["implementations"][1]["independent"])
 
+    def test_a_derived_stack_is_not_independent(self):
+        doc = mr.convert([row("pass", peer="profinet-rs")], "2026-12-08T00:00:00+00:00", "make matrix", IDS, WAIVERS,
+                         {"profinet-rs": {"version": "0.6.0", "independent_engine": "false"}}, SUT)
+        impl = {i["name"]: i for i in doc["implementations"]}
+        self.assertFalse(impl["profinet-rs"]["independent"])
+
+    def test_versions_yaml_marks_profinet_rs_derived(self):
+        self.assertEqual(mr.pins()["profinet-rs"]["independent_engine"], "false")
+        self.assertNotIn("independent_engine", mr.pins()["profinet-py"])
+
     def test_the_document_names_the_sut_version_given(self):
         doc = convert(row("pass"))
         self.assertEqual(doc["implementations"][0], {"name": "go-profinet", "version": "v1.2.3",

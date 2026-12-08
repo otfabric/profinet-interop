@@ -60,6 +60,7 @@
         "epm": { "$ref": "#/$defs/flag" },
         "rpcFragmentation": { "$ref": "#/$defs/flag" },
         "gsdml": { "$ref": "#/$defs/flag" },
+        "rejectDCPSet": { "$ref": "#/$defs/flag" },
         "snmp": { "$ref": "#/$defs/flag" },
         "mrm": { "$ref": "#/$defs/flag" },
         "mrc": { "$ref": "#/$defs/flag" },
@@ -82,7 +83,8 @@
         "name": { "type": "string", "minLength": 1 },
         "version": { "type": "string" },
         "revision": { "type": "string" },
-        "independentEngine": { "type": "boolean", "description": "false for an image whose stack is not independent of the systems tested against it (adapter otfabric)." }
+        "independentEngine": { "type": "boolean", "description": "false for an image whose stack is not independent of the systems tested against it (adapter otfabric) or of another adapter's stack (derivedFrom)." },
+        "derivedFrom": { "type": "string", "minLength": 1, "description": "The stack this one is derived from, when it is not independent of it (profinet-rs: profinet-py). Since contract 1.7." }
       }
     }
   },

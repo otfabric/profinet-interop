@@ -13,8 +13,8 @@ run-name: "Candidate upstream probe by @${{ github.actor }}"
 # p-net is pinned to its last complete GPLv3 tree and compared with the newest
 # GPL release tag; its later trees (the "public" branch and its releases) are
 # evaluation snapshots without ports: reported and flagged, never a candidate.
-# pnio-rs is pinned to a release tag, profinet-py, pnio-dcp and scapy to a
-# PyPI release. tshark (Debian trixie, pinned by its Debian version) and
+# pnio-rs is pinned to a release tag, profinet-rs to a commit of main,
+# profinet-py, pnio-dcp and scapy to a PyPI release. tshark (Debian trixie, pinned by its Debian version) and
 # netsnmp (Debian bookworm, pinned by Debian) are Debian packages: reported,
 # not built as a candidate.
 #
@@ -71,7 +71,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        adapter: [pnet, pnio-rs, profinet-py, pnio-dcp, scapy, tshark, umrp, mrp, netsnmp]
+        adapter: [pnet, pnio-rs, profinet-py, profinet-rs, pnio-dcp, scapy, tshark, umrp, mrp, netsnmp]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -190,15 +190,15 @@ jobs:
             echo "### Pin locations"
             echo
             echo "Every adapter pins its upstream in \`adapters/<name>/Dockerfile\` as \`ARG UPSTREAM_VERSION\`"
-            echo "(a release: pnio-rs, profinet-py, pnio-dcp, scapy, umrp) and/or \`ARG UPSTREAM_SHA\` (a commit: pnet,"
-            echo "pnio-rs, umrp, mrp), with \`ARG UPSTREAM_SHA256\` for the pnio-dcp wheel, mirrored in \`versions.yaml\`;"
+            echo "(a release: pnio-rs, profinet-py, profinet-rs, pnio-dcp, scapy, umrp) and/or \`ARG UPSTREAM_SHA\` (a commit: pnet,"
+            echo "pnio-rs, profinet-rs, umrp, mrp), with \`ARG UPSTREAM_SHA256\` for the pnio-dcp wheel, mirrored in \`versions.yaml\`;"
             echo "\`scripts/check-versions.sh\` checks that they agree. tshark is the Debian trixie package"
             echo "at \`ARG UPSTREAM_VERSION\`, netsnmp the Debian bookworm package (\`versions.yaml\` records its version)."
             echo
             echo "### How to read this"
             echo
             echo "- **Looked up in**: p-net is compared with its newest GPL release tag; pnio-rs with its newest"
-            echo "  GitHub release; profinet-py, pnio-dcp and scapy with PyPI; tshark with Debian trixie, netsnmp with Debian bookworm."
+            echo "  GitHub release; profinet-rs and mrp with the head of their default branch; profinet-py, pnio-dcp and scapy with PyPI; tshark with Debian trixie, netsnmp with Debian bookworm."
             echo "- **Update? = yes** means the pin is not the latest upstream. **flagged** notes say why the latest"
             echo "  is not taken at face value (p-net trees after the pin are not GPL-complete)."
             echo "- **Candidate check** builds the adapter on that upstream and runs the smoke test, its capability"

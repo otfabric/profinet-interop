@@ -18,7 +18,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 python3 -c 'import jsonschema' 2>/dev/null \
 	|| { echo "check-contract: the capability check needs the jsonschema package (pip install jsonschema==4.26.0)" >&2; exit 2; }
 adapters=("$@")
-[ ${#adapters[@]} -gt 0 ] || adapters=(pnet pnio-rs profinet-py pnio-dcp scapy tshark umrp mrp netsnmp)
+[ ${#adapters[@]} -gt 0 ] || adapters=(pnet pnio-rs profinet-py profinet-rs pnio-dcp scapy tshark umrp mrp netsnmp)
 fail=0
 for a in "${adapters[@]}"; do
 	img=$(image_of "$a")

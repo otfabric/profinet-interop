@@ -5,8 +5,8 @@
 # builds them, make images); publishable: whether the licences would allow
 # it (not for GPL code).
 
-interop_version: "0.16.2"
-contract_version: "1.6"        # docs/CONTAINER_CONTRACT.md
+interop_version: "0.17.0"
+contract_version: "1.7"        # docs/CONTAINER_CONTRACT.md
 
 # Multi-arch index digests; scripts/check-versions.sh fails when an adapter
 # Dockerfile uses a base image that is not listed here.
@@ -14,6 +14,8 @@ base_images:
   debian: "docker.io/library/debian:bookworm-20251020-slim@sha256:78d2f66e0fec9e5a39fb2c72ea5e052b548df75602b5215ed01a17171529f706"
   python: "docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c"
   rust: "docker.io/library/rust:1.90-bookworm@sha256:3914072ca0c3b8aad871db9169a651ccfce30cf58303e5d6f2db16d1d8a7e58f"
+  # profinet-rs (its rust-toolchain.toml pins Rust 1.93.0).
+  rust-1.93: "docker.io/library/rust:1.93.0-bookworm@sha256:d0a4aa3ca2e1088ac0c81690914a0d810f2eee188197034edf366ed010a2b382"
   # Used only by own/go-profinet (the otfabric image), not by an adapter.
   golang: "docker.io/library/golang:1.27.2-trixie@sha256:47667934874913a449b96faa7ef4777fa285d9ec29126ee80ed61c45b7cccf0e"
   # own/go-profinet and the tshark adapter (Debian 13.7).
@@ -117,6 +119,27 @@ implementations:
     published: false
     publishable: false
     note: "Installed from PyPI into a locally built image; not redistributed."
+
+  profinet-rs:
+    status: implemented
+    upstream: "profinet-rs (Roman Passler), a Rust port of profinet-py"
+    repository: "https://github.com/pasrom/profinet-rs"
+    version: "0.6.0"
+    revision: "c9b6f155338941d2c88710f99aa5e381c393229c"   # main, 2026-12-01: after v0.6.0 (Connect and IOCR layout, RejectDCPsetRequests)
+    license: "GPL-3.0-only"
+    language: "Rust"
+    roles: [controller, dcp-tool]
+    independent_engine: false
+    derived_from: profinet-py
+    published: false
+    publishable: false
+    note: >-
+      Derived from profinet-py (its golden vectors are generated with
+      profinet-py): a peer for what it does differently, not an independent
+      engine. Built locally from the pinned commit; the adapter drives its
+      serve line protocol (11). The adapter sends a PROFINET frame to its own
+      MAC every 20 ms so that profinet-rs's libpcap reads return on the
+      quiet veth network (adapters/profinet-rs/adapter.py, tick).
 
   pnio-dcp:
     status: implemented

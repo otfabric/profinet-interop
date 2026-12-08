@@ -6,7 +6,8 @@ Independent PROFINET IO implementations packaged as containers behind one
 command-line contract, so that a PROFINET implementation under test can be
 run against them on a real Layer 2 network: the IO-Device of rt-labs
 **p-net** and of **pnio-rs**, the IO-Controller and DCP tool of
-**profinet-py**, the DCP tool **pnio-dcp**, two MRP ring nodes, **umrp**
+**profinet-py** and of **profinet-rs** (a Rust port of profinet-py, not an
+independent engine), the DCP tool **pnio-dcp**, two MRP ring nodes, **umrp**
 and Microchip's **mrp**, the SNMP manager of **Net-SNMP**, and two
 independent decoders, **scapy** and **tshark**, that check every capture.
 
@@ -23,6 +24,7 @@ results the [interoperability matrix](docs/MATRIX.md) is generated from.
 | `pnet` | [rt-labs p-net](https://github.com/rtlabs-com/p-net) | `ea5e554` (2023-11-10) | GPL-3.0-only or commercial | IO-Device (C) | IO-Controller, DCP requester, LLDP agent |
 | `pnio-rs` | [pnio-rs](https://github.com/core-engineering/pnio-rs) | v0.1.0 | MIT OR Apache-2.0 | IO-Device (Rust) | IO-Controller, DCP requester |
 | `profinet-py` | [profinet-py](https://github.com/f0rw4rd/profinet-py) | 0.6.6 | GPL-3.0-only or commercial | IO-Controller, DCP tool (Python) | IO-Device, DCP responder |
+| `profinet-rs` | [profinet-rs](https://github.com/pasrom/profinet-rs), derived from profinet-py | 0.6.0 `c9b6f15` (main, after v0.6.0) | GPL-3.0-only | IO-Controller, DCP tool (Rust) | IO-Device, DCP responder |
 | `pnio-dcp` | [pnio-dcp](https://gitlab.com/pyshacks/pnio_dcp) | 1.2.0 | MIT | DCP tool (Python) | DCP responder |
 | `scapy` | [scapy](https://scapy.net) contrib pnio | 2.8.0 | GPL-2.0-only | decoder | every capture |
 | `tshark` | Wireshark tshark | 4.4.19 (Debian trixie 4.4.19-0+deb13u1) | GPL-2.0-or-later | decoder | every capture |

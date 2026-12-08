@@ -37,6 +37,91 @@ Tags are immutable. A fix is a new version.
 
 ---
 
+## v0.17.0
+
+**Date:** 2026-12-08
+**Previous release:** v0.16.2
+
+## Summary
+
+A new adapter, `profinet-rs`: the IO-Controller and DCP tool of
+[pasrom/profinet-rs](https://github.com/pasrom/profinet-rs), a Rust port of
+profinet-py (GPL-3.0-only), built locally from a pinned commit of main.
+It is **not an independent engine**: its wire behaviour follows profinet-py
+and its golden vectors are generated with profinet-py. It is a peer for
+what it does differently (docs/INTEROPERABILITY.md): one
+ExpectedSubmoduleBlockReq per slot, a submodule without process data as a
+zero-length input, IOCS placement, RejectDCPsetRequests in the IO AR and
+the Device-Access AR, parameterisation records before PrmEnd. Contract
+1.7 adds the adapter's `controller` and `dcp`, the capability
+`upstream.derivedFrom` and the feature `rejectDCPSet`. The matrix is not
+regenerated.
+
+## Changes
+
+### Added
+
+- **adapters/profinet-rs**: profinet-rs 0.6.0 at
+  `c9b6f155338941d2c88710f99aa5e381c393229c` (main, 2026-12-01, after the
+  tag v0.6.0: the Connect and IOCR layout of IEC 61158-6-10 and
+  RejectDCPsetRequests came after it), built with Rust 1.93.0 (its
+  `rust-toolchain.toml`) on `rust:1.93.0-bookworm` pinned by digest. The
+  adapter (Python) drives profinet-rs's `discover --json`, its `serve`
+  line protocol (11) for records and the cyclic AR, `read --implicit`,
+  and its DCP `--json` answers. It refuses no `serve` protocol silently: a
+  hello line of another protocol fails the step.
+- **Quiet-network tick**: profinet-rs's libpcap reads (immediate mode,
+  1 ms timeout) returned only when a later frame arrived on the harness's
+  veth network (Docker Desktop's linuxkit kernel 7.0; Debian's libpcap
+  1.10.3 and 1.10.5), so a DCP Identify answered once waited for ever.
+  The adapter sends a PROFINET frame (FrameID 0xFFFF) to its own MAC every
+  20 ms; profinet-rs's capture sees it as outgoing, and a capture at the
+  peer shows none of them.
+- **Contract 1.7** (docs/CONTAINER_CONTRACT.md): sections `controller`
+  (profinet-rs) and the `dcp` row of profinet-rs; `upstream.derivedFrom`;
+  feature `rejectDCPSet`. schemas/capabilities.schema.json has both.
+- **versions.yaml**: the `profinet-rs` entry (`independent_engine: false`,
+  `derived_from: profinet-py`), the base image `rust-1.93`.
+- **matrix/ids.tsv**: stable IDs for the checks of go-profinet's
+  `TestProfinetRsController`, `TestProfinetRsRejectDCPSet` and
+  `TestProfinetRsDCP`, so that the next matrix regeneration can take them.
+- **scripts/latest-upstream.py**: profinet-rs is compared with the head of
+  main (as mrp is).
+
+### Changed
+
+- **scripts/matrix-to-results.py**: an implementation whose versions.yaml
+  entry says `independent_engine: false` is reported with
+  `"independent": false` (profinet-rs), as OT Fabric's own image and the
+  p-net profile variant are.
+- Makefile (`ADAPTERS`, `COMMIT_PINNED`), scripts/check-versions.sh,
+  scripts/check-contract.sh, the CI, Release and Upstream candidates
+  workflows, README.md, AGENTS.md, THIRD_PARTY_NOTICES.md and
+  docs/INTEROPERABILITY.md list the adapter.
+- **versions.yaml**: `interop_version` 0.17.0, `contract_version` 1.7.
+
+### Notes
+
+- Evidence so far: go-profinet's three profinet-rs tests (a go-profinet
+  branch, not yet on main) passed three times in a row against this image
+  on Docker Desktop (arm64). The matrix is regenerated from a full
+  go-profinet run once that branch is merged; that regeneration adds the
+  waiver for profinet-rs's Control/Signal (BlockQualifier 0x0001,
+  SignalValue 0x001E; profinet-py sends 0x0100) to
+  tests/known-differences.tsv, which may list only waivers the committed
+  matrix uses.
+- profinet-rs reads RecordOutputDataObjectElement (0x8029) before it
+  drives outputs and after its safe shutdown. A device that does not
+  serve it makes profinet-rs refuse the takeover or report an unverified
+  safe shutdown; `--tolerate-missing-io-records` lets it go on.
+
+### Breaking
+
+None. Contract 1.7 adds an adapter, a capability member and a feature; a
+1.6 consumer sees no change.
+
+---
+
 ## v0.16.2
 
 **Date:** 2026-12-01

@@ -50,7 +50,7 @@ def load_waivers(path=ROOT / "tests" / "known-differences.tsv"):
 
 
 def pins(path=ROOT / "versions.yaml"):
-    """implementation -> version, revision and licence, from versions.yaml."""
+    """implementation -> version, revision, licence and independent_engine, from versions.yaml."""
     out, name, inside = {}, None, False
     for line in Path(path).read_text().splitlines():
         if re.match(r"^\S", line):
@@ -59,7 +59,7 @@ def pins(path=ROOT / "versions.yaml"):
         if inside and m:
             name = m.group(1)
             out[name] = {}
-        m = re.match(r'^    (version|revision|license): "?([^"#]+?)"?\s*(#.*)?$', line)
+        m = re.match(r'^    (version|revision|license|independent_engine): "?([^"#]+?)"?\s*(#.*)?$', line)
         if inside and name and m:
             out[name][m.group(1)] = m.group(2)
     return out
@@ -67,9 +67,11 @@ def pins(path=ROOT / "versions.yaml"):
 
 def implementation(name, versions):
     pin = versions.get(name, {})
-    # OT Fabric's own image (own/, versions.yaml own_implementations) is not independent.
+    # OT Fabric's own image (own/, versions.yaml own_implementations) is not
+    # independent, nor is a stack derived from another (versions.yaml
+    # independent_engine: false, profinet-rs).
     i = {"name": name, "version": pin.get("version") or pin.get("revision", "unrecorded")[:12],
-         "independent": name not in OWN and name not in EXTENDED}
+         "independent": name not in OWN and name not in EXTENDED and pin.get("independent_engine") != "false"}
     for key in ("revision", "license"):
         if key in pin:
             i[key] = pin[key]

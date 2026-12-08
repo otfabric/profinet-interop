@@ -186,6 +186,53 @@ and a cyclic IOCAR configured from the GSDML go-profinet generates.
   device's refusals (another API, a read-only record, a wrong length).
   This is the records' transport, not a profile's meaning.
 
+### profinet-rs (IO-Controller, DCP tool)
+
+A Rust port of profinet-py (pasrom/profinet-rs, GPL-3.0-only), pinned to a
+commit of main after v0.6.0. Its wire behaviour and packet layouts follow
+profinet-py and its golden vectors are generated with profinet-py, so it is
+**not an independent engine**: the capability document says
+`independentEngine: false`, `derivedFrom: profinet-py`. It counts as a
+separate peer only for what it does differently from profinet-py, which
+its README lists and the adapter exercises:
+
+- The Connect sends one ExpectedSubmoduleBlockReq per slot, each with one
+  API entry (profinet-py lists every slot in one block).
+- A submodule without process data takes part as an input of length 0, and
+  an input/output submodule has an IOCS in both IOCRs.
+- RejectDCPsetRequests (ARProperties bit 27) in the IO AR
+  (`--reject-dcp-set`) and in the Device-Access AR it opens first
+  (`--device-access-reject-dcp-set`).
+- Parameterisation records written between Connect and PrmEnd
+  (`--prm-write`).
+- RPC responses matched by activity UUID and sequence number, DCP responses
+  by Xid.
+
+The adapter drives its `serve` line protocol (protocol 11): acyclic
+records over a Device-Access AR (API 0 only: `serve` has no API field),
+then a cyclic IOCARSingle AR built from a GSDML. It drives only the first
+octet of one output submodule (`--initial-level`), as `serve` does.
+
+- Before it drives outputs and after its safe shutdown it reads
+  RecordOutputDataObjectElement (0x8029) and refuses to take over, or
+  reports an unverified safe shutdown (exit 1), when the device does not
+  serve it; `--tolerate-missing-io-records` lets it go on.
+- Control/Signal carries BlockQualifier 0x0001 and the duration in 100 ms
+  units as SignalValue (0x001E for its 3 s); profinet-py sends SignalValue
+  0x0100.
+- **Quiet networks**: profinet-rs reads frames with libpcap (immediate
+  mode, 1 ms timeout). On the harness's veth network (Docker Desktop's
+  linuxkit kernel 7.0 with Debian's libpcap 1.10.3 and 1.10.5) a read
+  returns only when a later frame arrives, so a DCP Identify answered once
+  waits for ever. The adapter sends a PROFINET frame (FrameID 0xFFFF) to
+  its own MAC every 20 ms: profinet-rs's capture sees it as an outgoing
+  frame, and the bridge does not forward it (a capture at the peer shows
+  none). A network with other traffic
+  needs no such frame.
+- Cyclic exchange from a process on a general-purpose OS: its default
+  watchdog factor 6 at 16 ms can end the link on a scheduling pause; its
+  own help advises a larger factor there.
+
 ### pnio-dcp (DCP tool)
 
 Identify all, Get name and IP, Set name and IP (temporary and permanent),
@@ -303,5 +350,6 @@ Of the four implementations the brief named, three are usable (p-net,
 profinet-py, pnio-rs); profinet-python is not. pnio-dcp is the fourth
 independent implementation exercised, for DCP only, and scapy and tshark
 are independent decoders, not stacks. There is no second independent
-IO-Controller: go-profinet's IO-Device is tested by profinet-py alone (and
-by go-profinet's own controller).
+IO-Controller: go-profinet's IO-Device is tested by profinet-py and by
+profinet-rs, which is derived from profinet-py (and by go-profinet's own
+controller).
