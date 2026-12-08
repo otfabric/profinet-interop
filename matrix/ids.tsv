@@ -386,3 +386,16 @@ TestProfinetRsDCP	DCP Signal by profinet-rs	profinetrsdcp.dcp-signal-by-profinet
 TestProfinetRsDCP	DCP Signal with SignalValue 0x001E refused with SET not possible	profinetrsdcp.dcp-signal-with-signalvalue-0x001e-refused-with-set-not
 TestProfinetRsDCP	scapy decode profinet-rs-dcp.pcap	profinetrsdcp.scapy-decode-profinet-rs-dcp-pcap
 TestProfinetRsDCP	tshark check profinet-rs-dcp.pcap	profinetrsdcp.tshark-check-profinet-rs-dcp-pcap
+TestFirstOutputPnet	p-net, first output 1s after the ApplicationReady (4xDHT): the capture shows the delay	firstoutputpnet.1s-4xdht-the-capture-shows-the-delay
+TestFirstOutputPnet	p-net, first output 1s after the ApplicationReady (4xDHT): the AR survives	firstoutputpnet.1s-4xdht-the-ar-survives
+TestFirstOutputPnet	p-net, first output 3s after the ApplicationReady (12xDHT-records): the capture shows the delay	firstoutputpnet.3s-12xdht-records-the-capture-shows-the-delay
+TestFirstOutputPnet	p-net, first output 3s after the ApplicationReady (12xDHT-records): the AR survives	firstoutputpnet.3s-12xdht-records-the-ar-survives
+TestFirstOutputPnet	p-net, first output 3s after the ApplicationReady (12xDHT-records): the records read while the outputs are held back are answered	firstoutputpnet.3s-12xdht-records-the-records-read-while-the-outputs-are
+TestFirstOutputPnet	p-net, first output 12s after the ApplicationReady (beyond-CMI): the device aborts the AR at the CM activity timeout (10 s), before any output frame	firstoutputpnet.12s-beyond-cmi-the-device-aborts-the-ar-at-the-cm-activity
+TestFirstOutputPnioRs	pnio-rs, first output 1s after the ApplicationReady (4xDHT): the capture shows the delay	firstoutputpniors.1s-4xdht-the-capture-shows-the-delay
+TestFirstOutputPnioRs	pnio-rs, first output 1s after the ApplicationReady (4xDHT): the AR survives	firstoutputpniors.1s-4xdht-the-ar-survives
+TestFirstOutputPnioRs	pnio-rs, first output 3s after the ApplicationReady (12xDHT-records): the capture shows the delay	firstoutputpniors.3s-12xdht-records-the-capture-shows-the-delay
+TestFirstOutputPnioRs	pnio-rs, first output 3s after the ApplicationReady (12xDHT-records): the AR survives	firstoutputpniors.3s-12xdht-records-the-ar-survives
+TestFirstOutputPnioRs	pnio-rs, first output 3s after the ApplicationReady (12xDHT-records): the records read while the outputs are held back are answered	firstoutputpniors.3s-12xdht-records-the-records-read-while-the-outputs-are
+TestFirstOutputPnioRs	pnio-rs, first output 12s after the ApplicationReady (beyond-CMI): the capture shows the delay	firstoutputpniors.12s-beyond-cmi-the-capture-shows-the-delay
+TestFirstOutputPnioRs	pnio-rs, first output 12s after the ApplicationReady (beyond-CMI): the AR survives	firstoutputpniors.12s-beyond-cmi-the-ar-survives

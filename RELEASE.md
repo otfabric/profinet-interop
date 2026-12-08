@@ -81,6 +81,12 @@ changed and none was removed; the 38 added rows are profinet-rs's.
   serves 0x8029: profinet-rs reads it before its takeover, a shutdown
   without errors, tshark decoding go-profinet's 0x8029 answers, and p-net's
   0x8029 answer decoded (`TestPnetController`).
+- **matrix/ids.tsv**: IDs for go-profinet's first-output campaign,
+  `TestFirstOutputPnet` and `TestFirstOutputPnioRs`. go-profinet's
+  controller holds its outputs back 1 s, 3 s (with record reads) and 12 s
+  after the ApplicationReady; the checks are named `firstoutputpnet.*` and
+  `firstoutputpniors.*`. They are not in this matrix: the tests come with
+  go-profinet's next release.
 - **Matrix** (docs/MATRIX.md, matrix/results.json,
   matrix/interop-result-v1.json): regenerated with `make matrix` from
   go-profinet `ed3a01b` (v0.32.0 plus its profinet-rs tests; the library
