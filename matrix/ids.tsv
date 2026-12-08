@@ -264,6 +264,13 @@ TestPnioRsController	tshark check pniors-controller.pcap	pniorscontroller.tshark
 TestPnioRsDCP	DCP Identify by name	pniorsdcp.dcp-identify-by-name
 TestPnioRsDCP	DCP Identify all	pniorsdcp.dcp-identify-all
 TestPnioRsDCP	DCP Get/Set NameOfStation/Signal/Reset (pnio-rs)	pniorsdcp.dcp-get-set-nameofstation-signal-reset-pnio-rs
+TestPnioRsDCP	DCP Get (all blocks)	pniorsdcp.dcp-get-all-blocks
+TestPnioRsDCP	DCP Set NameOfStation (temporary)	pniorsdcp.dcp-set-nameofstation-temporary
+TestPnioRsDCP	DCP Identify by the new name	pniorsdcp.dcp-identify-by-the-new-name
+TestPnioRsDCP	DCP Set NameOfStation back	pniorsdcp.dcp-set-nameofstation-back
+TestPnioRsDCP	DCP Signal	pniorsdcp.dcp-signal
+TestPnioRsDCP	DCP ResetToFactory (communication)	pniorsdcp.dcp-resettofactory-communication
+TestPnioRsDCP	Reset clears the station name	pniorsdcp.reset-clears-the-station-name
 TestPnioRsReparameterize	Re-parameterization in Data (pnio-rs)	pniorsreparameterize.re-parameterization-in-data-pnio-rs
 TestPnioRsReparameterize	A refused PrmBegin leaves the AR running (pnio-rs)	pniorsreparameterize.a-refused-prmbegin-leaves-the-ar-running-pnio-rs
 TestProfinetPyController	DCP discovery by profinet-py	profinetpycontroller.dcp-discovery-by-profinet-py

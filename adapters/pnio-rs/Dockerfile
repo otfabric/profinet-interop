@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # pnio-rs (core-engineering/pnio-rs, MIT OR Apache-2.0), a Rust IO-Device:
-# its typed_bringup example, built from tag v0.1.0. It serves a fixed
+# its typed_bringup example, built from tag v0.2.0. It serves a fixed
 # sample device (vendor 0xFFFF, device 0x0001; inputs 16 REAL in slot 1
 # and 32 BOOL in slot 2, outputs 16 REAL in slot 3 and 32 BOOL in slot 4)
 # that its own GSDML (testdata/gsdml/sample-16real-32bool.xml) describes,
@@ -11,8 +11,8 @@
 # CANDIDATE_SHA=<commit>") overrides them: the build says so on stderr.
 ARG RUST=1.90-bookworm@sha256:3914072ca0c3b8aad871db9169a651ccfce30cf58303e5d6f2db16d1d8a7e58f
 FROM rust:${RUST} AS build
-ARG UPSTREAM_VERSION=v0.1.0
-ARG UPSTREAM_SHA=798500c1bf3726a1bf015c43f39c6ae2a2d55b28
+ARG UPSTREAM_VERSION=v0.2.0
+ARG UPSTREAM_SHA=60ac7651495c10dc68a69c1680535ad868f83e94
 WORKDIR /src
 # The pin of this file, to tell the release build from a candidate build.
 RUN --mount=type=bind,source=Dockerfile,target=/tmp/pins set -eu; \

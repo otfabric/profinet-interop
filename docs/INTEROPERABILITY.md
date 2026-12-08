@@ -153,9 +153,13 @@ from which go-profinet derives the expected configuration
 - Accepts FrameIDs 0x8000-0xBBFF only, so a controller must use advanced
   startup with RTClass 2; a legacy RT_CLASS_1 Connect is rejected (tested as
   such).
-- No DCP Get, Set name, Signal or Reset; no LLDP; no ModuleDiffBlock (a
-  mismatch rejects Connect); no diagnosis records or I&M4 (invalid index);
-  low-priority diagnosis alarms only.
+- Since v0.2.0 answers DCP Get, Set NameOfStation (temporary), Signal and
+  ResetToFactory, which go-profinet's `TestPnioRsDCP` exercises (v0.1.0
+  answered Identify only). v0.2.0 also sends LLDP and serves PDEV records
+  (its release notes); the adapter still declares `lldp: false` because no
+  test here has checked them. No ModuleDiffBlock (a mismatch rejects
+  Connect); no diagnosis records or I&M4 (invalid index); low-priority
+  diagnosis alarms only.
 - Agrees with go-profinet and p-net on the 56-octet I&M1 record.
 
 ### profinet-py (IO-Controller, DCP tool)

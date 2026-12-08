@@ -37,6 +37,50 @@ Tags are immutable. A fix is a new version.
 
 ---
 
+## v0.19.0
+
+**Date:** 2026-12-08
+**Previous release:** v0.18.0
+
+## Summary
+
+Upstream bumps: pnio-rs v0.1.0 → v0.2.0 and the debian:trixie-slim digest.
+pnio-rs v0.2.0 answers DCP Get, Set NameOfStation, Signal and
+ResetToFactory; its capability document says so and the matrix gets IDs
+for go-profinet's checks of them.
+
+## Changes
+
+### Changed
+
+- **pnio-rs** v0.1.0 (`798500c`) → v0.2.0
+  (`60ac7651495c10dc68a69c1680535ad868f83e94`): adapters/pnio-rs,
+  versions.yaml, README.md, THIRD_PARTY_NOTICES.md. Its capability
+  document declares `dcpGet`, `dcpSetName`, `dcpSignal` and `dcpReset`.
+  go-profinet's pnio-rs tests (`TestPnioRsController`, `TestPnioRsDCP`,
+  `TestPnioRsReparameterize`, `TestFirstOutputPnioRs`) pass against the
+  v0.2.0 image in a local run; `TestPnioRsDCP` extended with Get, Set
+  NameOfStation and back, Signal and ResetToFactory, all passing.
+- **debian:trixie-slim** digest `a72b4433de1c` → `8aa5a7bf5a19`
+  (adapters/tshark, own/go-profinet, versions.yaml); tshark stays
+  4.4.19-0+deb13u1.
+- **matrix/ids.tsv**: seven IDs `pniorsdcp.*` for the new DCP checks. The
+  ID of the former n/a row stays for older results.
+- **versions.yaml**: `interop_version` 0.19.0.
+
+### Notes
+
+- The matrix (docs/MATRIX.md) is v0.18.0's, generated with pnio-rs v0.1.0;
+  it is not regenerated here.
+- pnio-rs v0.2.0 also sends LLDP and serves PDEV records; not tested here,
+  so `lldp` stays false.
+
+### Breaking
+
+None.
+
+---
+
 ## v0.18.0
 
 **Date:** 2026-12-08
