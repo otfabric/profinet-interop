@@ -37,6 +37,80 @@ Tags are immutable. A fix is a new version.
 
 ---
 
+## v0.18.0
+
+**Date:** 2026-12-08
+**Previous release:** v0.17.0
+
+## Summary
+
+profinet-rs's quiet-network tick becomes an option that every result
+reports (contract 1.8), its Control/Signal gets a waiver, and the matrix is
+regenerated with profinet-rs: 376 checks, 355 pass, 0 fail, 7 n/a, 14
+known differences. Compared with v0.16.2's matrix by stable ID, no outcome
+changed and none was removed; the 38 added rows are profinet-rs's.
+
+## Changes
+
+### Added
+
+- **Contract 1.8** (docs/CONTAINER_CONTRACT.md): `--capture-tick-ms N` for
+  the profinet-rs `controller` and `dcp` (default 20, 0 turns the tick
+  off), and `captureTick` (`active`, `intervalMs`, `frames`, `error`) in
+  each of their documents. The tick is a compatibility measure of the
+  adapter, not of profinet-rs: it does not reach the peer, but it wakes
+  profinet-rs's libpcap reads, so quiet-network and startup-latency
+  findings with profinet-rs are qualified by it.
+- **tests/known-differences.tsv**: `profinet-rs-signal-value`. profinet-rs
+  sends Control/Signal with BlockQualifier 0x0001 and a duration in 100 ms
+  units as SignalValue (0x001E). Wireshark's dissector names one value,
+  0x0100 "Flash Once", which profinet-py sends and calls the only value
+  IEC 61158-6-10 defines. Likely a profinet-rs encoding defect; the
+  standard is not public and was not read, so this is a waiver, not a
+  verdict.
+
+### Changed
+
+- **matrix/ids.tsv**: go-profinet's profinet-rs checks are stricter. The
+  device applies A5, then the safe image as its last output (ordered). The
+  IOCARSingle closes by release after it. The only errors are the 0x8029
+  reads answered with invalid index, and profinet-rs exits 1, not killed.
+  The capture shows Connect < Write < PrmEnd with one ARUUID. The
+  unordered output check and the bare 0x8029-error check are gone (never
+  published). IDs for the checks of go-profinet's next release, which
+  serves 0x8029: profinet-rs reads it before its takeover, a shutdown
+  without errors, tshark decoding go-profinet's 0x8029 answers, and p-net's
+  0x8029 answer decoded (`TestPnetController`).
+- **matrix/ids.tsv**: IDs for go-profinet's first-output campaign,
+  `TestFirstOutputPnet` and `TestFirstOutputPnioRs`. go-profinet's
+  controller holds its outputs back 1 s, 3 s (with record reads) and 12 s
+  after the ApplicationReady; the checks are named `firstoutputpnet.*` and
+  `firstoutputpniors.*`. They are not in this matrix: the tests come with
+  go-profinet's next release.
+- **Matrix** (docs/MATRIX.md, matrix/results.json,
+  matrix/interop-result-v1.json): regenerated with `make matrix` from
+  go-profinet `ed3a01b` (v0.32.0 plus its profinet-rs tests; the library
+  is v0.32.0's), dispatched with `interop_ref=fix/profinet-rs-evidence`
+  (`e0a8cc8`, this release's images): Interop run 48075280222 and Kernel
+  MRP run 48075286696, both successful (45 result files; the Interop run's
+  TestMRP*_mrp.json left out as go-profinet's Matrix step does).
+- **versions.yaml**: `interop_version` 0.18.0, `contract_version` 1.8.
+
+### Notes
+
+- The matrix's source line names the branch commit `e0a8cc8`: the images
+  of this release are built from the same adapter sources; this release
+  adds the matrix and these notes.
+- go-profinet does not serve RecordOutputDataObjectElement (0x8029), so
+  profinet-rs's safe shutdown stays unverified (n/a).
+
+### Breaking
+
+None. Contract 1.8 adds an option and a report member; a 1.7 consumer sees
+no change.
+
+---
+
 ## v0.17.0
 
 **Date:** 2026-12-08

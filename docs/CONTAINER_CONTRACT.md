@@ -1,6 +1,10 @@
 # Container contract
 
-Version: **1.7** (`contract_version` in [versions.yaml](../versions.yaml))
+Version: **1.8** (`contract_version` in [versions.yaml](../versions.yaml))
+
+Version 1.8 makes profinet-rs's quiet-network tick an option
+(`--capture-tick-ms N` of its `controller` and `dcp`, default 20, 0 turns
+it off) and reports it in each of their documents as `captureTick`.
 
 Version 1.7 adds the adapter `profinet-rs` (IO-Controller and DCP tool:
 its `controller` and `dcp` below), the capability `upstream.derivedFrom`
@@ -142,6 +146,7 @@ profinet-interop controller --station NAME [--iface eth0] [--discover S] [--time
         [--gsdml FILE [--cycle-ms N] [--duration S] [--watchdog-factor N]
          [--initial-level BYTE] [--prm-write SLOT:SUBSLOT:INDEX:HEX]... [--reject-dcp-set]
          [--exclude-zero-io-submodules] [--dap-ident IDENT] [--tolerate-missing-io-records]]
+        [--capture-tick-ms N]
 ```
 
 Runs DCP discovery (`discover`, a window of `--discover` seconds, default
@@ -166,6 +171,18 @@ as `value.pnio` and the error `PNIO <status>: <text>`. The report adds
 | `alarms` | its `device_alarm` and `alarm` lines |
 | `warnings`, `states` | its `warning` and `cyclic_state` lines |
 | `lines` | every other line of the cyclic session (`status`, `error`, `safe_shutdown`, …) |
+| `captureTick` (1.8) | the quiet-network tick: `active`, `intervalMs`, the `frames` sent so far and an `error` (or null) |
+
+The quiet-network tick (1.8) is a compatibility measure of this adapter,
+not of profinet-rs: on Docker Desktop's quiet veth network profinet-rs's
+libpcap read returns only when a later frame arrives (see
+[INTEROPERABILITY.md](INTEROPERABILITY.md)), so the adapter sends a
+PROFINET frame (FrameID 0xFFFF) to its own MAC every `--capture-tick-ms`
+milliseconds (default 20; 0 turns it off). The bridge does not forward
+it, but it wakes profinet-rs's reads: timing measured with it (startup
+latency, read deadlines on a quiet network) is qualified by it, and
+`captureTick` in the `controller` and `dcp` documents says whether it was
+active.
 
 The exit status is 0 unless the command line is wrong.
 
@@ -174,7 +191,7 @@ The exit status is 0 unless the command line is wrong.
 | Adapter | Operations |
 |---------|------------|
 | `profinet-py` | `identify`, `get --mac M`, `set-name NAME --mac M [--permanent]`, `set-ip IP MASK GW --mac M [--permanent]`, `signal --mac M`, `reset --mac M` |
-| `profinet-rs` (1.7) | `identify [--timeout S]`, `set-name NAME --mac M [--permanent]`, `set-ip IP MASK GW --mac M [--permanent]`, `signal --mac M`, `reset --mac M [--mode MODE]` (a mode of profinet-rs's `reset`, default `communication`); the step's `value` is the device list (`identify`) or profinet-rs's answer line (`ok`, `error`, `dcp_error`, `detail`) |
+| `profinet-rs` (1.7) | `identify [--timeout S]`, `set-name NAME --mac M [--permanent]`, `set-ip IP MASK GW --mac M [--permanent]`, `signal --mac M`, `reset --mac M [--mode MODE]` (a mode of profinet-rs's `reset`, default `communication`), each with `[--capture-tick-ms N]` (1.8); the document has `captureTick`; the step's `value` is the device list (`identify`) or profinet-rs's answer line (`ok`, `error`, `dcp_error`, `detail`) |
 | `pnio-dcp` | `identify-all [--timeout S]`, `identify --mac M`, `get-name --mac M`, `get-ip --mac M`, `set-name --mac M NAME [--temporary]`, `set-ip --mac M IP MASK GW [--temporary]`, `blink --mac M`, `reset --mac M` |
 
 Each prints one JSON document with `ok` (or the steps of profinet-py), the

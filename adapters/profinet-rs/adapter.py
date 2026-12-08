@@ -12,9 +12,10 @@ through its `--json` answers, ReadImplicit through `read --implicit`.
                   [--gsdml FILE [--cycle-ms N] [--duration S] [--watchdog-factor N]
                    [--initial-level BYTE] [--prm-write SLOT:SUBSLOT:INDEX:HEX]...
                    [--reject-dcp-set] [--exclude-zero-io-submodules] [--dap-ident IDENT]
-                   [--tolerate-missing-io-records]]
+                   [--tolerate-missing-io-records]] [--capture-tick-ms N]
   profinet-interop dcp identify|set-name|set-ip|signal|reset
-                  [--iface eth0] [--mac MAC] [--permanent] [--mode MODE] [VALUE...]
+                  [--iface eth0] [--mac MAC] [--permanent] [--mode MODE]
+                  [--capture-tick-ms N] [VALUE...]
   profinet-interop print-capabilities
   profinet-interop version
 """
@@ -37,9 +38,15 @@ VERSION, REVISION = UPSTREAM[0], UPSTREAM[1]
 LOG = "/run/profinet-interop/profinet-rs.log"
 
 
-def tick(iface):
-    """Send a PROFINET frame to this container's own MAC every 20 ms.
+# The quiet-network tick: what tick() did, reported in every controller and
+# dcp document as "captureTick" so a result says whether it was active.
+TICK = {"active": False, "intervalMs": 0, "frames": 0, "error": None}
 
+
+def tick(iface, interval_ms):
+    """Send a PROFINET frame to this container's own MAC every interval_ms.
+
+    A compatibility measure of this adapter, not part of profinet-rs.
     profinet-rs reads frames with libpcap (immediate mode, 1 ms timeout)
     and waits for its deadline between reads. On the harness's quiet veth
     network (Docker Desktop's linuxkit kernel 7.0, libpcap 1.10.3 and
@@ -49,31 +56,44 @@ def tick(iface):
     frame (EtherType 0x8892, FrameID 0xFFFF, which matches no request of
     profinet-rs) is addressed to the sender itself, so the bridge does not
     forward it (a capture at the peer shows none): it reaches profinet-rs's
-    capture as an outgoing frame.
+    capture as an outgoing frame. It still wakes profinet-rs's reads, so
+    timing seen on a quiet network (startup latency, read deadlines) is
+    measured with it; --capture-tick-ms 0 turns it off. TICK records the
+    interval and the frames sent.
     """
     import socket
 
+    TICK["intervalMs"] = interval_ms
+    if interval_ms <= 0:
+        return
     try:
         s = socket.socket(socket.AF_PACKET, socket.SOCK_RAW)
         s.bind((iface, 0))
         mac = bytes.fromhex(open(f"/sys/class/net/{iface}/address").read().strip().replace(":", ""))
     except OSError as e:
+        TICK["error"] = str(e)
         log(f"tick: {e}\n")
         return
     frame = mac + mac + b"\x88\x92\xff\xff" + bytes(44)
+    TICK["active"] = True
 
     def loop():
         while True:
             try:
                 s.send(frame)
-            except OSError:
+            except OSError as e:
+                TICK["error"] = str(e)
+                TICK["active"] = False
                 return
-            time.sleep(0.02)
+            TICK["frames"] += 1
+            time.sleep(interval_ms / 1000)
 
     threading.Thread(target=loop, daemon=True).start()
 
 
 def emit(doc):
+    if "steps" in doc:
+        doc["captureTick"] = dict(TICK)
     json.dump(doc, sys.stdout, default=str)
     sys.stdout.write("\n")
     sys.stdout.flush()
@@ -446,6 +466,7 @@ def main():
     c.add_argument("--exclude-zero-io-submodules", action="store_true")
     c.add_argument("--tolerate-missing-io-records", action="store_true")
     c.add_argument("--dap-ident")
+    c.add_argument("--capture-tick-ms", type=int, default=20, help="quiet-network tick interval; 0 turns it off")
     d = sub.add_parser("dcp")
     d.add_argument("op")
     d.add_argument("value", nargs="*")
@@ -454,12 +475,13 @@ def main():
     d.add_argument("--permanent", action="store_true")
     d.add_argument("--mode", default="communication")
     d.add_argument("--timeout", type=int, default=3)
+    d.add_argument("--capture-tick-ms", type=int, default=20, help="quiet-network tick interval; 0 turns it off")
     sub.add_parser("print-capabilities")
     sub.add_parser("version")
     a = p.parse_args()
     os.makedirs("/run/profinet-interop", exist_ok=True)
     if a.cmd in ("controller", "dcp"):
-        tick(a.iface)
+        tick(a.iface, a.capture_tick_ms)
     if a.cmd == "controller":
         return controller(a)
     if a.cmd == "dcp":
