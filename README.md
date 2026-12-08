@@ -22,7 +22,7 @@ results the [interoperability matrix](docs/MATRIX.md) is generated from.
 | Adapter | Implementation | Version | Licence | Role | go-profinet tested as |
 |---------|----------------|---------|---------|------|-----------------------|
 | `pnet` | [rt-labs p-net](https://github.com/rtlabs-com/p-net) | `ea5e554` (2023-11-10) | GPL-3.0-only or commercial | IO-Device (C) | IO-Controller, DCP requester, LLDP agent |
-| `pnio-rs` | [pnio-rs](https://github.com/core-engineering/pnio-rs) | v0.1.0 | MIT OR Apache-2.0 | IO-Device (Rust) | IO-Controller, DCP requester |
+| `pnio-rs` | [pnio-rs](https://github.com/core-engineering/pnio-rs) | v0.2.0 | MIT OR Apache-2.0 | IO-Device (Rust) | IO-Controller, DCP requester |
 | `profinet-py` | [profinet-py](https://github.com/f0rw4rd/profinet-py) | 0.6.6 | GPL-3.0-only or commercial | IO-Controller, DCP tool (Python) | IO-Device, DCP responder |
 | `profinet-rs` | [profinet-rs](https://github.com/pasrom/profinet-rs), derived from profinet-py | 0.6.0 `c9b6f15` (main, after v0.6.0) | GPL-3.0-only | IO-Controller, DCP tool (Rust) | IO-Device, DCP responder |
 | `pnio-dcp` | [pnio-dcp](https://gitlab.com/pyshacks/pnio_dcp) | 1.2.0 | MIT | DCP tool (Python) | DCP responder |
