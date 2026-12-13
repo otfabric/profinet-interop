@@ -37,6 +37,48 @@ Tags are immutable. A fix is a new version.
 
 ---
 
+## v0.20.2
+
+**Date:** 2026-12-13
+**Previous release:** v0.20.1
+
+## Summary
+
+The matrix is regenerated from go-profinet v0.34.0: 401 checks, 383 pass,
+0 fail, 5 n/a, 13 known differences (v0.20.1's: 402, 383, 0, 5, 14). The
+images are those of v0.20.1; no adapter changed.
+
+## Changes
+
+### Changed
+
+- **Matrix** (docs/MATRIX.md, matrix/results.json,
+  matrix/interop-result-v1.json): regenerated with `make matrix` from
+  go-profinet v0.34.0 (`1cb1b9a`) with the images of this repository's
+  v0.20.1: Interop run 49155680488 and Kernel MRP run 49155683584 of
+  go-profinet, both successful (48 result files; the Interop run's
+  TestMRP*_mrp.json, n/a on a kernel without bridge MRP, left out, as
+  go-profinet's Matrix step does).
+- **versions.yaml**: `interop_version` 0.20.2.
+
+Compared with v0.20.1's matrix by row, every check has the same outcome,
+except:
+
+- **Not observed (1)**: umrp's known difference "MRA: umrp MRA as a client
+  keeps taking the manager role back" in `TestMRPAuto/umrp/peer-best`.
+  The check records it only when it sees the umrp client reclaim the
+  manager role within a 3 s window of the settled ring; in this run it did
+  not, while the same umrp behaviour was recorded in
+  `TestMRPAuto/umrp/go-profinet-best`. It is umrp's behaviour, timing
+  dependent, not a change of go-profinet or of the umrp image; its ID
+  stays in matrix/ids.tsv.
+
+### Breaking
+
+None.
+
+---
+
 ## v0.20.1
 
 **Date:** 2026-12-08
