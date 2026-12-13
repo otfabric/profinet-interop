@@ -43,7 +43,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - uses: otfabric/.github/actions/upstream-images@v3.8.0
+      - uses: otfabric/.github/actions/upstream-images@v3.10.0
 
   images-report:
     name: Base image table
@@ -55,7 +55,7 @@ jobs:
       contents: read
       issues: write
     steps:
-      - uses: otfabric/.github/actions/upstream-report@v3.8.0
+      - uses: otfabric/.github/actions/upstream-report@v3.10.0
         with:
           needs: ${{ toJSON(needs) }}
           title: "Upstream base images: digests behind their tags"
