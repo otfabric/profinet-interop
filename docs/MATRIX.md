@@ -2,7 +2,7 @@
 
 # Interoperability matrix
 
-Generated 2026-12-08T21:59:07+00:00 from 49 test runs of go-profinet v0.33.0 against profinet-interop v0.20.0. Outcomes: **pass**, **fail**, **n/a** (the peer does not implement the feature; the detail says why), **peer-deviation** (the peer deviates from the standard; the detail says how). Reproduce with `make -C ../go-profinet interop` (see [INTEROPERABILITY.md](INTEROPERABILITY.md)).
+Generated 2026-12-13T20:06:32+00:00 from 48 test runs of go-profinet v0.34.0 against profinet-interop v0.20.1. Outcomes: **pass**, **fail**, **n/a** (the peer does not implement the feature; the detail says why), **peer-deviation** (the peer deviates from the standard; the detail says how). Reproduce with `make -C ../go-profinet interop` (see [INTEROPERABILITY.md](INTEROPERABILITY.md)).
 
 | Peer | go-profinet role | pass | fail | n/a | peer-deviation |
 |------|------------------|------|------|-----|----------------|
@@ -17,7 +17,7 @@ Generated 2026-12-08T21:59:07+00:00 from 49 test runs of go-profinet v0.33.0 aga
 | scapy | - | 25 | 0 | 0 | 7 |
 | tshark | - | 24 | 0 | 0 | 0 |
 | tshark/scapy | - | 10 | 0 | 0 | 2 |
-| umrp | MRA, MRP client, MRP manager | 32 | 0 | 0 | 2 |
+| umrp | MRA, MRP client, MRP manager | 32 | 0 | 0 | 1 |
 
 ## Net-SNMP
 
@@ -29,7 +29,7 @@ Generated 2026-12-08T21:59:07+00:00 from 49 test runs of go-profinet v0.33.0 aga
 | SNMP v2c Set refused: notWritable (Net-SNMP) | SNMP agent of the IO-Device | pass | {Exit:2 VarBinds:[] ErrorStatus:notWritable FailedObject:1.3.6.1.2.1.1.5.0 Timeout:false OK:false Stderr:Created directory: /var/lib/snmp/cert_indexes Error ... | `TestNetSNMPErrors` |
 | SNMP v1 Set refused: noSuchName (RFC 3584) (Net-SNMP) | SNMP agent of the IO-Device | pass | {Exit:2 VarBinds:[] ErrorStatus:noSuchName FailedObject:1.3.6.1.2.1.1.5.0 Timeout:false OK:false Stderr:Created directory: /var/lib/snmp/cert_indexes Error i... | `TestNetSNMPErrors` |
 | SNMP Set changed nothing (Net-SNMP) | SNMP agent of the IO-Device | pass | [{OID:1.3.6.1.2.1.1.5.0 Type:Hex-STRING Value:64 75 74  Hex:647574}] | `TestNetSNMPErrors` |
-| SNMP wrong community: no answer, snmpInBadCommunityNames counts it (Net-SNMP) | SNMP agent of the IO-Device | pass | {Exit:1 VarBinds:[] ErrorStatus: FailedObject: Timeout:true OK:false Stderr:Created directory: /var/lib/snmp/cert_indexes Timeout: No Response from udp:10.12... | `TestNetSNMPErrors` |
+| SNMP wrong community: no answer, snmpInBadCommunityNames counts it (Net-SNMP) | SNMP agent of the IO-Device | pass | {Exit:1 VarBinds:[] ErrorStatus: FailedObject: Timeout:true OK:false Stderr:Created directory: /var/lib/snmp/cert_indexes Timeout: No Response from udp:10.98... | `TestNetSNMPErrors` |
 | SNMP Get of 128-sub-identifier names: noSuchInstance, noSuchObject (Net-SNMP) | SNMP agent of the IO-Device | pass | {Exit:0 VarBinds:[{OID:1.3.6.1.2.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.... | `TestNetSNMPErrors` |
 | SNMP GetBulk of 10000 repetitions: a truncated answer that fits (Net-SNMP) | SNMP agent of the IO-Device | pass | 32 bindings,  | `TestNetSNMPErrors` |
 | SNMP Get whose answer does not fit: tooBig (Net-SNMP) | SNMP agent of the IO-Device | pass | tooBig | `TestNetSNMPErrors` |
@@ -48,7 +48,7 @@ Generated 2026-12-08T21:59:07+00:00 from 49 test runs of go-profinet v0.33.0 aga
 | SNMP Get v1 (Net-SNMP) | SNMP agent of the IO-Device | pass | {Exit:0 VarBinds:[{OID:1.3.6.1.2.1.1.5.0 Type:Hex-STRING Value:64 75 74  Hex:647574}] ErrorStatus: FailedObject: Timeout:false OK:true Stderr:Created directo... | `TestNetSNMPRead` |
 | SNMP GetNext (Net-SNMP) | SNMP agent of the IO-Device | pass | [{OID:1.3.6.1.2.1.1.2.0 Type:OID Value:.0.0 Hex:}] | `TestNetSNMPRead` |
 | SNMP GetBulk with non-repeaters and repetitions (Net-SNMP) | SNMP agent of the IO-Device | pass | got [1.3.6.1.2.1.1.1.0 1.3.6.1.2.1.1.2.0 1.3.6.1.2.1.2.1.0 1.3.6.1.2.1.1.3.0 1.3.6.1.2.1.2.2.1.1.1 1.3.6.1.2.1.1.4.0 1.3.6.1.2.1.2.2.1.2.1], want [1.3.6.1.2.... | `TestNetSNMPRead` |
-| SNMP ifTable: one Ethernet port with the device's MAC (Net-SNMP) | SNMP agent of the IO-Device | pass | [{OID:1.3.6.1.2.1.2.1.0 Type:INTEGER Value:1 Hex:} {OID:1.3.6.1.2.1.2.2.1.6.1 Type:Hex-STRING Value:02 42 0A 65 0F 02  Hex:02420a650f02} {OID:1.3.6.1.2.1.2.2... | `TestNetSNMPRead` |
+| SNMP ifTable: one Ethernet port with the device's MAC (Net-SNMP) | SNMP agent of the IO-Device | pass | [{OID:1.3.6.1.2.1.2.1.0 Type:INTEGER Value:1 Hex:} {OID:1.3.6.1.2.1.2.2.1.6.1 Type:Hex-STRING Value:02 42 0A 7B 0F 02  Hex:02420a7b0f02} {OID:1.3.6.1.2.1.2.2... | `TestNetSNMPRead` |
 | SNMP LLDP-MIB lldpLocSysName (Net-SNMP) | SNMP agent of the IO-Device | pass | [{OID:1.0.8802.1.1.2.1.3.3.0 Type:Hex-STRING Value:64 75 74  Hex:647574}] | `TestNetSNMPRead` |
 | SNMP walks agree: GetNext and GetBulk (Net-SNMP) | SNMP agent of the IO-Device | pass | 39 instances, differences [] | `TestNetSNMPRead` |
 | SNMP walks agree: v1 and v2c (Net-SNMP) | SNMP agent of the IO-Device | pass | differences [] | `TestNetSNMPRead` |
@@ -57,36 +57,36 @@ Generated 2026-12-08T21:59:07+00:00 from 49 test runs of go-profinet v0.33.0 aga
 
 | Feature | go-profinet role | Outcome | Detail | Test |
 |---------|------------------|---------|--------|------|
-| MRA: go-profinet (best priority) manages, mrp MRAs give way | MRA | pass | otfnode {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:1 LinkChanges:0 TestsReceived:880 Malformed:0}, n2 {Ring:PT_IDL... | `TestMRPAuto/mrp/go-profinet-best` |
+| MRA: go-profinet (best priority) manages, mrp MRAs give way | MRA | pass | otfnode {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:1 LinkChanges:0 TestsReceived:688 Malformed:0}, n2 {Ring:PT_IDL... | `TestMRPAuto/mrp/go-profinet-best` |
 | MRA ring closed by go-profinet: no loop, no hole (mrp MRAs) | MRA | pass | probes sent 100, received by n2 100, by n3 100 | `TestMRPAuto/mrp/go-profinet-best` |
 | MRA ring still closed by go-profinet: no loop, no hole (mrp MRAs) | MRA | pass | probes sent 100, received by n2 100, by n3 100 | `TestMRPAuto/mrp/go-profinet-best` |
 | MRA: go-profinet stays the manager | MRA | pass | acting changes 0 in 3 s of the settled ring | `TestMRPAuto/mrp/go-profinet-best` |
-| MRA: go-profinet gives way to a better mrp MRA | MRA | pass | otfnode {State:PT_IDLE Acting:client Manager:ca:43:c8:28:63:ad Open:false Blocked:[false false] TopologyChanges:0 LinkChanges:0 TestsReceived:654 Malformed:0... | `TestMRPAuto/mrp/peer-best` |
+| MRA: go-profinet gives way to a better mrp MRA | MRA | pass | otfnode {State:PT_IDLE Acting:client Manager:3e:f0:6d:21:bc:91 Open:false Blocked:[false false] TopologyChanges:10 LinkChanges:0 TestsReceived:464 Malformed:... | `TestMRPAuto/mrp/peer-best` |
 | MRA ring closed by mrp: no loop, no hole (go-profinet MRA as client) | MRA | pass | probes sent 100, received by n2 100, by n3 100 | `TestMRPAuto/mrp/peer-best` |
 | MRA ring still closed by mrp: no loop, no hole (go-profinet MRA as client) | MRA | pass | probes sent 100, received by n2 100, by n3 100 | `TestMRPAuto/mrp/peer-best` |
-| MRA: go-profinet stays a client of the better mrp MRA | MRA | pass | acting changes 0 in 3 s of the settled ring, {State:PT_IDLE Acting:client Manager:ca:43:c8:28:63:ad Open:false Blocked:[false false] TopologyChanges:0 LinkCh... | `TestMRPAuto/mrp/peer-best` |
-| MRA: go-profinet (next best) manages when the mrp manager fails | MRA | pass | otfnode {State:PRM_UP Acting:manager Manager: Open:true Blocked:[false false] TopologyChanges:0 LinkChanges:3 TestsReceived:3162 Malformed:0}, n3 {Ring:DE_ID... | `TestMRPAuto/mrp/peer-best` |
+| MRA: go-profinet stays a client of the better mrp MRA | MRA | pass | acting changes 0 in 3 s of the settled ring, {State:PT_IDLE Acting:client Manager:3e:f0:6d:21:bc:91 Open:false Blocked:[false false] TopologyChanges:10 LinkC... | `TestMRPAuto/mrp/peer-best` |
+| MRA: go-profinet (next best) manages when the mrp manager fails | MRA | pass | otfnode {State:PRM_UP Acting:manager Manager: Open:true Blocked:[false false] TopologyChanges:14 LinkChanges:5 TestsReceived:2275 Malformed:0}, n3 {Ring:DE_I... | `TestMRPAuto/mrp/peer-best` |
 | MRA after the manager failed: no loop, no hole (go-profinet manages, mrp MRA as client) | MRA | pass | probes sent 100, received by n3 100 | `TestMRPAuto/mrp/peer-best` |
-| MRA: go-profinet gives way again when the better mrp MRA returns | MRA | pass | otfnode {State:PT_IDLE Acting:client Manager:ca:43:c8:28:63:ad Open:false Blocked:[false false] TopologyChanges:10 LinkChanges:3 TestsReceived:3614 Malformed... | `TestMRPAuto/mrp/peer-best` |
+| MRA: go-profinet gives way again when the better mrp MRA returns | MRA | pass | otfnode {State:PT_IDLE Acting:client Manager:3e:f0:6d:21:bc:91 Open:false Blocked:[false false] TopologyChanges:26 LinkChanges:5 TestsReceived:2619 Malformed... | `TestMRPAuto/mrp/peer-best` |
 | MRA ring closed again by mrp: no loop, no hole | MRA | pass | probes sent 100, received by n2 100, by n3 100 | `TestMRPAuto/mrp/peer-best` |
 | MRP ring closed: mrp MRM, go-profinet MRC | MRP client | pass | n2 {Ring:CHK_RC Role:MRM Flushes:-1 Probes:0 Ports:[{Name:ringA State:blocked Oper:up} {Name:ringB State:forwarding Oper:up}]}, otfnode {State:PT_IDLE Acting... | `TestMRPOtfClient/mrp` |
-| MRP go-profinet MRC: both ring ports forwarding, ring closed | MRP client | pass | {State:PT_IDLE Acting:client Manager: Open:false Blocked:[false false] TopologyChanges:8 LinkChanges:1 TestsReceived:2645 Malformed:0} | `TestMRPOtfClient/mrp` |
+| MRP go-profinet MRC: both ring ports forwarding, ring closed | MRP client | pass | {State:PT_IDLE Acting:client Manager: Open:false Blocked:[false false] TopologyChanges:10 LinkChanges:1 TestsReceived:1868 Malformed:0} | `TestMRPOtfClient/mrp` |
 | MRP closed ring: no loop, no hole (mrp MRM, go-profinet MRC) | MRP client | pass | probes sent 100, received by n2 100, by n3 100 | `TestMRPOtfClient/mrp` |
-| MRP ring open: mrp MRM on go-profinet's link change | MRP client | pass | n2 {Ring:CHK_RO Role:MRM Flushes:-1 Probes:7187 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]} | `TestMRPOtfClient/mrp` |
+| MRP ring open: mrp MRM on go-profinet's link change | MRP client | pass | n2 {Ring:CHK_RO Role:MRM Flushes:-1 Probes:6289 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]} | `TestMRPOtfClient/mrp` |
 | MRP link change: go-profinet MRC reports its link down | MRP client | pass | link changes 1 → 2 | `TestMRPOtfClient/mrp` |
-| MRP TopologyChange: go-profinet MRC receives mrp's and flushes | MRP client | pass | topology changes 8 → 19 | `TestMRPOtfClient/mrp` |
-| MRP measured outage, cable break (mrp MRM, go-profinet MRC, 200 ms profile) | MRP client | pass | 4 ms without traffic at the far client (2 of 7089 probes lost); a measurement, not a conformance claim | `TestMRPOtfClient/mrp` |
+| MRP TopologyChange: go-profinet MRC receives mrp's and flushes | MRP client | pass | topology changes 10 → 21 | `TestMRPOtfClient/mrp` |
+| MRP measured outage, cable break (mrp MRM, go-profinet MRC, 200 ms profile) | MRP client | pass | 15 ms without traffic at the far client (9 of 6198 probes lost); a measurement, not a conformance claim | `TestMRPOtfClient/mrp` |
 | MRP open ring: no loop, no hole (mrp MRM, go-profinet MRC) | MRP client | pass | probes sent 100, received by n2 100, by n3 100 | `TestMRPOtfClient/mrp` |
-| MRP ring closes again (mrp MRM, go-profinet MRC) | MRP client | pass | n2 {Ring:CHK_RC Role:MRM Flushes:-1 Probes:7287 Ports:[{Name:ringA State:blocked Oper:up} {Name:ringB State:forwarding Oper:up}]} | `TestMRPOtfClient/mrp` |
+| MRP ring closes again (mrp MRM, go-profinet MRC) | MRP client | pass | n2 {Ring:CHK_RC Role:MRM Flushes:-1 Probes:6389 Ports:[{Name:ringA State:blocked Oper:up} {Name:ringB State:forwarding Oper:up}]} | `TestMRPOtfClient/mrp` |
 | MRP closed again: no loop, no hole (mrp MRM, go-profinet MRC) | MRP client | pass | probes sent 100, received by n2 100, by n3 100 | `TestMRPOtfClient/mrp` |
-| MRP ring closed: go-profinet MRM, mrp MRCs | MRP manager | pass | otfnode {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:1 LinkChanges:0 TestsReceived:3016 Malformed:0}, n2 PT_IDLE, n3... | `TestMRPOtfManager/mrp` |
-| MRP test frames: go-profinet MRM receives its tests through mrp MRCs | MRP manager | pass | {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:1 LinkChanges:0 TestsReceived:3016 Malformed:0} | `TestMRPOtfManager/mrp` |
+| MRP ring closed: go-profinet MRM, mrp MRCs | MRP manager | pass | otfnode {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:1 LinkChanges:5 TestsReceived:2795 Malformed:0}, n2 PT_IDLE, n3... | `TestMRPOtfManager/mrp` |
+| MRP test frames: go-profinet MRM receives its tests through mrp MRCs | MRP manager | pass | {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:1 LinkChanges:5 TestsReceived:2795 Malformed:0} | `TestMRPOtfManager/mrp` |
 | MRP closed ring: no loop, no hole (go-profinet MRM, mrp MRCs) | MRP manager | pass | probes sent 100, received by n2 100, by n3 100 | `TestMRPOtfManager/mrp` |
-| MRP ring open: go-profinet MRM unblocks on a cable break between mrp MRCs | MRP manager | pass | {State:CHK_RO Acting:manager Manager: Open:true Blocked:[false false] TopologyChanges:2 LinkChanges:4 TestsReceived:8304 Malformed:0} | `TestMRPOtfManager/mrp` |
+| MRP ring open: go-profinet MRM unblocks on a cable break between mrp MRCs | MRP manager | pass | {State:CHK_RO Acting:manager Manager: Open:true Blocked:[false false] TopologyChanges:2 LinkChanges:11 TestsReceived:7777 Malformed:0} | `TestMRPOtfManager/mrp` |
 | MRP FDB flush: mrp MRC flushes on go-profinet's TopologyChange | MRP manager | n/a | the kernel flushes; the adapter cannot observe it | `TestMRPOtfManager/mrp` |
-| MRP measured outage, cable break (go-profinet MRM, mrp MRCs, 200 ms profile) | MRP manager | pass | 24 ms without traffic at the far client (12 of 7481 probes lost); a measurement, not a conformance claim | `TestMRPOtfManager/mrp` |
+| MRP measured outage, cable break (go-profinet MRM, mrp MRCs, 200 ms profile) | MRP manager | pass | 26 ms without traffic at the far client (13 of 7400 probes lost); a measurement, not a conformance claim | `TestMRPOtfManager/mrp` |
 | MRP open ring: no loop, no hole (go-profinet MRM, mrp MRCs) | MRP manager | pass | probes sent 100, received by n2 100, by n3 100 | `TestMRPOtfManager/mrp` |
-| MRP ring closes again (go-profinet MRM, mrp MRCs) | MRP manager | pass | {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:3 LinkChanges:14 TestsReceived:8693 Malformed:0} | `TestMRPOtfManager/mrp` |
+| MRP ring closes again (go-profinet MRM, mrp MRCs) | MRP manager | pass | {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:3 LinkChanges:21 TestsReceived:8105 Malformed:0} | `TestMRPOtfManager/mrp` |
 | MRP closed again: no loop, no hole (go-profinet MRM, mrp MRCs) | MRP manager | pass | probes sent 100, received by n2 100, by n3 100 | `TestMRPOtfManager/mrp` |
 | MRP seeded cable faults, go-profinet MRM with mrp MRCs: settles, no loop, no hole | MRP manager | pass | seed 1, 8 rounds | `TestMRPRingFaults/mrp` |
 
@@ -94,10 +94,10 @@ Generated 2026-12-08T21:59:07+00:00 from 49 test runs of go-profinet v0.33.0 aga
 
 | Feature | go-profinet role | Outcome | Detail | Test |
 |---------|------------------|---------|--------|------|
-| p-net, first output 1s after the ApplicationReady (4xDHT): the capture shows the delay | IO-Controller | pass | running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 1.008 s, first input frame 0.008... | `TestFirstOutputPnet` |
-| p-net, first output 1s after the ApplicationReady (4xDHT): the AR survives | IO-Controller | pass | running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 1.008 s, first input frame 0.008... | `TestFirstOutputPnet` |
-| p-net, first output 3s after the ApplicationReady (12xDHT-records): the capture shows the delay | IO-Controller | pass | running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 3.008 s, first input frame 0.008... | `TestFirstOutputPnet` |
-| p-net, first output 3s after the ApplicationReady (12xDHT-records): the AR survives | IO-Controller | pass | running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 3.008 s, first input frame 0.008... | `TestFirstOutputPnet` |
+| p-net, first output 1s after the ApplicationReady (4xDHT): the capture shows the delay | IO-Controller | pass | running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 1.007 s, first input frame 0.008... | `TestFirstOutputPnet` |
+| p-net, first output 1s after the ApplicationReady (4xDHT): the AR survives | IO-Controller | pass | running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 1.007 s, first input frame 0.008... | `TestFirstOutputPnet` |
+| p-net, first output 3s after the ApplicationReady (12xDHT-records): the capture shows the delay | IO-Controller | pass | running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 3.007 s, first input frame 0.008... | `TestFirstOutputPnet` |
+| p-net, first output 3s after the ApplicationReady (12xDHT-records): the AR survives | IO-Controller | pass | running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 3.007 s, first input frame 0.008... | `TestFirstOutputPnet` |
 | p-net, first output 3s after the ApplicationReady (12xDHT-records): the records read while the outputs are held back are answered | IO-Controller | pass | [map[data:00200038010004933132333435204162636465666768696a6b202020303037202020202020202020202020200003560002000000123456780101000e index:45040 op:read slot:0... | `TestFirstOutputPnet` |
 | p-net, first output 12s after the ApplicationReady (beyond-CMI): the device aborts the AR at the CM activity timeout (10 s), before any output frame | IO-Controller | pass | running=true state=Running connects=2 aborts=1 lastError=controller: pnet-dut: profinet: application relationship aborted by the device: CF 81 FD 06 (RTA: ab... | `TestFirstOutputPnet` |
 | Connect with a submodule in API 0x4E01 (two APIs in the expected configuration and the IOCRs), PrmEnd, ApplicationReady | IO-Controller | pass | running=true error=<nil> | `TestPnetAPI` |
@@ -137,7 +137,7 @@ Generated 2026-12-08T21:59:07+00:00 from 49 test runs of go-profinet v0.33.0 aga
 | ReadImplicit of I&M0 (no AR) | IO-Controller | pass | [map[data:00200038010004933132333435204162636465666768696a6b202020303037202020202020202020202020200003560002000000123456780101000e index:45040 slot:0 subslot... | `TestPnetController` |
 | APIData (0xF821) by ReadImplicit (no AR) decoded: API 0 | IO-Controller | pass | [0] <nil> 001a00080100000100000000 | `TestPnetController` |
 | APIData (0xF821) in the AR decoded: API 0 | IO-Controller | pass | [0] <nil> map[data:001a00080100000100000000 index:63521 op:read slot:0 subslot:1] | `TestPnetController` |
-| RecordOutputDataObjectElement (0x8029) of p-net decoded: 8 octets of output data and a SubstituteValue block (mode zero) | IO-Controller | pass | {SubstituteActive:0 IOCS:[128] Data:[17 34 51 68 85 102 119 136] IOPS:[128] Substitute:0x2e0e67a3e230} &{Mode:zero IOCS:[128] Data:[17 34 51 68 85 102 119 13... | `TestPnetController` |
+| RecordOutputDataObjectElement (0x8029) of p-net decoded: 8 octets of output data and a SubstituteValue block (mode zero) | IO-Controller | pass | {SubstituteActive:0 IOCS:[128] Data:[17 34 51 68 85 102 119 136] IOPS:[128] Substitute:0x1a0f14ab0140} &{Mode:zero IOCS:[128] Data:[17 34 51 68 85 102 119 13... | `TestPnetController` |
 | WriteMultiple of two records | IO-Controller | pass | map[status:[OK OK]] map[data:0a0b0c0d index:124 op:read slot:1 subslot:1] | `TestPnetController` |
 | Write I&M1 in the AR, read it back | IO-Controller | pass | map[index:45041 op:write slot:0 subslot:1] map[data:0021003801006f74662066756e6374696f6e20202020202020202020202020202020202020206f7466206c6f636174696f6e20202... | `TestPnetController` |
 | Read diagnosis (0xF80C) | IO-Controller | pass | <nil> | `TestPnetController` |
@@ -150,22 +150,22 @@ Generated 2026-12-08T21:59:07+00:00 from 49 test runs of go-profinet v0.33.0 aga
 | p-net reports write | IO-Controller | pass | events 23 | `TestPnetController` |
 | p-net reports read | IO-Controller | pass | events 23 | `TestPnetController` |
 | Release ends the AR at p-net | IO-Controller | pass |  | `TestPnetController` |
-| DCP Identify all | IO-Controller | pass | [map[deviceId:2 ip:map[Addr:10.108.37.10 Gateway:10.108.37.1 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:6c:25:0a nameOfStation:pnet-dut options:[258 257 513 5... | `TestPnetDCP` |
-| DCP Get (all blocks) | IO-Controller | pass | map[event:dcp identity:map[deviceId:2 ip:map[Addr:10.108.37.10 Gateway:10.108.37.1 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:6c:25:0a nameOfStation:pnet-dut ... | `TestPnetDCP` |
+| DCP Identify all | IO-Controller | pass | [map[deviceId:2 ip:map[Addr:10.113.37.10 Gateway:10.113.37.1 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:71:25:0a nameOfStation:pnet-dut options:[258 257 513 5... | `TestPnetDCP` |
+| DCP Get (all blocks) | IO-Controller | pass | map[event:dcp identity:map[deviceId:2 ip:map[Addr:10.113.37.10 Gateway:10.113.37.1 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:71:25:0a nameOfStation:pnet-dut ... | `TestPnetDCP` |
 | DCP Set NameOfStation (temporary) | IO-Controller | pass | map[event:dcp op:set-name] | `TestPnetDCP` |
-| DCP Identify by the new name | IO-Controller | pass | [map[deviceId:2 ip:map[Addr:10.108.37.10 Gateway:10.108.37.1 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:6c:25:0a nameOfStation:pnet-renamed options:[258 257 5... | `TestPnetDCP` |
+| DCP Identify by the new name | IO-Controller | pass | [map[deviceId:2 ip:map[Addr:10.113.37.10 Gateway:10.113.37.1 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:71:25:0a nameOfStation:pnet-renamed options:[258 257 5... | `TestPnetDCP` |
 | DCP Set NameOfStation back | IO-Controller | pass | map[event:dcp op:set-name] | `TestPnetDCP` |
 | DCP Signal | IO-Controller | pass | map[event:dcp op:signal] | `TestPnetDCP` |
 | p-net flashes its LED on Signal | IO-Controller | pass |  | `TestPnetDCP` |
 | DCP Set IP (temporary) | IO-Controller | pass | map[event:dcp op:set-ip] | `TestPnetDCP` |
-| DCP Get reflects the new IP | IO-Controller | pass | map[Addr:10.108.37.11 Gateway:0.0.0.0 Mask:255.255.255.0] | `TestPnetDCP` |
+| DCP Get reflects the new IP | IO-Controller | pass | map[Addr:10.113.37.11 Gateway:0.0.0.0 Mask:255.255.255.0] | `TestPnetDCP` |
 | DCP ResetToFactory (communication) | IO-Controller | pass | map[event:dcp op:reset] | `TestPnetDCP` |
-| Reset clears the station name | IO-Controller | pass | [map[deviceId:2 ip:map[Addr:0.0.0.0 Gateway:0.0.0.0 Mask:0.0.0.0] ipInfo:0 mac:02:42:0a:6c:25:0a nameOfStation: options:[258 257 513 514 515 516 517 518 1281... | `TestPnetDCP` |
+| Reset clears the station name | IO-Controller | pass | [map[deviceId:2 ip:map[Addr:0.0.0.0 Gateway:0.0.0.0 Mask:0.0.0.0] ipInfo:0 mac:02:42:0a:71:25:0a nameOfStation: options:[258 257 513 514 515 516 517 518 1281... | `TestPnetDCP` |
 | DCP Hello sent by p-net | IO-Controller | pass | 1 Hellos | `TestPnetHello` |
 | Controller connects through the device's Hello, without waiting for its retry | IO-Controller | pass | running true, stats map[Aborts:0 Alarms:0 Connects:1 Consumer:map[Expired:0 Failed:0 Invalid:0 LastCounter:64256 Malformed:0 Overrun:0 Received:250 Stale:0 W... | `TestPnetHello` |
-| LLDP PNIO PortStatus TLV | IO-Controller | pass | map[alias:port-001.pnet-dut chassis:P-Net Sample Application  12345 Abcdefghijk    007                  3 V  0  2  0 chassisMac:02:42:0a:61:26:0a mac:02:42:0... | `TestPnetLLDP` |
-| LLDP PNIO ChassisMAC TLV | IO-Controller | pass | map[alias:port-001.pnet-dut chassis:P-Net Sample Application  12345 Abcdefghijk    007                  3 V  0  2  0 chassisMac:02:42:0a:61:26:0a mac:02:42:0... | `TestPnetLLDP` |
-| LLDP neighbor (p-net) | IO-Controller | pass | [map[alias:port-001.pnet-dut chassis:P-Net Sample Application  12345 Abcdefghijk    007                  3 V  0  2  0 chassisMac:02:42:0a:61:26:0a mac:02:42:... | `TestPnetLLDP` |
+| LLDP PNIO PortStatus TLV | IO-Controller | pass | map[alias:port-001.pnet-dut chassis:P-Net Sample Application  12345 Abcdefghijk    007                  3 V  0  2  0 chassisMac:02:42:0a:7d:26:0a mac:02:42:0... | `TestPnetLLDP` |
+| LLDP PNIO ChassisMAC TLV | IO-Controller | pass | map[alias:port-001.pnet-dut chassis:P-Net Sample Application  12345 Abcdefghijk    007                  3 V  0  2  0 chassisMac:02:42:0a:7d:26:0a mac:02:42:0... | `TestPnetLLDP` |
+| LLDP neighbor (p-net) | IO-Controller | pass | [map[alias:port-001.pnet-dut chassis:P-Net Sample Application  12345 Abcdefghijk    007                  3 V  0  2  0 chassisMac:02:42:0a:7d:26:0a mac:02:42:... | `TestPnetLLDP` |
 | PDPortDataCheck accepted by p-net (written before PrmEnd) | IO-Controller | pass | running true error <nil> | `TestPnetPortCheck` |
 | CheckPeers, the right neighbor: no remote mismatch (p-net) | IO-Controller | pass | [] | `TestPnetPortCheck` |
 | CheckPeers, another name of station: remote mismatch 0x8000 (p-net) | IO-Controller | pass | [map[API:0 ChannelNumber:32768 ChannelProperties:2048 Data:<nil> Items:[map[ChannelNumber:32768 ChannelProperties:2048 ErrorType:32769 ExtAddValue:0 ExtError... | `TestPnetPortCheck` |
@@ -205,12 +205,12 @@ Generated 2026-12-08T21:59:07+00:00 from 49 test runs of go-profinet v0.33.0 aga
 
 | Feature | go-profinet role | Outcome | Detail | Test |
 |---------|------------------|---------|--------|------|
-| DCP Identify all | DCP responder | pass | map[adapter:pnio-dcp devices:[map[family:go-profinet interop device gateway:0.0.0.0 ip:10.123.30.20 mac:02:42:0a:7b:1e:14 mask:255.255.255.0 name:otf-dut]] o... | `TestPnioDCP` |
+| DCP Identify all | DCP responder | pass | map[adapter:pnio-dcp devices:[map[family:go-profinet interop device gateway:0.0.0.0 ip:10.113.30.20 mac:02:42:0a:71:1e:14 mask:255.255.255.0 name:otf-dut]] o... | `TestPnioDCP` |
 | DCP Get NameOfStation | DCP responder | pass | map[adapter:pnio-dcp ok:true op:get-name schemaVersion:1.0 value:otf-dut version:1.2.0] | `TestPnioDCP` |
 | DCP Set NameOfStation (temporary) | DCP responder | pass | map[adapter:pnio-dcp code:0 message:Code 00: Set successful ok:true op:set-name schemaVersion:1.0 version:1.2.0] | `TestPnioDCP` |
 | DCP Get reflects the new name | DCP responder | pass | map[adapter:pnio-dcp ok:true op:get-name schemaVersion:1.0 value:dcp-renamed version:1.2.0] | `TestPnioDCP` |
 | DCP Set IP (temporary) | DCP responder | pass | map[adapter:pnio-dcp code:0 message:Code 00: Set successful ok:true op:set-ip schemaVersion:1.0 version:1.2.0] | `TestPnioDCP` |
-| DCP Get IP | DCP responder | pass | map[adapter:pnio-dcp ok:true op:get-ip schemaVersion:1.0 value:10.123.30.22 version:1.2.0] | `TestPnioDCP` |
+| DCP Get IP | DCP responder | pass | map[adapter:pnio-dcp ok:true op:get-ip schemaVersion:1.0 value:10.113.30.22 version:1.2.0] | `TestPnioDCP` |
 | DCP Signal (blink) | DCP responder | pass | map[adapter:pnio-dcp code:0 message:Code 00: Set successful ok:true op:blink schemaVersion:1.0 version:1.2.0] | `TestPnioDCP` |
 | DCP ResetToFactory | DCP responder | pass | map[adapter:pnio-dcp code:0 message:Code 00: Set successful ok:true op:reset schemaVersion:1.0 version:1.2.0] | `TestPnioDCP` |
 
@@ -218,15 +218,15 @@ Generated 2026-12-08T21:59:07+00:00 from 49 test runs of go-profinet v0.33.0 aga
 
 | Feature | go-profinet role | Outcome | Detail | Test |
 |---------|------------------|---------|--------|------|
-| pnio-rs, first output 1s after the ApplicationReady (4xDHT): the capture shows the delay | IO-Controller | pass | running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 1.001 s, first input frame 0.014... | `TestFirstOutputPnioRs` |
-| pnio-rs, first output 1s after the ApplicationReady (4xDHT): the AR survives | IO-Controller | pass | running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 1.001 s, first input frame 0.014... | `TestFirstOutputPnioRs` |
-| pnio-rs, first output 3s after the ApplicationReady (12xDHT-records): the capture shows the delay | IO-Controller | pass | running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 3.009 s, first input frame 0.014... | `TestFirstOutputPnioRs` |
-| pnio-rs, first output 3s after the ApplicationReady (12xDHT-records): the AR survives | IO-Controller | pass | running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 3.009 s, first input frame 0.014... | `TestFirstOutputPnioRs` |
-| pnio-rs, first output 3s after the ApplicationReady (12xDHT-records): the records read while the outputs are held back are answered | IO-Controller | pass | [map[data:002000380100ffff504e494f2d53414d504c45202020202020202020504e494f2d37313039314520202020200001560001000000000000000101000e index:45040 op:read slot:0... | `TestFirstOutputPnioRs` |
-| pnio-rs, first output 12s after the ApplicationReady (beyond-CMI): the capture shows the delay | IO-Controller | pass | running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 12.009 s, first input frame 0.01... | `TestFirstOutputPnioRs` |
-| pnio-rs, first output 12s after the ApplicationReady (beyond-CMI): the AR survives | IO-Controller | pass | running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 12.009 s, first input frame 0.01... | `TestFirstOutputPnioRs` |
+| pnio-rs, first output 1s after the ApplicationReady (4xDHT): the capture shows the delay | IO-Controller | pass | running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 1.009 s, first input frame 0.017... | `TestFirstOutputPnioRs` |
+| pnio-rs, first output 1s after the ApplicationReady (4xDHT): the AR survives | IO-Controller | pass | running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 1.009 s, first input frame 0.017... | `TestFirstOutputPnioRs` |
+| pnio-rs, first output 3s after the ApplicationReady (12xDHT-records): the capture shows the delay | IO-Controller | pass | running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 3.001 s, first input frame 0.011... | `TestFirstOutputPnioRs` |
+| pnio-rs, first output 3s after the ApplicationReady (12xDHT-records): the AR survives | IO-Controller | pass | running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 3.001 s, first input frame 0.011... | `TestFirstOutputPnioRs` |
+| pnio-rs, first output 3s after the ApplicationReady (12xDHT-records): the records read while the outputs are held back are answered | IO-Controller | pass | [map[data:002000380100ffff504e494f2d53414d504c45202020202020202020504e494f2d37393039314520202020200001560001000000000000000101000e index:45040 op:read slot:0... | `TestFirstOutputPnioRs` |
+| pnio-rs, first output 12s after the ApplicationReady (beyond-CMI): the capture shows the delay | IO-Controller | pass | running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 12.008 s, first input frame 0.01... | `TestFirstOutputPnioRs` |
+| pnio-rs, first output 12s after the ApplicationReady (beyond-CMI): the AR survives | IO-Controller | pass | running=true state=Running connects=1 aborts=0 lastError=<nil>; ApplicationReady confirmed after 0.000 s; first output frame 12.008 s, first input frame 0.01... | `TestFirstOutputPnioRs` |
 | GSDML-derived expected configuration; Connect, PrmEnd, ApplicationReady (advanced, RTClass 2) | IO-Controller | pass | <nil> | `TestPnioRsController` |
-| Read I&M0 | IO-Controller | pass | map[HardwareRevision:1 OrderID:PNIO-SAMPLE ProfileID:0 ProfileType:0 RevisionCounter:0 SerialNumber:PNIO-71141E SoftwareRevision:map[BugFix:1 FunctionalEnhan... | `TestPnioRsController` |
+| Read I&M0 | IO-Controller | pass | map[HardwareRevision:1 OrderID:PNIO-SAMPLE ProfileID:0 ProfileType:0 RevisionCounter:0 SerialNumber:PNIO-7A141E SoftwareRevision:map[BugFix:1 FunctionalEnhan... | `TestPnioRsController` |
 | Write and read back I&M1 | IO-Controller | pass | map[data:002100380100616161616161616161616161616161616161616161616161616161616161616162626262626262626262626262626262626262626262 index:45041 op:read slot:0 ... | `TestPnioRsController` |
 | Diagnosis records (0x800C) | IO-Controller | n/a | pnio-rs answers every diagnosis index with invalid index (documented limitation) | `TestPnioRsController` |
 | Diagnosis record answers invalid index as pnio-rs documents | IO-Controller | pass | map[error:pnio: read 0/1/0x0001 index 0x800C: DE 80 B0 00 (read: access: invalid index) index:32780 op:read slot:1 status:DE 80 B0 00 (read: access: invalid ... | `TestPnioRsController` |
@@ -235,21 +235,21 @@ Generated 2026-12-08T21:59:07+00:00 from 49 test runs of go-profinet v0.33.0 aga
 | PDRealData (0xF841) decoded | IO-Controller | pass | [{Slot:0 Subslot:32769 OwnPortID:port-001.pnio-dut Peers:[] MAUType:16 DomainBoundary:0 MulticastBoundary:0 LinkState:1 MediaType:1}] <nil> map[data:04000030... | `TestPnioRsController` |
 | Cyclic echo of 16 REAL outputs | IO-Controller | pass | map[data:3f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f8000003f800000 iops:128 values:1] | `TestPnioRsController` |
 | Cyclic echo of 32 BOOL outputs | IO-Controller | pass | map[data:a5a5a5a5 iops:128 values:1] | `TestPnioRsController` |
-| pnio-rs reaches Data | IO-Controller | pass | [map[adapter:pnio-rs event:start iface:eth0 ip:10.113.20.30 mac:02:42:0a:71:14:1e station:pnio-dut] map[event:ar-state state:Idle] map[event:rt-stats] map[ev... | `TestPnioRsController` |
+| pnio-rs reaches Data | IO-Controller | pass | [map[adapter:pnio-rs event:start iface:eth0 ip:10.122.20.30 mac:02:42:0a:7a:14:1e station:pnio-dut] map[event:ar-state state:Idle] map[event:rt-stats] map[ev... | `TestPnioRsController` |
 | Release ends the AR at pnio-rs | IO-Controller | pass |  | `TestPnioRsController` |
 | pnio-rs rejects RT_CLASS_1 FrameIDs (0xC000..) with a Connect error, which the controller reports | IO-Controller | pass | controller: connect pnio-dut: pnio: connect: DB 81 02 06 (connect: faulty IOCRBlockReq, code 6) | `TestPnioRsController` |
-| DCP Identify by name | IO-Controller | pass | [map[deviceId:1 instance:1 ip:map[Addr:10.118.21.30 Gateway:10.118.21.30 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:76:15:1e nameOfStation:pnio-dut options:[2... | `TestPnioRsDCP` |
-| DCP Identify all | IO-Controller | pass | [map[deviceId:1 instance:1 ip:map[Addr:10.118.21.30 Gateway:10.118.21.30 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:76:15:1e nameOfStation:pnio-dut options:[2... | `TestPnioRsDCP` |
-| DCP Get (all blocks) | IO-Controller | pass | map[event:dcp identity:map[deviceId:1 instance:1 ip:map[Addr:10.118.21.30 Gateway:10.118.21.30 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:76:15:1e nameOfStati... | `TestPnioRsDCP` |
+| DCP Identify by name | IO-Controller | pass | [map[deviceId:1 instance:1 ip:map[Addr:10.92.21.30 Gateway:10.92.21.30 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:5c:15:1e nameOfStation:pnio-dut options:[258... | `TestPnioRsDCP` |
+| DCP Identify all | IO-Controller | pass | [map[deviceId:1 instance:1 ip:map[Addr:10.92.21.30 Gateway:10.92.21.30 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:5c:15:1e nameOfStation:pnio-dut options:[258... | `TestPnioRsDCP` |
+| DCP Get (all blocks) | IO-Controller | pass | map[event:dcp identity:map[deviceId:1 instance:1 ip:map[Addr:10.92.21.30 Gateway:10.92.21.30 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:5c:15:1e nameOfStation... | `TestPnioRsDCP` |
 | DCP Set NameOfStation (temporary) | IO-Controller | pass | map[event:dcp op:set-name] | `TestPnioRsDCP` |
-| DCP Identify by the new name | IO-Controller | pass | [map[deviceId:1 instance:1 ip:map[Addr:10.118.21.30 Gateway:10.118.21.30 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:76:15:1e nameOfStation:pnio-renamed option... | `TestPnioRsDCP` |
+| DCP Identify by the new name | IO-Controller | pass | [map[deviceId:1 instance:1 ip:map[Addr:10.92.21.30 Gateway:10.92.21.30 Mask:255.255.255.0] ipInfo:1 mac:02:42:0a:5c:15:1e nameOfStation:pnio-renamed options:... | `TestPnioRsDCP` |
 | DCP Set NameOfStation back | IO-Controller | pass | map[event:dcp op:set-name] | `TestPnioRsDCP` |
 | DCP Signal | IO-Controller | pass | map[event:dcp op:signal] | `TestPnioRsDCP` |
 | DCP ResetToFactory (communication) | IO-Controller | pass | map[event:dcp op:reset] | `TestPnioRsDCP` |
-| Reset clears the station name | IO-Controller | pass | [map[deviceId:1 instance:1 ip:map[Addr:0.0.0.0 Gateway:0.0.0.0 Mask:0.0.0.0] ipInfo:0 mac:02:42:0a:76:15:1e nameOfStation: options:[258 513 514 515 516 517 5... | `TestPnioRsDCP` |
-| LLDP neighbor (pnio-rs) | IO-Controller | pass | [map[alias:port-001.pnio-dut chassis:pnio-dut chassisMac:02:42:0a:75:16:1e mac:02:42:0a:75:16:1e port:port-001.pnio-dut portStatus:map[rtClass2:0 rtClass3:0]... | `TestPnioRsLLDP` |
-| LLDP PNIO PortStatus TLV | IO-Controller | pass | map[alias:port-001.pnio-dut chassis:pnio-dut chassisMac:02:42:0a:75:16:1e mac:02:42:0a:75:16:1e port:port-001.pnio-dut portStatus:map[rtClass2:0 rtClass3:0] ... | `TestPnioRsLLDP` |
-| LLDP PNIO ChassisMAC TLV | IO-Controller | pass | map[alias:port-001.pnio-dut chassis:pnio-dut chassisMac:02:42:0a:75:16:1e mac:02:42:0a:75:16:1e port:port-001.pnio-dut portStatus:map[rtClass2:0 rtClass3:0] ... | `TestPnioRsLLDP` |
+| Reset clears the station name | IO-Controller | pass | [map[deviceId:1 instance:1 ip:map[Addr:0.0.0.0 Gateway:0.0.0.0 Mask:0.0.0.0] ipInfo:0 mac:02:42:0a:5c:15:1e nameOfStation: options:[258 513 514 515 516 517 5... | `TestPnioRsDCP` |
+| LLDP neighbor (pnio-rs) | IO-Controller | pass | [map[alias:port-001.pnio-dut chassis:pnio-dut chassisMac:02:42:0a:5c:16:1e mac:02:42:0a:5c:16:1e port:port-001.pnio-dut portStatus:map[rtClass2:0 rtClass3:0]... | `TestPnioRsLLDP` |
+| LLDP PNIO PortStatus TLV | IO-Controller | pass | map[alias:port-001.pnio-dut chassis:pnio-dut chassisMac:02:42:0a:5c:16:1e mac:02:42:0a:5c:16:1e port:port-001.pnio-dut portStatus:map[rtClass2:0 rtClass3:0] ... | `TestPnioRsLLDP` |
+| LLDP PNIO ChassisMAC TLV | IO-Controller | pass | map[alias:port-001.pnio-dut chassis:pnio-dut chassisMac:02:42:0a:5c:16:1e mac:02:42:0a:5c:16:1e port:port-001.pnio-dut portStatus:map[rtClass2:0 rtClass3:0] ... | `TestPnioRsLLDP` |
 | Re-parameterization in Data (pnio-rs) | IO-Controller | n/a | pnio-rs refuses PrmBegin in Data: controller: pnio-dut: re-parameterize: PrmBegin: pnio: IODControlReq(PrmBegin): DD 81 3D 03 (control: CMDEV, code 3) | `TestPnioRsReparameterize` |
 | A refused PrmBegin leaves the AR running (pnio-rs) | IO-Controller | pass | map[error:controller: pnio-dut: re-parameterize: PrmBegin: pnio: IODControlReq(PrmBegin): DD 81 3D 03 (control: CMDEV, code 3) op:reparameterize parameters:1... | `TestPnioRsReparameterize` |
 
@@ -277,14 +277,14 @@ Generated 2026-12-08T21:59:07+00:00 from 49 test runs of go-profinet v0.33.0 aga
 | Slot discovery by profinet-py (0xF000 in API 0): API 0's slots, not slot 3 | IO-Device | pass | [SlotInfo(api=0, slot=0, subslot=0x0001) SlotInfo(api=0, slot=0, subslot=0x8000) SlotInfo(api=0, slot=0, subslot=0x8001) SlotInfo(api=0, slot=1, subslot=0x00... | `TestProfinetPyAPI` |
 | GSDML with a submodule in API 0x4E01, written by go-profinet, parsed by profinet-py; cyclic AR (IOCARSingle) established | IO-Device | pass | [map[in:0 out:0 slot:0 subslot:1] map[in:0 out:0 slot:0 subslot:32768] map[in:0 out:0 slot:0 subslot:32769] map[in:8 out:0 slot:1 subslot:1] map[in:0 out:4 s... | `TestProfinetPyAPI` |
 | Cyclic inputs of the submodule in API 0x4E01 at profinet-py | IO-Device | pass | 2b2c | `TestProfinetPyAPI` |
-| Cyclic outputs from profinet-py at the device, in API 0x4E01 (slot 3) and API 0 (slot 2) | IO-Device | pass | map[2:1=00000000:true 2:1=a1b2c3d4:true 3:1=0000:true 3:1=beef:true] | `TestProfinetPyAPI` |
+| Cyclic outputs from profinet-py at the device, in API 0x4E01 (slot 3) and API 0 (slot 2) | IO-Device | pass | map[2:1=a1b2c3d4:true 3:1=beef:true] | `TestProfinetPyAPI` |
 | The device received the write in API 0x4E01 | IO-Device | pass | [2:1:16=0005 3:1:17=0a0b 3:1:46592=800102200102030405060708090a0007] | `TestProfinetPyAPI` |
 | The device received the write of 0xB600 and neither refused write | IO-Device | pass | [2:1:16=0005 3:1:17=0a0b 3:1:46592=800102200102030405060708090a0007] | `TestProfinetPyAPI` |
-| tshark fields: profinet-py's Connect request names APIs 0x00000000 and 0x00004e01 | IO-Device | pass | [{Frame:91 Fields:map[pn_io.api:[0x00000000 0x00004e01 0x00000000 0x00004e01 0x00000000 0x00000000 0x00000000 0x00004e01]]}] | `TestProfinetPyAPI` |
-| tshark fields: record 0x0011 read and written in API 0x00004e01, slot 3, subslot 1; the refused reads in APIs 0 and 0x00004e02 | IO-Device | pass | map[0x00000000:1 0x00004e01:6 0x00004e02:1] [{Frame:48 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0003] pn_io.subslot_nr:[0x0001]]} {Frame:49 Fields:... | `TestProfinetPyAPI` |
-| tshark fields: profinet-py's Write of 0xB600 in API 0x00004e01, slot 3, subslot 1, RecordDataLength 16, its 16 octets as profile user data | IO-Device | pass | [{Frame:64 Fields:map[pn.user_data:[data] pn_io.api:[0x00004e01] pn_io.index:[0xb600] pn_io.record_data_length:[16] pn_io.slot_nr:[0x0003] pn_io.subslot_nr:[... | `TestProfinetPyAPI` |
-| tshark fields: the 0xC001 and 0x8001 requests in APIs 0x00004e01 and 0 | IO-Device | pass | map[0x00000000 0x8001:true 0x00000000 0xc001:true 0x00004e01 0x8001:true 0x00004e01 0xc001:true] [{Frame:80 Fields:map[pn_io.api:[0x00004e01] pn_io.index:[0x... | `TestProfinetPyAPI` |
-| DCP discovery by profinet-py | IO-Device | pass | [{discover true map[ip:10.124.23.20 mac:02:42:0a:7c:17:14 name:otf-dut] } {read-im0 true map[hardwareRevision:1 orderId:b'OTF-INTEROP-1' serial:b'0001' vendo... | `TestProfinetPyController` |
+| tshark fields: profinet-py's Connect request names APIs 0x00000000 and 0x00004e01 | IO-Device | pass | [{Frame:92 Fields:map[pn_io.api:[0x00000000 0x00004e01 0x00000000 0x00004e01 0x00000000 0x00000000 0x00000000 0x00004e01]]}] | `TestProfinetPyAPI` |
+| tshark fields: record 0x0011 read and written in API 0x00004e01, slot 3, subslot 1; the refused reads in APIs 0 and 0x00004e02 | IO-Device | pass | map[0x00000000:1 0x00004e01:6 0x00004e02:1] [{Frame:49 Fields:map[pn_io.api:[0x00004e01] pn_io.slot_nr:[0x0003] pn_io.subslot_nr:[0x0001]]} {Frame:50 Fields:... | `TestProfinetPyAPI` |
+| tshark fields: profinet-py's Write of 0xB600 in API 0x00004e01, slot 3, subslot 1, RecordDataLength 16, its 16 octets as profile user data | IO-Device | pass | [{Frame:65 Fields:map[pn.user_data:[data] pn_io.api:[0x00004e01] pn_io.index:[0xb600] pn_io.record_data_length:[16] pn_io.slot_nr:[0x0003] pn_io.subslot_nr:[... | `TestProfinetPyAPI` |
+| tshark fields: the 0xC001 and 0x8001 requests in APIs 0x00004e01 and 0 | IO-Device | pass | map[0x00000000 0x8001:true 0x00000000 0xc001:true 0x00004e01 0x8001:true 0x00004e01 0xc001:true] [{Frame:81 Fields:map[pn_io.api:[0x00004e01] pn_io.index:[0x... | `TestProfinetPyAPI` |
+| DCP discovery by profinet-py | IO-Device | pass | [{discover true map[ip:10.104.23.20 mac:02:42:0a:68:17:14 name:otf-dut] } {read-im0 true map[hardwareRevision:1 orderId:b'OTF-INTEROP-1' serial:b'0001' vendo... | `TestProfinetPyController` |
 | Read I&M0 (IOSAR device access) | IO-Device | pass | map[hardwareRevision:1 orderId:b'OTF-INTEROP-1' serial:b'0001' vendorId:61440] | `TestProfinetPyController` |
 | Read I&M2..I&M4 | IO-Device | pass |  | `TestProfinetPyController` |
 | Write and read a user record | IO-Device | pass | 0005 | `TestProfinetPyController` |
@@ -293,13 +293,13 @@ Generated 2026-12-08T21:59:07+00:00 from 49 test runs of go-profinet v0.33.0 aga
 | ModuleDiff read | IO-Device | pass | ModuleDiffBlock(modules=[]) | `TestProfinetPyController` |
 | Slot discovery (RealIdentificationData) | IO-Device | pass | [SlotInfo(api=0, slot=0, subslot=0x0001) SlotInfo(api=0, slot=0, subslot=0x8000) SlotInfo(api=0, slot=0, subslot=0x8001) SlotInfo(api=0, slot=1, subslot=0x00... | `TestProfinetPyController` |
 | I&M1 write by profinet-py | IO-Device | peer-deviation | profinet-py writes BlockLength 58 with 2 padding octets; p-net, pnio-rs and go-profinet use 56; go-profinet answers DF 80 B8 00 | `TestProfinetPyController` |
-| GSDML generated by go-profinet parsed by profinet-py; cyclic AR (IOCARSingle) established | IO-Device | pass | [{discover true map[ip:10.124.23.20 mac:02:42:0a:7c:17:14 name:otf-dut] } {read-im0 true map[hardwareRevision:1 orderId:b'OTF-INTEROP-1' serial:b'0001' vendo... | `TestProfinetPyController` |
+| GSDML generated by go-profinet parsed by profinet-py; cyclic AR (IOCARSingle) established | IO-Device | pass | [{discover true map[ip:10.104.23.20 mac:02:42:0a:68:17:14 name:otf-dut] } {read-im0 true map[hardwareRevision:1 orderId:b'OTF-INTEROP-1' serial:b'0001' vendo... | `TestProfinetPyController` |
 | Cyclic inputs at profinet-py | IO-Device | pass | 2b2c2d2e2f303132 | `TestProfinetPyController` |
-| Cyclic statistics without missed frames | IO-Device | pass | map[_cycle_count:93 _cycle_time_sum_us:2.975938e+06 consecutive_timeouts:0 frames_duplicate:0 frames_invalid:0 frames_missed:0 frames_out_of_order:0 frames_r... | `TestProfinetPyController` |
+| Cyclic statistics without missed frames | IO-Device | pass | map[_cycle_count:93 _cycle_time_sum_us:2.975941e+06 consecutive_timeouts:0 frames_duplicate:0 frames_invalid:0 frames_missed:0 frames_out_of_order:0 frames_r... | `TestProfinetPyController` |
 | Cyclic outputs from profinet-py at the device | IO-Device | pass | map[2:1=a1b2c3d4:true 3:1=beef:true] | `TestProfinetPyController` |
 | IOSAR and IOCARSingle ARs from profinet-py | IO-Device | pass | [IOSAR IOCARSingle] | `TestProfinetPyController` |
 | Diagnosis alarm sent to profinet-py and acknowledged | IO-Device | pass | map[event:diagnosis-sent] | `TestProfinetPyController` |
-| DCP Identify all | DCP responder | pass | [map[deviceId:257 ip:10.123.29.20 mac:02:42:0a:7b:1d:14 name:otf-dut vendorId:61440]] | `TestProfinetPyDCP` |
+| DCP Identify all | DCP responder | pass | [map[deviceId:257 ip:10.94.29.20 mac:02:42:0a:5e:1d:14 name:otf-dut vendorId:61440]] | `TestProfinetPyDCP` |
 | DCP Get name | DCP responder | pass | 6f74662d647574 | `TestProfinetPyDCP` |
 | DCP Set NameOfStation | DCP responder | pass | true | `TestProfinetPyDCP` |
 | Device applies the name | DCP responder | pass |  | `TestProfinetPyDCP` |
@@ -323,7 +323,7 @@ Generated 2026-12-08T21:59:07+00:00 from 49 test runs of go-profinet v0.33.0 aga
 
 | Feature | go-profinet role | Outcome | Detail | Test |
 |---------|------------------|---------|--------|------|
-| DCP discovery by profinet-rs | IO-Device | pass | capture tick: active, every 20 ms, 303 frames; [{discover true map[device_id:257 device_type:go-profinet interop device gateway:0.0.0.0 ip:10.110.40.20 ip_bl... | `TestProfinetRsController` |
+| DCP discovery by profinet-rs | IO-Device | pass | capture tick: active, every 20 ms, 302 frames; [{discover true map[device_id:257 device_type:go-profinet interop device gateway:0.0.0.0 ip:10.123.40.20 ip_bl... | `TestProfinetRsController` |
 | Device-Access AR (IOSAR) opened by profinet-rs | IO-Device | pass |  | `TestProfinetRsController` |
 | Read I&M0 over the Device-Access AR | IO-Device | pass | 002000380100f0004f54462d494e5445524f502d3120202020202020303030312020202020202020202020200001560100000000000000000101001e  | `TestProfinetRsController` |
 | Write and read a user record | IO-Device | pass | 0005  | `TestProfinetRsController` |
@@ -331,9 +331,9 @@ Generated 2026-12-08T21:59:07+00:00 from 49 test runs of go-profinet v0.33.0 aga
 | Release of the Device-Access AR | IO-Device | pass |  | `TestProfinetRsController` |
 | ReadImplicit I&M0 | IO-Device | pass | 002000380100f0004f54462d494e5445524f502d3120202020202020303030312020202020202020202020200001560100000000000000000101001e  | `TestProfinetRsController` |
 | GSDML generated by go-profinet parsed by profinet-rs; cyclic AR (IOCARSingle) established | IO-Device | pass |  | `TestProfinetRsController` |
-| Cyclic inputs at profinet-rs: 8 octets that change | IO-Device | pass | map[1:1:{Data:48494a4b4c4d4e4f Frames:100 Values:32} 3:1:{Data:4849 Frames:100 Values:32}] | `TestProfinetRsController` |
+| Cyclic inputs at profinet-rs: 8 octets that change | IO-Device | pass | map[1:1:{Data:48494a4b4c4d4e4f Frames:100 Values:33} 3:1:{Data:4849 Frames:100 Values:33}] | `TestProfinetRsController` |
 | Cyclic statistics without missed frames | IO-Device | pass | map[missed:0 rx:100 tx:103 type:stopped] | `TestProfinetRsController` |
-| Diagnosis alarm received by profinet-rs | IO-Device | pass | [map[alarm_type:1 api:0 high_priority:false host_us:1.796767075779797e+15 name:Diagnosis seq:0 slot:1 subslot:1 type:device_alarm]] | `TestProfinetRsController` |
+| Diagnosis alarm received by profinet-rs | IO-Device | pass | [map[alarm_type:1 api:0 high_priority:false host_us:1.797191988056999e+15 name:Diagnosis seq:0 slot:1 subslot:1 type:device_alarm]] | `TestProfinetRsController` |
 | Parameterisation record 2:1:0x10 = 0007 written to the device (--prm-write) | IO-Device | pass | [2:1:16=0005 2:1:16=0007] | `TestProfinetRsController` |
 | IOSAR (Device-Access) and IOCARSingle ARs from profinet-rs | IO-Device | pass | [IOSAR IOSAR IOCARSingle] | `TestProfinetRsController` |
 | Diagnosis alarm acknowledged by profinet-rs | IO-Device | pass | map[event:alarm-ack status:OK type:Diagnosis] | `TestProfinetRsController` |
@@ -342,21 +342,21 @@ Generated 2026-12-08T21:59:07+00:00 from 49 test runs of go-profinet v0.33.0 aga
 | Cyclic AR (IOCARSingle) closed by profinet-rs's release after the safe image | IO-Device | pass | closed at 15 after output 14, reason "abort reason 0x00" | `TestProfinetRsController` |
 | Safe shutdown without errors | IO-Device | pass | [] | `TestProfinetRsController` |
 | Safe output image read back by the controller (0x8029) | IO-Device | pass | safe map[readback_hex:0016001c01000000010100048000000000800014000a01000000800000000080 reason:timer type:safe_shutdown verified_safe:true] stop map[exit:0] r... | `TestProfinetRsController` |
-| tshark fields: parameterisation record written in the cyclic AR between Connect and PrmEnd (same ARUUID) | IO-Device | pass | AR 6f8f0a7d-956a-b8d7-15bb-4703551ec07c: Connect 58, Write 60, PrmEnd 64 | `TestProfinetRsController` |
-| tshark fields: go-profinet's RecordOutputDataObjectElement (0x8029) answers with a SubstituteValue block (mode zero); the safe-shutdown read back has substitute values inactive | IO-Device | pass | [{Frame:53 Fields:map[pn_io.length_data:[4] pn_io.length_iocs:[1] pn_io.length_iops:[1] pn_io.substitute_active_flag:[0x0001] pn_io.substitutionmode:[0x0000]... | `TestProfinetRsController` |
-| tshark fields: profinet-rs's Connect has one ExpectedSubmoduleBlockReq per slot (slots 0 to 3), each with one API | IO-Device | pass | 4 [1 1 1 1 1 1] [{Frame:58 Fields:map[pn_io.block_type:[0x0101 0x0102 0x0102 0x0103 0x0104 0x0104 0x0104 0x0104] pn_io.number_of_apis:[1 1 1 1 1 1] pn_io.slo... | `TestProfinetRsController` |
-| DCP Identify all | DCP responder | pass | capture tick: active, every 20 ms, 152 frames; [map[device_id:257 device_type:go-profinet interop device gateway:0.0.0.0 ip:10.92.42.20 ip_block_info:1 mac:0... | `TestProfinetRsDCP` |
-| DCP Set NameOfStation | DCP responder | pass | map[action:set_name captureTick:capture tick: active, every 20 ms, 1 frames mac:02:42:0a:5c:2a:14 ok:true proto:11 type:result] | `TestProfinetRsDCP` |
+| tshark fields: parameterisation record written in the cyclic AR between Connect and PrmEnd (same ARUUID) | IO-Device | pass | AR 02249c28-3c6e-1094-cdb9-d04c89ca6f09: Connect 56, Write 58, PrmEnd 62 | `TestProfinetRsController` |
+| tshark fields: go-profinet's RecordOutputDataObjectElement (0x8029) answers with a SubstituteValue block (mode zero); the safe-shutdown read back has substitute values inactive | IO-Device | pass | [{Frame:51 Fields:map[pn_io.length_data:[4] pn_io.length_iocs:[1] pn_io.length_iops:[1] pn_io.substitute_active_flag:[0x0001] pn_io.substitutionmode:[0x0000]... | `TestProfinetRsController` |
+| tshark fields: profinet-rs's Connect has one ExpectedSubmoduleBlockReq per slot (slots 0 to 3), each with one API | IO-Device | pass | 4 [1 1 1 1 1 1] [{Frame:56 Fields:map[pn_io.block_type:[0x0101 0x0102 0x0102 0x0103 0x0104 0x0104 0x0104 0x0104] pn_io.number_of_apis:[1 1 1 1 1 1] pn_io.slo... | `TestProfinetRsController` |
+| DCP Identify all | DCP responder | pass | capture tick: active, every 20 ms, 151 frames; [map[device_id:257 device_type:go-profinet interop device gateway:0.0.0.0 ip:10.112.42.20 ip_block_info:1 mac:... | `TestProfinetRsDCP` |
+| DCP Set NameOfStation | DCP responder | pass | map[action:set_name captureTick:capture tick: active, every 20 ms, 1 frames mac:02:42:0a:70:2a:14 ok:true proto:11 type:result] | `TestProfinetRsDCP` |
 | Device applies the name | DCP responder | pass |  | `TestProfinetRsDCP` |
-| DCP Set IP | DCP responder | pass | map[action:set_ip captureTick:capture tick: active, every 20 ms, 2 frames mac:02:42:0a:5c:2a:14 ok:true proto:11 type:result] | `TestProfinetRsDCP` |
-| DCP ResetToFactory (reset communication parameters) | DCP responder | pass | map[action:reset captureTick:capture tick: active, every 20 ms, 2 frames mac:02:42:0a:5c:2a:14 ok:true proto:11 type:result] | `TestProfinetRsDCP` |
+| DCP Set IP | DCP responder | pass | map[action:set_ip captureTick:capture tick: active, every 20 ms, 2 frames mac:02:42:0a:70:2a:14 ok:true proto:11 type:result] | `TestProfinetRsDCP` |
+| DCP ResetToFactory (reset communication parameters) | DCP responder | pass | map[action:reset captureTick:capture tick: active, every 20 ms, 2 frames mac:02:42:0a:70:2a:14 ok:true proto:11 type:result] | `TestProfinetRsDCP` |
 | Device reports the reset | DCP responder | pass |  | `TestProfinetRsDCP` |
 | DCP Signal by profinet-rs | DCP responder | peer-deviation | profinet-rs sends Control/Signal with BlockQualifier 0x0001 and SignalValue 0x001E (a duration in 100 ms units); Wireshark names only 0x0100 (Flash Once), wh... | `TestProfinetRsDCP` |
-| DCP Signal with SignalValue 0x001E refused with SET not possible | DCP responder | pass | map[action:signal captureTick:capture tick: active, every 20 ms, 2 frames dcp_error:5 detail:SET not possible by local reasons error:refused mac:02:42:0a:5c:... | `TestProfinetRsDCP` |
-| DCP Set refused while profinet-rs's IO AR sets RejectDCPsetRequests | IO-Device | pass | map[error:dcp: 02:42:0a:6a:29:14 rejected Device/NameOfStation: SET not possible by local reasons event:dcp op:set-name] | `TestProfinetRsRejectDCPSet` |
-| IO AR with RejectDCPsetRequests established | IO-Device | pass | capture tick: active, every 20 ms, 546 frames;  | `TestProfinetRsRejectDCPSet` |
-| DCP Set refused while profinet-rs's Device-Access AR sets RejectDCPsetRequests | IO-Device | pass | map[error:dcp: 02:42:0a:6a:29:14 rejected Device/NameOfStation: SET not possible by local reasons event:dcp op:set-name] | `TestProfinetRsRejectDCPSet` |
-| Device-Access AR with RejectDCPsetRequests: I&M0 read and released | IO-Device | pass | [{discover true map[device_id:257 device_type:go-profinet interop device gateway:0.0.0.0 ip:10.106.41.20 ip_block_info:1 mac:02:42:0a:6a:29:14 name:otf-dut n... | `TestProfinetRsRejectDCPSet` |
+| DCP Signal with SignalValue 0x001E refused with SET not possible | DCP responder | pass | map[action:signal captureTick:capture tick: active, every 20 ms, 1 frames dcp_error:5 detail:SET not possible by local reasons error:refused mac:02:42:0a:70:... | `TestProfinetRsDCP` |
+| DCP Set refused while profinet-rs's IO AR sets RejectDCPsetRequests | IO-Device | pass | map[error:dcp: 02:42:0a:64:29:14 rejected Device/NameOfStation: SET not possible by local reasons event:dcp op:set-name] | `TestProfinetRsRejectDCPSet` |
+| IO AR with RejectDCPsetRequests established | IO-Device | pass | capture tick: active, every 20 ms, 547 frames;  | `TestProfinetRsRejectDCPSet` |
+| DCP Set refused while profinet-rs's Device-Access AR sets RejectDCPsetRequests | IO-Device | pass | map[error:dcp: 02:42:0a:64:29:14 rejected Device/NameOfStation: SET not possible by local reasons event:dcp op:set-name] | `TestProfinetRsRejectDCPSet` |
+| Device-Access AR with RejectDCPsetRequests: I&M0 read and released | IO-Device | pass | [{discover true map[device_id:257 device_type:go-profinet interop device gateway:0.0.0.0 ip:10.100.41.20 ip_block_info:1 mac:02:42:0a:64:29:14 name:otf-dut n... | `TestProfinetRsRejectDCPSet` |
 | DCP Set accepted once the ARs are gone | IO-Device | pass | map[event:dcp op:set-name] | `TestProfinetRsRejectDCPSet` |
 
 ## scapy
@@ -366,32 +366,32 @@ Generated 2026-12-08T21:59:07+00:00 from 49 test runs of go-profinet v0.33.0 aga
 | scapy decode codecs.pcap | - | pass | 18 frames map[mrp:4 ptcp:2 udp:12], 0 undecoded, 4 without a scapy dissector | `TestCodecDecoders` |
 | scapy decode codecs.pcap: MRP frames not dissected | - | peer-deviation | decoder limit: scapy has no MRP dissector; the frames are read, not decoded (tshark decodes them) | `TestCodecDecoders` |
 | scapy decode dcp-dhcp.pcap | - | pass | 7 frames map[dcp:7], 0 undecoded, 0 without a scapy dissector | `TestDCPDHCPDecoders` |
-| scapy decode mrp-auto-mrp.pcap | - | pass | 1207 frames map[mrp:1207], 0 undecoded, 1207 without a scapy dissector | `TestMRPAuto/mrp/go-profinet-best` |
+| scapy decode mrp-auto-mrp.pcap | - | pass | 994 frames map[mrp:994], 0 undecoded, 994 without a scapy dissector | `TestMRPAuto/mrp/go-profinet-best` |
 | scapy decode mrp-auto-mrp.pcap: MRP frames not dissected | - | peer-deviation | decoder limit: scapy has no MRP dissector; the frames are read, not decoded (tshark decodes them) | `TestMRPAuto/mrp/go-profinet-best` |
-| scapy decode mrp-auto-umrp.pcap | - | pass | 175 frames map[mrp:175], 0 undecoded, 175 without a scapy dissector | `TestMRPAuto/umrp/go-profinet-best` |
+| scapy decode mrp-auto-umrp.pcap | - | pass | 202 frames map[mrp:202], 0 undecoded, 202 without a scapy dissector | `TestMRPAuto/umrp/go-profinet-best` |
 | scapy decode mrp-auto-umrp.pcap: MRP frames not dissected | - | peer-deviation | decoder limit: scapy has no MRP dissector; the frames are read, not decoded (tshark decodes them) | `TestMRPAuto/umrp/go-profinet-best` |
-| scapy decode mrp-otf-client-mrp.pcap | - | pass | 10892 frames map[mrp:10892], 0 undecoded, 10892 without a scapy dissector | `TestMRPOtfClient/mrp` |
+| scapy decode mrp-otf-client-mrp.pcap | - | pass | 7516 frames map[mrp:7516], 0 undecoded, 7516 without a scapy dissector | `TestMRPOtfClient/mrp` |
 | scapy decode mrp-otf-client-mrp.pcap: MRP frames not dissected | - | peer-deviation | decoder limit: scapy has no MRP dissector; the frames are read, not decoded (tshark decodes them) | `TestMRPOtfClient/mrp` |
-| scapy decode mrp-otf-client-umrp.pcap | - | pass | 491 frames map[mrp:491], 0 undecoded, 491 without a scapy dissector | `TestMRPOtfClient/umrp` |
+| scapy decode mrp-otf-client-umrp.pcap | - | pass | 485 frames map[mrp:485], 0 undecoded, 485 without a scapy dissector | `TestMRPOtfClient/umrp` |
 | scapy decode mrp-otf-client-umrp.pcap: MRP frames not dissected | - | peer-deviation | decoder limit: scapy has no MRP dissector; the frames are read, not decoded (tshark decodes them) | `TestMRPOtfClient/umrp` |
-| scapy decode mrp-otf-manager-mrp.pcap | - | pass | 11886 frames map[mrp:11886], 0 undecoded, 11886 without a scapy dissector | `TestMRPOtfManager/mrp` |
+| scapy decode mrp-otf-manager-mrp.pcap | - | pass | 11377 frames map[mrp:11377], 0 undecoded, 11377 without a scapy dissector | `TestMRPOtfManager/mrp` |
 | scapy decode mrp-otf-manager-mrp.pcap: MRP frames not dissected | - | peer-deviation | decoder limit: scapy has no MRP dissector; the frames are read, not decoded (tshark decodes them) | `TestMRPOtfManager/mrp` |
-| scapy decode mrp-otf-manager-umrp.pcap | - | pass | 483 frames map[mrp:483], 0 undecoded, 483 without a scapy dissector | `TestMRPOtfManager/umrp` |
+| scapy decode mrp-otf-manager-umrp.pcap | - | pass | 473 frames map[mrp:473], 0 undecoded, 473 without a scapy dissector | `TestMRPOtfManager/umrp` |
 | scapy decode mrp-otf-manager-umrp.pcap: MRP frames not dissected | - | peer-deviation | decoder limit: scapy has no MRP dissector; the frames are read, not decoded (tshark decodes them) | `TestMRPOtfManager/umrp` |
 | scapy decode netsnmp-read.pcap | - | pass | 236 frames map[ARP:38 IP:1 IPv6:9 udp:188], 0 undecoded, 0 without a scapy dissector | `TestNetSNMPRead` |
-| scapy decode otf-hello.pcap | - | pass | 16 frames map[ARP:4 IPv6:9 dcp:3], 0 undecoded, 0 without a scapy dissector | `TestOtfHelloDecoders` |
-| scapy decode pnet-api.pcap | - | pass | 1056 frames map[ARP:7 IP:1 IPv6:9 Raw:1 alarm:1 dcp:3 rt:1002 udp:32], 0 undecoded, 0 without a scapy dissector | `TestPnetAPI` |
-| scapy decode pnet-controller.pcap | - | pass | 1071 frames map[ARP:7 IP:1 IPv6:7 Raw:1 alarm:2 dcp:3 rt:1004 udp:46], 0 undecoded, 0 without a scapy dissector | `TestPnetController` |
+| scapy decode otf-hello.pcap | - | pass | 14 frames map[ARP:4 IPv6:7 dcp:3], 0 undecoded, 0 without a scapy dissector | `TestOtfHelloDecoders` |
+| scapy decode pnet-api.pcap | - | pass | 1056 frames map[ARP:7 IP:1 IPv6:8 Raw:1 alarm:2 dcp:3 rt:1002 udp:32], 0 undecoded, 0 without a scapy dissector | `TestPnetAPI` |
+| scapy decode pnet-controller.pcap | - | pass | 1072 frames map[ARP:7 IP:1 IPv6:9 Raw:1 alarm:1 dcp:3 rt:1004 udp:46], 0 undecoded, 0 without a scapy dissector | `TestPnetController` |
 | scapy decode pnet-hello.pcap | - | pass | 21 frames map[ARP:9 IP:1 IPv6:9 dcp:2], 0 undecoded, 0 without a scapy dissector | `TestPnetHello` |
-| scapy decode pnet-profile.pcap | - | pass | 1072 frames map[ARP:12 IP:1 IPv6:9 Raw:2 alarm:2 dcp:5 rt:1001 udp:40], 0 undecoded, 0 without a scapy dissector | `TestPnetProfile` |
+| scapy decode pnet-profile.pcap | - | pass | 1073 frames map[ARP:12 IP:1 IPv6:9 Raw:2 alarm:3 dcp:5 rt:1001 udp:40], 0 undecoded, 0 without a scapy dissector | `TestPnetProfile` |
 | scapy decode pnet-reparameterize.pcap | - | pass | 536 frames map[ARP:7 IP:1 IPv6:9 Raw:1 alarm:1 dcp:3 rt:500 udp:14], 0 undecoded, 0 without a scapy dissector | `TestPnetReparameterize` |
 | scapy decode pnio-dcp.pcap | - | pass | 41 frames map[ARP:12 IP:1 IPv6:10 Raw:2 dcp:16], 0 undecoded, 0 without a scapy dissector | `TestPnioDCP` |
-| scapy decode pniors-controller.pcap | - | pass | 1075 frames map[ARP:14 IP:1 IPv6:10 Raw:2 dcp:14 rt:1000 udp:34], 0 undecoded, 0 without a scapy dissector | `TestPnioRsController` |
-| scapy decode profinet-py-api.pcap | - | pass | 301 frames map[ARP:7 IP:2 IPv6:8 dcp:2 rt:194 udp:88], 0 undecoded, 0 without a scapy dissector | `TestProfinetPyAPI` |
+| scapy decode pniors-controller.pcap | - | pass | 1075 frames map[ARP:14 IP:1 IPv6:9 Raw:2 dcp:14 rt:1001 udp:34], 0 undecoded, 0 without a scapy dissector | `TestPnioRsController` |
+| scapy decode profinet-py-api.pcap | - | pass | 302 frames map[ARP:7 IP:3 IPv6:8 dcp:2 rt:194 udp:88], 0 undecoded, 0 without a scapy dissector | `TestProfinetPyAPI` |
 | scapy decode profinet-py-controller.pcap | - | pass | 267 frames map[ARP:7 IP:3 IPv6:9 alarm:4 dcp:2 rt:194 udp:48], 0 undecoded, 0 without a scapy dissector | `TestProfinetPyController` |
-| scapy decode profinet-py-reparameterize.pcap | - | pass | 270 frames map[ARP:7 IP:2 IPv6:9 dcp:2 rt:194 udp:56], 0 undecoded, 0 without a scapy dissector | `TestProfinetPyReparameterize` |
-| scapy decode profinet-rs-controller.pcap | - | pass | 283 frames map[ARP:7 IP:9 IPv6:10 Raw:1 alarm:4 dcp:10 rt:206 udp:36], 0 undecoded, 0 without a scapy dissector | `TestProfinetRsController` |
-| scapy decode profinet-rs-dcp.pcap | - | pass | 29 frames map[ARP:9 IPv6:9 Raw:1 dcp:10], 0 undecoded, 0 without a scapy dissector | `TestProfinetRsDCP` |
+| scapy decode profinet-py-reparameterize.pcap | - | pass | 271 frames map[ARP:7 IP:3 IPv6:8 dcp:2 rt:195 udp:56], 0 undecoded, 0 without a scapy dissector | `TestProfinetPyReparameterize` |
+| scapy decode profinet-rs-controller.pcap | - | pass | 281 frames map[ARP:7 IP:9 IPv6:8 Raw:1 alarm:4 dcp:10 rt:206 udp:36], 0 undecoded, 0 without a scapy dissector | `TestProfinetRsController` |
+| scapy decode profinet-rs-dcp.pcap | - | pass | 31 frames map[ARP:9 IP:1 IPv6:10 Raw:1 dcp:10], 0 undecoded, 0 without a scapy dissector | `TestProfinetRsDCP` |
 | scapy decode snmp.pcap | - | pass | 180 frames map[ARP:2 udp:178], 0 undecoded, 0 without a scapy dissector | `TestSNMPDecoders` |
 | scapy decodes every SNMP datagram (PDU and variable bindings) | - | pass | 178 of 178 datagrams, PDUs map[SNMPbulk:5 SNMPget:2 SNMPnext:80 SNMPresponse:89 SNMPset:2], undecoded [] | `TestSNMPDecoders` |
 | scapy decode udp-rt.pcap | - | pass | 2 frames map[udp:2], 0 undecoded, 0 without a scapy dissector | `TestUDPRTDecoders` |
@@ -402,26 +402,26 @@ Generated 2026-12-08T21:59:07+00:00 from 49 test runs of go-profinet v0.33.0 aga
 |---------|------------------|---------|--------|------|
 | tshark check codecs.pcap | - | pass | 18 frames map[PN-MRP:4 PN-PTCP:2 PNIO-CM:12], 0 malformed, 0 warnings | `TestCodecDecoders` |
 | tshark check dcp-dhcp.pcap | - | pass | 7 frames map[PN-DCP:7], 0 malformed, 0 warnings | `TestDCPDHCPDecoders` |
-| tshark check mrp-auto-mrp.pcap | - | pass | 1207 frames map[PN-MRP:1207], 0 malformed, 0 warnings | `TestMRPAuto/mrp/go-profinet-best` |
-| tshark check mrp-auto-umrp.pcap | - | pass | 175 frames map[PN-MRP:175], 0 malformed, 0 warnings | `TestMRPAuto/umrp/go-profinet-best` |
-| tshark check mrp-otf-client-mrp.pcap | - | pass | 10892 frames map[PN-MRP:10892], 0 malformed, 0 warnings | `TestMRPOtfClient/mrp` |
-| tshark check mrp-otf-client-umrp.pcap | - | pass | 491 frames map[PN-MRP:491], 0 malformed, 0 warnings | `TestMRPOtfClient/umrp` |
-| tshark check mrp-otf-manager-mrp.pcap | - | pass | 11886 frames map[PN-MRP:11886], 0 malformed, 0 warnings | `TestMRPOtfManager/mrp` |
-| tshark check mrp-otf-manager-umrp.pcap | - | pass | 483 frames map[PN-MRP:483], 0 malformed, 0 warnings | `TestMRPOtfManager/umrp` |
+| tshark check mrp-auto-mrp.pcap | - | pass | 994 frames map[PN-MRP:994], 0 malformed, 0 warnings | `TestMRPAuto/mrp/go-profinet-best` |
+| tshark check mrp-auto-umrp.pcap | - | pass | 202 frames map[PN-MRP:202], 0 malformed, 0 warnings | `TestMRPAuto/umrp/go-profinet-best` |
+| tshark check mrp-otf-client-mrp.pcap | - | pass | 7516 frames map[PN-MRP:7516], 0 malformed, 0 warnings | `TestMRPOtfClient/mrp` |
+| tshark check mrp-otf-client-umrp.pcap | - | pass | 485 frames map[PN-MRP:485], 0 malformed, 0 warnings | `TestMRPOtfClient/umrp` |
+| tshark check mrp-otf-manager-mrp.pcap | - | pass | 11377 frames map[PN-MRP:11377], 0 malformed, 0 warnings | `TestMRPOtfManager/mrp` |
+| tshark check mrp-otf-manager-umrp.pcap | - | pass | 473 frames map[PN-MRP:473], 0 malformed, 0 warnings | `TestMRPOtfManager/umrp` |
 | tshark check netsnmp-read.pcap | - | pass | 236 frames map[ARP:38 ICMPv6:9 IGMPv3:1 SNMP:188], 0 malformed, 0 warnings | `TestNetSNMPRead` |
-| tshark check otf-hello.pcap | - | pass | 16 frames map[ARP:4 ICMPv6:9 PN-DCP:3], 0 malformed, 0 warnings | `TestOtfHelloDecoders` |
-| tshark check pnet-api.pcap | - | pass | 1056 frames map[ARP:7 ICMPv6:9 IGMPv3:1 LLDP:1 PN-DCP:3 PNIO-AL:1 PNIO-CM:32 PNIO_PS:1002], 0 malformed, 0 warnings | `TestPnetAPI` |
-| tshark check pnet-controller.pcap | - | pass | 1071 frames map[ARP:7 ICMPv6:7 IGMPv3:1 LLDP:1 PN-DCP:3 PNIO-AL:2 PNIO-CM:46 PNIO_PS:1004], 0 malformed, 0 warnings | `TestPnetController` |
+| tshark check otf-hello.pcap | - | pass | 14 frames map[ARP:4 ICMPv6:7 PN-DCP:3], 0 malformed, 0 warnings | `TestOtfHelloDecoders` |
+| tshark check pnet-api.pcap | - | pass | 1056 frames map[ARP:7 ICMPv6:8 IGMPv3:1 LLDP:1 PN-DCP:3 PNIO-AL:2 PNIO-CM:32 PNIO_PS:1002], 0 malformed, 0 warnings | `TestPnetAPI` |
+| tshark check pnet-controller.pcap | - | pass | 1072 frames map[ARP:7 ICMPv6:9 IGMPv3:1 LLDP:1 PN-DCP:3 PNIO-AL:1 PNIO-CM:46 PNIO_PS:1004], 0 malformed, 0 warnings | `TestPnetController` |
 | tshark check pnet-hello.pcap | - | pass | 21 frames map[ARP:9 ICMPv6:9 IGMPv3:1 PN-DCP:2], 0 malformed, 0 warnings | `TestPnetHello` |
-| tshark check pnet-profile.pcap | - | pass | 1072 frames map[ARP:12 ICMPv6:9 IGMPv3:1 LLDP:2 PN-DCP:5 PNIO-AL:2 PNIO-CM:40 PNIO_PS:1001], 0 malformed, 0 warnings | `TestPnetProfile` |
+| tshark check pnet-profile.pcap | - | pass | 1073 frames map[ARP:12 ICMPv6:9 IGMPv3:1 LLDP:2 PN-DCP:5 PNIO-AL:3 PNIO-CM:40 PNIO_PS:1001], 0 malformed, 0 warnings | `TestPnetProfile` |
 | tshark check pnet-reparameterize.pcap | - | pass | 536 frames map[ARP:7 ICMPv6:9 IGMPv3:1 LLDP:1 PN-DCP:3 PNIO-AL:1 PNIO-CM:14 PNIO_PS:500], 0 malformed, 0 warnings | `TestPnetReparameterize` |
 | tshark check pnio-dcp.pcap | - | pass | 41 frames map[ARP:12 ICMPv6:10 IGMPv3:1 LLDP:2 PN-DCP:16], 0 malformed, 0 warnings | `TestPnioDCP` |
-| tshark check pniors-controller.pcap | - | pass | 1075 frames map[ARP:14 ICMPv6:10 IGMPv3:1 LLDP:2 PN-DCP:14 PNIO-CM:34 PNIO_PS:1000], 0 malformed, 0 warnings | `TestPnioRsController` |
-| tshark check profinet-py-api.pcap | - | pass | 301 frames map[ARP:7 ICMP:2 ICMPv6:8 PN-DCP:2 PNIO-CM:88 PNIO_PS:194], 0 malformed, 0 warnings | `TestProfinetPyAPI` |
+| tshark check pniors-controller.pcap | - | pass | 1075 frames map[ARP:14 ICMPv6:9 IGMPv3:1 LLDP:2 PN-DCP:14 PNIO-CM:34 PNIO_PS:1001], 0 malformed, 0 warnings | `TestPnioRsController` |
+| tshark check profinet-py-api.pcap | - | pass | 302 frames map[ARP:7 ICMP:2 ICMPv6:8 IGMPv3:1 PN-DCP:2 PNIO-CM:88 PNIO_PS:194], 0 malformed, 0 warnings | `TestProfinetPyAPI` |
 | tshark check profinet-py-controller.pcap | - | pass | 267 frames map[ARP:7 ICMP:2 ICMPv6:9 IGMPv3:1 PN-DCP:2 PNIO-AL:4 PNIO-CM:48 PNIO_PS:194], 0 malformed, 0 warnings | `TestProfinetPyController` |
-| tshark check profinet-py-reparameterize.pcap | - | pass | 270 frames map[ARP:7 ICMP:2 ICMPv6:9 PN-DCP:2 PNIO-CM:56 PNIO_PS:194], 0 malformed, 0 warnings | `TestProfinetPyReparameterize` |
-| tshark check profinet-rs-controller.pcap | - | pass | 283 frames map[ARP:7 ICMP:8 ICMPv6:10 IGMPv3:1 LLDP:1 PN-DCP:10 PNIO-AL:4 PNIO-CM:36 PNIO_PS:206], 0 malformed, 0 warnings | `TestProfinetRsController` |
-| tshark check profinet-rs-dcp.pcap | - | pass | 29 frames map[ARP:9 ICMPv6:9 LLDP:1 PN-DCP:10], 0 malformed, 0 warnings | `TestProfinetRsDCP` |
+| tshark check profinet-py-reparameterize.pcap | - | pass | 271 frames map[ARP:7 ICMP:2 ICMPv6:8 IGMPv3:1 PN-DCP:2 PNIO-CM:56 PNIO_PS:195], 0 malformed, 0 warnings | `TestProfinetPyReparameterize` |
+| tshark check profinet-rs-controller.pcap | - | pass | 281 frames map[ARP:7 ICMP:8 ICMPv6:8 IGMPv3:1 LLDP:1 PN-DCP:10 PNIO-AL:4 PNIO-CM:36 PNIO_PS:206], 0 malformed, 0 warnings | `TestProfinetRsController` |
+| tshark check profinet-rs-dcp.pcap | - | pass | 31 frames map[ARP:9 ICMPv6:10 IGMPv3:1 LLDP:1 PN-DCP:10], 0 malformed, 0 warnings | `TestProfinetRsDCP` |
 | tshark check snmp.pcap | - | pass | 180 frames map[ARP:2 SNMP:178], 0 malformed, 0 warnings | `TestSNMPDecoders` |
 | tshark check udp-rt.pcap | - | pass | 2 frames map[PNIO:1 PNIO-CM:1], 0 malformed, 0 warnings | `TestUDPRTDecoders` |
 
@@ -446,37 +446,36 @@ Generated 2026-12-08T21:59:07+00:00 from 49 test runs of go-profinet v0.33.0 aga
 
 | Feature | go-profinet role | Outcome | Detail | Test |
 |---------|------------------|---------|--------|------|
-| MRA: go-profinet (best priority) manages, umrp MRAs give way | MRA | pass | otfnode {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:1 LinkChanges:0 TestsReceived:30 Malformed:0}, n2 {Ring:PT_IDLE... | `TestMRPAuto/umrp/go-profinet-best` |
+| MRA: go-profinet (best priority) manages, umrp MRAs give way | MRA | pass | otfnode {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:1 LinkChanges:2 TestsReceived:26 Malformed:0}, n2 {Ring:PT_IDLE... | `TestMRPAuto/umrp/go-profinet-best` |
 | MRA ring closed by go-profinet: no loop, no hole (umrp MRAs) | MRA | pass | probes sent 100, received by n2 100, by n3 100 | `TestMRPAuto/umrp/go-profinet-best` |
 | MRA ring still closed by go-profinet: no loop, no hole (umrp MRAs) | MRA | pass | probes sent 100, received by n2 100, by n3 100 | `TestMRPAuto/umrp/go-profinet-best` |
 | MRA: go-profinet stays the manager | MRA | pass | acting changes 0 in 3 s of the settled ring | `TestMRPAuto/umrp/go-profinet-best` |
-| MRA: umrp MRA as a client keeps taking the manager role back | MRA | peer-deviation | 2 role changes on n2 in 3 s of a settled ring: umrp's MRC test monitor ignores the tests of the manager it gave way to (state_machine.c, mrp_mra_recv_ring_te... | `TestMRPAuto/umrp/go-profinet-best` |
+| MRA: umrp MRA as a client keeps taking the manager role back | MRA | peer-deviation | 28 role changes on n2 in 3 s of a settled ring: umrp's MRC test monitor ignores the tests of the manager it gave way to (state_machine.c, mrp_mra_recv_ring_t... | `TestMRPAuto/umrp/go-profinet-best` |
 | MRA: go-profinet gives way to a better umrp MRA | MRA | pass | otfnode {State:PT_IDLE Acting:client Manager:56:03:b1:f8:8d:3b Open:false Blocked:[false false] TopologyChanges:2 LinkChanges:1 TestsReceived:7 Malformed:0},... | `TestMRPAuto/umrp/peer-best` |
 | MRA ring closed by umrp: no loop, no hole (go-profinet MRA as client) | MRA | pass | probes sent 100, received by n2 100, by n3 100 | `TestMRPAuto/umrp/peer-best` |
 | MRA ring still closed by umrp: no loop, no hole (go-profinet MRA as client) | MRA | pass | probes sent 100, received by n2 100, by n3 100 | `TestMRPAuto/umrp/peer-best` |
 | MRA: go-profinet stays a client of the better umrp MRA | MRA | pass | acting changes 0 in 3 s of the settled ring, {State:PT_IDLE Acting:client Manager:56:03:b1:f8:8d:3b Open:false Blocked:[false false] TopologyChanges:6 LinkCh... | `TestMRPAuto/umrp/peer-best` |
-| MRA: umrp MRA as a client keeps taking the manager role back | MRA | peer-deviation | 26 role changes on n3 in 3 s of a settled ring: umrp's MRC test monitor ignores the tests of the manager it gave way to (state_machine.c, mrp_mra_recv_ring_t... | `TestMRPAuto/umrp/peer-best` |
-| MRA: go-profinet (next best) manages when the umrp manager fails | MRA | pass | otfnode {State:PRM_UP Acting:manager Manager: Open:true Blocked:[false false] TopologyChanges:10 LinkChanges:2 TestsReceived:211 Malformed:0}, n3 {Ring:DE_ID... | `TestMRPAuto/umrp/peer-best` |
+| MRA: go-profinet (next best) manages when the umrp manager fails | MRA | pass | otfnode {State:PRM_UP Acting:manager Manager: Open:true Blocked:[false false] TopologyChanges:10 LinkChanges:2 TestsReceived:208 Malformed:0}, n3 {Ring:DE_ID... | `TestMRPAuto/umrp/peer-best` |
 | MRA after the manager failed: no loop, no hole (go-profinet manages, umrp MRA as client) | MRA | pass | probes sent 100, received by n3 100 | `TestMRPAuto/umrp/peer-best` |
-| MRA: go-profinet gives way again when the better umrp MRA returns | MRA | pass | otfnode {State:PT_IDLE Acting:client Manager:56:03:b1:f8:8d:3b Open:false Blocked:[false false] TopologyChanges:12 LinkChanges:6 TestsReceived:222 Malformed:... | `TestMRPAuto/umrp/peer-best` |
+| MRA: go-profinet gives way again when the better umrp MRA returns | MRA | pass | otfnode {State:PT_IDLE Acting:client Manager:56:03:b1:f8:8d:3b Open:false Blocked:[false false] TopologyChanges:10 LinkChanges:6 TestsReceived:215 Malformed:... | `TestMRPAuto/umrp/peer-best` |
 | MRA ring closed again by umrp: no loop, no hole | MRA | pass | probes sent 100, received by n2 100, by n3 100 | `TestMRPAuto/umrp/peer-best` |
-| MRP ring closed: umrp MRM, go-profinet MRC | MRP client | pass | n2 {Ring:CHK_RC Role:MRM Flushes:2 Probes:0 Ports:[{Name:ringA State:blocked Oper:up} {Name:ringB State:forwarding Oper:up}]}, otfnode {State:PT_IDLE Acting:... | `TestMRPOtfClient/umrp` |
-| MRP go-profinet MRC: both ring ports forwarding, ring closed | MRP client | pass | {State:PT_IDLE Acting:client Manager: Open:false Blocked:[false false] TopologyChanges:7 LinkChanges:1 TestsReceived:98 Malformed:0} | `TestMRPOtfClient/umrp` |
+| MRP ring closed: umrp MRM, go-profinet MRC | MRP client | pass | n2 {Ring:CHK_RC Role:MRM Flushes:5 Probes:0 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:blocked Oper:up}]}, otfnode {State:PT_IDLE Acting:... | `TestMRPOtfClient/umrp` |
+| MRP go-profinet MRC: both ring ports forwarding, ring closed | MRP client | pass | {State:PT_IDLE Acting:client Manager: Open:false Blocked:[false false] TopologyChanges:9 LinkChanges:1 TestsReceived:94 Malformed:0} | `TestMRPOtfClient/umrp` |
 | MRP closed ring: no loop, no hole (umrp MRM, go-profinet MRC) | MRP client | pass | probes sent 100, received by n2 100, by n3 100 | `TestMRPOtfClient/umrp` |
-| MRP ring open: umrp MRM on go-profinet's link change | MRP client | pass | n2 {Ring:CHK_RO Role:MRM Flushes:3 Probes:2413 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]} | `TestMRPOtfClient/umrp` |
+| MRP ring open: umrp MRM on go-profinet's link change | MRP client | pass | n2 {Ring:CHK_RO Role:MRM Flushes:6 Probes:2398 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:forwarding Oper:up}]} | `TestMRPOtfClient/umrp` |
 | MRP link change: go-profinet MRC reports its link down | MRP client | pass | link changes 1 → 2 | `TestMRPOtfClient/umrp` |
-| MRP TopologyChange: go-profinet MRC receives umrp's and flushes | MRP client | pass | topology changes 7 → 8 | `TestMRPOtfClient/umrp` |
-| MRP measured outage, cable break (umrp MRM, go-profinet MRC, 200 ms profile) | MRP client | pass | 7 ms without traffic at the far client (7 of 2320 probes lost); a measurement, not a conformance claim | `TestMRPOtfClient/umrp` |
+| MRP TopologyChange: go-profinet MRC receives umrp's and flushes | MRP client | pass | topology changes 9 → 10 | `TestMRPOtfClient/umrp` |
+| MRP measured outage, cable break (umrp MRM, go-profinet MRC, 200 ms profile) | MRP client | pass | 9 ms without traffic at the far client (8 of 2298 probes lost); a measurement, not a conformance claim | `TestMRPOtfClient/umrp` |
 | MRP open ring: no loop, no hole (umrp MRM, go-profinet MRC) | MRP client | pass | probes sent 100, received by n2 100, by n3 100 | `TestMRPOtfClient/umrp` |
-| MRP ring closes again (umrp MRM, go-profinet MRC) | MRP client | pass | n2 {Ring:CHK_RC Role:MRM Flushes:8 Probes:2513 Ports:[{Name:ringA State:blocked Oper:up} {Name:ringB State:forwarding Oper:up}]} | `TestMRPOtfClient/umrp` |
+| MRP ring closes again (umrp MRM, go-profinet MRC) | MRP client | pass | n2 {Ring:CHK_RC Role:MRM Flushes:11 Probes:2498 Ports:[{Name:ringA State:forwarding Oper:up} {Name:ringB State:blocked Oper:up}]} | `TestMRPOtfClient/umrp` |
 | MRP closed again: no loop, no hole (umrp MRM, go-profinet MRC) | MRP client | pass | probes sent 100, received by n2 100, by n3 100 | `TestMRPOtfClient/umrp` |
-| MRP ring closed: go-profinet MRM, umrp MRCs | MRP manager | pass | otfnode {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:2 LinkChanges:1 TestsReceived:96 Malformed:0}, n2 PT_IDLE, n3 P... | `TestMRPOtfManager/umrp` |
-| MRP test frames: go-profinet MRM receives its tests through umrp MRCs | MRP manager | pass | {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:2 LinkChanges:1 TestsReceived:96 Malformed:0} | `TestMRPOtfManager/umrp` |
+| MRP ring closed: go-profinet MRM, umrp MRCs | MRP manager | pass | otfnode {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:1 LinkChanges:2 TestsReceived:96 Malformed:0}, n2 PT_IDLE, n3 P... | `TestMRPOtfManager/umrp` |
+| MRP test frames: go-profinet MRM receives its tests through umrp MRCs | MRP manager | pass | {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:1 LinkChanges:2 TestsReceived:96 Malformed:0} | `TestMRPOtfManager/umrp` |
 | MRP closed ring: no loop, no hole (go-profinet MRM, umrp MRCs) | MRP manager | pass | probes sent 100, received by n2 100, by n3 100 | `TestMRPOtfManager/umrp` |
-| MRP ring open: go-profinet MRM unblocks on a cable break between umrp MRCs | MRP manager | pass | {State:CHK_RO Acting:manager Manager: Open:true Blocked:[false false] TopologyChanges:3 LinkChanges:3 TestsReceived:264 Malformed:0} | `TestMRPOtfManager/umrp` |
-| MRP FDB flush: umrp MRC flushes on go-profinet's TopologyChange | MRP manager | pass | flushes 7 → 10 | `TestMRPOtfManager/umrp` |
-| MRP measured outage, cable break (go-profinet MRM, umrp MRCs, 200 ms profile) | MRP manager | pass | 4 ms without traffic at the far client (4 of 2317 probes lost); a measurement, not a conformance claim | `TestMRPOtfManager/umrp` |
+| MRP ring open: go-profinet MRM unblocks on a cable break between umrp MRCs | MRP manager | pass | {State:CHK_RO Acting:manager Manager: Open:true Blocked:[false false] TopologyChanges:2 LinkChanges:4 TestsReceived:262 Malformed:0} | `TestMRPOtfManager/umrp` |
+| MRP FDB flush: umrp MRC flushes on go-profinet's TopologyChange | MRP manager | pass | flushes 2 → 5 | `TestMRPOtfManager/umrp` |
+| MRP measured outage, cable break (go-profinet MRM, umrp MRCs, 200 ms profile) | MRP manager | pass | 3 ms without traffic at the far client (3 of 2318 probes lost); a measurement, not a conformance claim | `TestMRPOtfManager/umrp` |
 | MRP open ring: no loop, no hole (go-profinet MRM, umrp MRCs) | MRP manager | pass | probes sent 100, received by n2 100, by n3 100 | `TestMRPOtfManager/umrp` |
-| MRP ring closes again (go-profinet MRM, umrp MRCs) | MRP manager | pass | {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:4 LinkChanges:5 TestsReceived:266 Malformed:0} | `TestMRPOtfManager/umrp` |
+| MRP ring closes again (go-profinet MRM, umrp MRCs) | MRP manager | pass | {State:CHK_RC Acting:manager Manager: Open:false Blocked:[false true] TopologyChanges:3 LinkChanges:6 TestsReceived:265 Malformed:0} | `TestMRPOtfManager/umrp` |
 | MRP closed again: no loop, no hole (go-profinet MRM, umrp MRCs) | MRP manager | pass | probes sent 100, received by n2 100, by n3 100 | `TestMRPOtfManager/umrp` |
 | MRP seeded cable faults, go-profinet MRM with umrp MRCs: settles, no loop, no hole | MRP manager | pass | seed 1, 8 rounds | `TestMRPRingFaults/umrp` |
