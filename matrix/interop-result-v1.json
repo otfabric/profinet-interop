@@ -1,7 +1,7 @@
 {
  "contractVersion": "1.8",
- "finishedAt": "2026-12-13T20:06:32+00:00",
- "gitSha": "45e8ff1344dc73b4520a83e0ac6bfb7b148e81d1",
+ "finishedAt": "2026-12-14T07:03:04+00:00",
+ "gitSha": "32d1a2236ca2b9755b458ef0f348679ea5ca3110",
  "host": {
   "arch": "unrecorded",
   "os": "unrecorded"
@@ -10,8 +10,8 @@
   {
    "independent": false,
    "name": "go-profinet",
-   "revision": "1cb1b9a1e68c9eeaae845118af9cfbd951e45aac",
-   "version": "v0.34.0"
+   "revision": "54eaa9cac4e180eeb3d773a99d7b7f68f5199275",
+   "version": "v0.34.1"
   },
   {
    "independent": true,
@@ -50,8 +50,8 @@
    "independent": true,
    "license": "MIT OR Apache-2.0",
    "name": "pnio-rs",
-   "revision": "60ac7651495c10dc68a69c1680535ad868f83e94",
-   "version": "v0.2.0"
+   "revision": "99ddf905f97ed4c8ea7474167648e1e66f8d66c2",
+   "version": "v0.2.1"
   },
   {
    "independent": true,
@@ -87,7 +87,7 @@
    "version": "v4.0"
   }
  ],
- "interopVersion": "0.20.1",
+ "interopVersion": "0.20.3",
  "repository": "otfabric/profinet-interop",
  "reproduce": "PROFINET_INTEROP_RESULTS=dir make -C ../go-profinet interop && make matrix RESULTS=dir SUT_VERSION=<version>",
  "results": [
@@ -624,7 +624,7 @@
    "feature": "MRA: umrp MRA as a client keeps taking the manager role back",
    "id": "mrpauto.umrp.go-profinet-best.mra-umrp-mra-as-a-client-keeps-taking-the-manager-role-back",
    "outcome": "known-difference",
-   "reason": "28 role changes on n2 in 3 s of a settled ring: umrp's MRC test monitor ignores the tests of the manager it gave way to (state_machine.c, mrp_mra_recv_ring_test) and reclaims the role after TSTNRmax intervals; seen with a umrp manager too",
+   "reason": "18 role changes on n2 in 3 s of a settled ring: umrp's MRC test monitor ignores the tests of the manager it gave way to (state_machine.c, mrp_mra_recv_ring_test) and reclaims the role after TSTNRmax intervals; seen with a umrp manager too",
    "roles": {
     "peer": "umrp",
     "sut": "go-profinet",
@@ -715,6 +715,20 @@
     "sut-role": "MRA"
    },
    "suite": "mrpauto"
+  },
+  {
+   "durationMs": 0,
+   "feature": "MRA: umrp MRA as a client keeps taking the manager role back",
+   "id": "mrpauto.umrp.peer-best.mra-umrp-mra-as-a-client-keeps-taking-the-manager-role-back",
+   "outcome": "known-difference",
+   "reason": "19 role changes on n3 in 3 s of a settled ring: umrp's MRC test monitor ignores the tests of the manager it gave way to (state_machine.c, mrp_mra_recv_ring_test) and reclaims the role after TSTNRmax intervals; seen with a umrp manager too",
+   "roles": {
+    "peer": "umrp",
+    "sut": "go-profinet",
+    "sut-role": "MRA"
+   },
+   "suite": "mrpauto",
+   "waiver": "umrp-mra-takes-manager-back"
   },
   {
    "durationMs": 0,
@@ -4880,11 +4894,11 @@
   }
  ],
  "schemaVersion": "1.0",
- "startedAt": "2026-12-13T20:06:32+00:00",
+ "startedAt": "2026-12-14T07:03:04+00:00",
  "summary": {
   "fail": 0,
   "infra-error": 0,
-  "known-difference": 13,
+  "known-difference": 14,
   "not-tested": 0,
   "pass": 383,
   "unsupported": 5
