@@ -5,7 +5,7 @@
 # builds them, make images); publishable: whether the licences would allow
 # it (not for GPL code).
 
-interop_version: "0.20.2"
+interop_version: "0.20.3"
 contract_version: "1.8"        # docs/CONTAINER_CONTRACT.md
 
 # Multi-arch index digests; scripts/check-versions.sh fails when an adapter
@@ -98,8 +98,8 @@ implementations:
     status: implemented
     upstream: "pnio-rs"
     repository: "https://github.com/core-engineering/pnio-rs"
-    version: "v0.2.0"
-    revision: "60ac7651495c10dc68a69c1680535ad868f83e94"
+    version: "v0.2.1"
+    revision: "99ddf905f97ed4c8ea7474167648e1e66f8d66c2"
     license: "MIT OR Apache-2.0"
     language: "Rust"
     roles: [device]

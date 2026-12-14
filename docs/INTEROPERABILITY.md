@@ -161,6 +161,10 @@ from which go-profinet derives the expected configuration
   (`TestPnioRsController`). No ModuleDiffBlock (a mismatch rejects
   Connect); no diagnosis records or I&M4 (invalid index); low-priority
   diagnosis alarms only.
+- Since v0.2.1 a Connect rejection counts ErrorCode2 from the block header
+  (pnio-rs CHANGELOG, checked by its authors against IEC 61158-6-10:2023):
+  the legacy RT_CLASS_1 Connect is answered `DB 81 02 09` (IOCRBlockReq,
+  FrameID), where v0.2.0 answered `DB 81 02 06`.
 - Agrees with go-profinet and p-net on the 56-octet I&M1 record.
 
 ### profinet-py (IO-Controller, DCP tool)
