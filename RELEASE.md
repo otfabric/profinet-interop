@@ -37,6 +37,49 @@ Tags are immutable. A fix is a new version.
 
 ---
 
+## v0.20.3
+
+**Date:** 2026-12-14
+**Previous release:** v0.20.2
+
+## Summary
+
+Upstream bump: pnio-rs v0.2.0 → v0.2.1 (issue #61). pnio-rs v0.2.1 counts
+a Connect rejection's ErrorCode2 from the block header and reports
+problems with the request as a whole under CMRPC; its default device, the
+one the adapter runs, is otherwise unchanged. No contract or adapter
+interface change.
+
+## Changes
+
+### Changed
+
+- **pnio-rs** v0.2.0 (`60ac765`) → v0.2.1
+  (`99ddf905f97ed4c8ea7474167648e1e66f8d66c2`): adapters/pnio-rs,
+  versions.yaml, README.md, THIRD_PARTY_NOTICES.md. The daily candidate
+  probe built and checked it (workflow run 49170980478: smoke test,
+  capability document, contract, cross-stack self-test). go-profinet's
+  pnio-rs tests (`TestPnioRsController`, `TestPnioRsDCP`,
+  `TestPnioRsLLDP`, `TestPnioRsReparameterize`, `TestFirstOutputPnioRs`)
+  pass against the v0.2.1 image in a local run, with the same outcomes as
+  in the matrix. One detail differs: the legacy RT_CLASS_1 Connect that
+  pnio-rs rejects is answered `DB 81 02 09` (IOCRBlockReq, FrameID) where
+  v0.2.0 answered `DB 81 02 06`.
+- **docs/INTEROPERABILITY.md**: pnio-rs's Connect rejection status since
+  v0.2.1.
+- **versions.yaml**: `interop_version` 0.20.3.
+
+### Notes
+
+- The matrix (docs/MATRIX.md) is v0.20.2's, generated with pnio-rs v0.2.0;
+  it is regenerated when go-profinet runs against this release.
+
+### Breaking
+
+None.
+
+---
+
 ## v0.20.2
 
 **Date:** 2026-12-13
