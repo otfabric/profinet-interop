@@ -37,6 +37,51 @@ Tags are immutable. A fix is a new version.
 
 ---
 
+## v0.20.4
+
+**Date:** 2026-12-14
+**Previous release:** v0.20.3
+
+## Summary
+
+The matrix is regenerated from go-profinet v0.34.1 with the images of
+v0.20.3, so with pnio-rs v0.2.1: 402 checks, 383 pass, 0 fail, 5 n/a,
+14 known differences (v0.20.3's, measured with pnio-rs v0.2.0: 401, 383,
+0, 5, 13). The images are those of v0.20.3; no adapter changed.
+
+## Changes
+
+### Changed
+
+- **Matrix** (docs/MATRIX.md, matrix/results.json,
+  matrix/interop-result-v1.json): regenerated with `make matrix` from
+  go-profinet v0.34.1 (`54eaa9c`) with the images of this repository's
+  v0.20.3: Interop run 49230100233 and Kernel MRP run 49230104713 of
+  go-profinet, both successful (48 result files; the Interop run's
+  TestMRP*_mrp.json, n/a on a kernel without bridge MRP, left out, as
+  go-profinet's Matrix step does).
+- **versions.yaml**: `interop_version` 0.20.4.
+
+Compared with v0.20.3's matrix by row, every check has the same outcome,
+except:
+
+- **Observed again (1)**: umrp's known difference "MRA: umrp MRA as a
+  client keeps taking the manager role back" in
+  `TestMRPAuto/umrp/peer-best`, which v0.20.2's run did not see within its
+  3 s window (v0.20.2's notes). It is umrp's timing-dependent behaviour;
+  the counts are v0.20.1's again.
+
+The pnio-rs rows record v0.2.1. One detail changes with it: the legacy
+RT_CLASS_1 Connect is rejected with `DB 81 02 09` (IOCRBlockReq, FrameID),
+where v0.2.0 answered `DB 81 02 06`. The other detail changes are
+addresses, counters and frame counts of the run.
+
+### Breaking
+
+None.
+
+---
+
 ## v0.20.3
 
 **Date:** 2026-12-14
