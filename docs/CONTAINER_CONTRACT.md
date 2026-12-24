@@ -129,7 +129,7 @@ of that AR after `--duration`: steps `prm-begin`, `reparam-write …`,
 answered). It prints one report:
 
 ```json
-{"schemaVersion":"1.0","adapter":"profinet-py","version":"0.6.6","station":"…",
+{"schemaVersion":"1.0","adapter":"profinet-py","version":"0.6.8","station":"…",
  "steps":[{"step":"discover","ok":true,"value":{…}},{"step":"read-im0","ok":true,"value":{…}},…],
  "alarms":[…]}
 ```

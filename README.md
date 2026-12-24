@@ -23,14 +23,14 @@ results the [interoperability matrix](docs/MATRIX.md) is generated from.
 |---------|----------------|---------|---------|------|-----------------------|
 | `pnet` | [rt-labs p-net](https://github.com/rtlabs-com/p-net) | `ea5e554` (2023-11-10) | GPL-3.0-only or commercial | IO-Device (C) | IO-Controller, DCP requester, LLDP agent |
 | `pnio-rs` | [pnio-rs](https://github.com/core-engineering/pnio-rs) | v0.2.1 | MIT OR Apache-2.0 | IO-Device (Rust) | IO-Controller, DCP requester |
-| `profinet-py` | [profinet-py](https://github.com/f0rw4rd/profinet-py) | 0.6.6 | GPL-3.0-only or commercial | IO-Controller, DCP tool (Python) | IO-Device, DCP responder |
+| `profinet-py` | [profinet-py](https://github.com/f0rw4rd/profinet-py) | 0.6.8 | GPL-3.0-only or commercial | IO-Controller, DCP tool (Python) | IO-Device, DCP responder |
 | `profinet-rs` | [profinet-rs](https://github.com/pasrom/profinet-rs), derived from profinet-py | 0.6.0 `c9b6f15` (main, after v0.6.0) | GPL-3.0-only | IO-Controller, DCP tool (Rust) | IO-Device, DCP responder |
 | `pnio-dcp` | [pnio-dcp](https://gitlab.com/pyshacks/pnio_dcp) | 1.2.0 | MIT | DCP tool (Python) | DCP responder |
 | `scapy` | [scapy](https://scapy.net) contrib pnio | 2.8.0 | GPL-2.0-only | decoder | every capture |
 | `tshark` | Wireshark tshark | 4.4.19 (Debian trixie 4.4.19-0+deb13u1) | GPL-2.0-or-later | decoder | every capture |
 | `netsnmp` | [Net-SNMP](https://www.net-snmp.org) command-line manager | 5.9.3 (Debian) | BSD-style | SNMP manager (C) | SNMP agent of the IO-Device |
 | `umrp` | [umrp](https://github.com/giometti/umrp) with this repository's bridge ifdriver | v4.0 | GPL-2.0 | MRP ring node, MRM, MRC or MRA (C, user space); any Linux kernel | MRP manager, client and automatic manager in a ring |
-| `mrp` | [microchip-ung/mrp](https://github.com/microchip-ung/mrp) with one fix ([boeboe/mrp `ee224a1`](https://github.com/boeboe/mrp/commit/ee224a15af9c715fab2103c6089c371c219d7ad1), proposed upstream in [microchip-ung/mrp#4](https://github.com/microchip-ung/mrp/pull/4)) | `177717e` (after v1.2) | GPL-2.0 | MRP ring node, MRM, MRC or MRA (C, on the kernel's bridge MRP); needs a host kernel with `CONFIG_BRIDGE_MRP` and without `CONFIG_NET_SWITCHDEV` (Docker Desktop: no bridge MRP; GitHub-hosted runners: switchdev built in; go-profinet runs it in a micro-VM with its own kernel) | MRP manager, client and automatic manager in a ring |
+| `mrp` | [microchip-ung/mrp](https://github.com/microchip-ung/mrp) | `9ceb7fe` (after v1.2) | GPL-2.0 | MRP ring node, MRM, MRC or MRA (C, on the kernel's bridge MRP); needs a host kernel with `CONFIG_BRIDGE_MRP` and without `CONFIG_NET_SWITCHDEV` (Docker Desktop: no bridge MRP; GitHub-hosted runners: switchdev built in; go-profinet runs it in a micro-VM with its own kernel) | MRP manager, client and automatic manager in a ring |
 
 Evaluated and not used: **profinet-python** (M256-Automation; no licence, a
 Connect that compliant devices reject, unmaintained) and the **PI

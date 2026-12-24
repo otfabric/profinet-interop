@@ -37,6 +37,40 @@ Tags are immutable. A fix is a new version.
 
 ---
 
+## v0.20.5
+
+**Date:** 2026-12-24
+**Previous release:** v0.20.4
+
+## Summary
+
+Two references move to newer upstream versions: Microchip's mrp, whose head
+now has the fix this repository carried as a patch, and profinet-py 0.6.8.
+The contract and the self-test are unchanged. The matrix is v0.20.4's: it is
+regenerated from go-profinet's runs.
+
+## Changes
+
+### Changed
+
+- **mrp `177717e` to `9ceb7fe`** (2026-12-16). Upstream merged
+  [microchip-ung/mrp#4](https://github.com/microchip-ung/mrp/pull/4), so the
+  image builds the upstream commit as it is: `patches` in versions.yaml, the
+  `FIX_REPO` and `FIX_SHA` build arguments and `/licenses/mrp/fix.patch` are
+  gone. The source that is compiled is the same as before.
+- **profinet-py 0.6.6 to 0.6.8.** It now surfaces an AR abort of the device
+  and pads odd DCP blocks and names without counting the pad octet in
+  DCPDataLength. Its I&M1 block length (`tests/known-differences.tsv`) is as
+  before.
+- `debian:trixie-slim` (tshark, and the own image of go-profinet) is pinned
+  to its current digest.
+
+### Breaking
+
+None.
+
+---
+
 ## v0.20.4
 
 **Date:** 2026-12-14
