@@ -10,9 +10,9 @@ do is [docs/CONTAINER_CONTRACT.md](docs/CONTAINER_CONTRACT.md).
 |---|---|
 | `make check-versions`, `make release-notes` | a POSIX shell, awk |
 | `make lint` | `shellcheck`, Python 3 |
-| `make unittests` | Python 3; the schema tests are skipped without `jsonschema` (CI installs `jsonschema==4.26.0`) |
+| `make unittests` | Python 3; the schema tests are skipped without `jsonschema` (CI installs `scripts/requirements-ci.txt`) |
 | `make images`, `make image-<adapter>`, `make smoke`, `make versions`, `make capabilities` | Docker (images are built for the host's architecture) |
-| `make contract` | built images, Python 3 with `jsonschema` (`pip install jsonschema==4.26.0`); without it the check exits 2 |
+| `make contract` | built images, Python 3 with `jsonschema` (`pip install --require-hashes -r scripts/requirements-ci.txt`); without it the check exits 2 |
 | `make interop`, `make candidate-<adapter>` | built images, Docker, Python 3; containers run with `NET_RAW` and `NET_ADMIN` on Docker bridge networks |
 | `make corpus-test` | Go (the version of `corpus/go.mod`); no network |
 | `make latest-upstream` | network access to the upstreams (GitHub, PyPI, Debian) |

@@ -6,7 +6,7 @@
 # name that is valid against schemas/capabilities.schema.json
 # (scripts/check-capabilities.py: schema version, roles, features, and since
 # contract 1.3 its upstream with independentEngine), an unknown command
-# exits 2, and (contract 1.4) tshark's fields without arguments exits 2. Needs Python's jsonschema package (pip install jsonschema==4.26.0).
+# exits 2, and (contract 1.4) tshark's fields without arguments exits 2. Needs Python's jsonschema package (pip install --require-hashes -r scripts/requirements-ci.txt).
 #
 # Usage: scripts/check-contract.sh [TAG] [adapter...]   (default: every adapter)
 # Images: scripts/lib.sh's image_of (ADAPTER_IMAGE_<adapter> or profinet-interop-<adapter>:TAG).
@@ -16,7 +16,7 @@ TAG=${1:-dev}
 # shellcheck source=scripts/lib.sh
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 python3 -c 'import jsonschema' 2>/dev/null \
-	|| { echo "check-contract: the capability check needs the jsonschema package (pip install jsonschema==4.26.0)" >&2; exit 2; }
+	|| { echo "check-contract: the capability check needs the jsonschema package (pip install --require-hashes -r scripts/requirements-ci.txt)" >&2; exit 2; }
 adapters=("$@")
 [ ${#adapters[@]} -gt 0 ] || adapters=(pnet pnio-rs profinet-py profinet-rs pnio-dcp scapy tshark umrp mrp netsnmp)
 fail=0

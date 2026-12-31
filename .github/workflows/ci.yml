@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: "3.12"
       # The unit tests check documents against the schemas in schemas/.
-      - run: pip install jsonschema==4.26.0
+      - run: "pip install --require-hashes --only-binary :all: -r scripts/requirements-ci.txt"
       - name: versions.yaml matches the Dockerfiles
         run: scripts/check-versions.sh
       - name: RELEASE.md has the notes of the version versions.yaml names
@@ -92,7 +92,7 @@ jobs:
         with:
           python-version: "3.12"
       # The contract checks every capability document against its schema.
-      - run: pip install jsonschema==4.26.0
+      - run: "pip install --require-hashes --only-binary :all: -r scripts/requirements-ci.txt"
       - name: Build every adapter image
         run: make -j3 --output-sync=target images
       - name: Contract
