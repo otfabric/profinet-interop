@@ -43,6 +43,7 @@ jobs:
           SHA: ${{ github.sha }}
           REF: ${{ github.ref_name }}
         run: |
+          set -o pipefail
           upstream=$(git ls-remote --tags --refs https://github.com/otfabric/go-profinet.git 'v[0-9]*' \
             | sed 's,.*refs/tags/,,' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
           [ -n "${upstream}" ] || { echo "::error::no go-profinet release found"; exit 1; }
@@ -99,6 +100,7 @@ jobs:
 
       - name: What was built
         run: |
+          set -o pipefail
           reported=$(docker run --rm "${ADAPTER_IMAGE_otfabric}" print-capabilities | jq -r '.upstream.version')
           {
             echo "## ${{ matrix.arch }}"
@@ -141,6 +143,7 @@ jobs:
       - name: Build the reference images of ${{ needs.version.outputs.harness }}
         working-directory: harness
         run: |
+          set -o pipefail
           for a in pnio-dcp profinet-py pnio-rs; do
             ../scripts/retry.sh make "image-${a}"
             docker run --rm "profinet-interop-${a}:dev" print-capabilities \
@@ -220,14 +223,24 @@ jobs:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ACTOR: ${{ github.actor }}
         run: |
+          set -o pipefail
           printf '%s' "${GHCR_TOKEN}" | docker login ghcr.io --username "${ACTOR}" --password-stdin
-          scripts/retry.sh docker buildx imagetools create --tag "${IMAGE}:${UPSTREAM}" --tag "${IMAGE}:latest" \
+          # A run that is started again later must not move latest back.
+          newest=$(git ls-remote --tags --refs https://github.com/otfabric/go-profinet.git 'v[0-9]*' \
+            | sed 's,.*refs/tags/,,' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+          tags=(--tag "${IMAGE}:${UPSTREAM}")
+          if [ "${UPSTREAM}" = "${newest}" ]; then
+            tags+=(--tag "${IMAGE}:latest")
+          else
+            echo "::warning::latest stays: go-profinet ${newest:-?} is newer than ${UPSTREAM}"
+          fi
+          scripts/retry.sh docker buildx imagetools create "${tags[@]}" \
             "${IMAGE}:${UPSTREAM}-amd64" "${IMAGE}:${UPSTREAM}-arm64"
           digest=$(scripts/retry.sh docker buildx imagetools inspect "${IMAGE}:${UPSTREAM}" --format '{{.Manifest.Digest}}')
           {
             echo "## Published"
             echo
             echo "- \`${IMAGE}:${UPSTREAM}\`"
-            echo "- \`${IMAGE}:latest\`"
+            [ "${UPSTREAM}" != "${newest}" ] || echo "- \`${IMAGE}:latest\`"
             echo "- \`${IMAGE}@${digest}\`"
           } | tee -a "$GITHUB_STEP_SUMMARY"

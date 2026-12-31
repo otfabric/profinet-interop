@@ -57,18 +57,31 @@ class TestInterop(unittest.TestCase):
         self.assertEqual(stat.S_IMODE(os.stat(net.share).st_mode), 0o777)
 
 
+RUNS_OTHER_CODE = r"(?m)^(?!\s*#).*?(\bpip3? install|\bdocker (run|build|buildx build)\b|(^|run: |[;&|] *)\s*\"?make )"
+
+
 def workflow_problems(name, text):
-    """What a workflow must not do: write from every job, install in a job that writes, install without hashes."""
+    """What a workflow must not do: write from every job, run other code in a
+    job that writes, publish packages off main, install without hashes, lose
+    the exit code of a command piped to tee."""
     out = []
     top, jobs = text.split("\njobs:\n", 1)
-    if re.search(r"(?m)^  [a-z-]+: write", top):
-        out.append(name + ": workflow-wide write")
-    for job in re.split(r"(?m)^  (?=[a-z0-9-]+:$)", jobs):
-        if re.search(r"(?m)^      (contents|packages): write", job) and re.search(r"(?m)^\s*(- )?(run: )?\"?(pip install|docker (run|build) |make )", job):
-            out.append(name + ": a job that writes runs other code")
-    if any("pip install" in l and "--require-hashes" not in l for l in text.splitlines()):
-        out.append(name + ": pip without hashes")
-    return out
+    if re.search(r"(?m)^permissions: write-all|^  [a-z-]+: write", top):
+        out.append("workflow-wide write")
+    for job in re.split(r"(?m)^  (?=[A-Za-z0-9_-]+:$)", jobs):
+        if re.search(r"(?m)^    permissions: write-all", job):
+            out.append("a job may write everything")
+        if re.search(r"(?m)^      (contents|packages): write", job):
+            if re.search(RUNS_OTHER_CODE, job):
+                out.append("a job that writes runs other code")
+            if "packages: write" in job and "\n    if: github.ref == 'refs/heads/main'\n" not in job:
+                out.append("packages published off main")
+        for step in re.split(r"(?m)^      - ", job)[1:]:
+            if "| tee" in step and "pipefail" not in step:
+                out.append("tee without pipefail")
+    if any("pip install" in line and "--require-hashes" not in line for line in text.splitlines()):
+        out.append("pip without hashes")
+    return sorted(set(out))
 
 
 class TestWorkflows(unittest.TestCase):
@@ -76,8 +89,23 @@ class TestWorkflows(unittest.TestCase):
         d = os.path.join(HERE, "..", ".github", "workflows")
         for n in sorted(os.listdir(d)):
             with open(os.path.join(d, n), encoding="utf-8") as f:
-                self.assertEqual(workflow_problems(n, f.read()), [])
+                self.assertEqual(workflow_problems(n, f.read()), [], n)
 
+    def test_own_image_checks_the_architecture(self):
+        with open(os.path.join(HERE, "..", ".github", "workflows", "own-go-profinet.yml"), encoding="utf-8") as f:
+            self.assertIn('[ "${got}" = "${arch}" ] || { echo', f.read())
 
-if __name__ == "__main__":
-    unittest.main()
+    def test_bad_workflows(self):
+        main = "    if: github.ref == 'refs/heads/main'\n"
+        perm = "    permissions:\n      packages: write\n"
+        for want, text in (
+            ("workflow-wide write", "permissions:\n  contents: write\njobs:\n  a:\n"),
+            ("workflow-wide write", "permissions: write-all\njobs:\n  a:\n"),
+            ("a job may write everything", "on: push\njobs:\n  a:\n    permissions: write-all\n"),
+            ("packages published off main", "on: push\njobs:\n  a:\n" + perm),
+            ("a job that writes runs other code", "on: push\njobs:\n  a:\n" + main + perm + "      - run: scripts/retry.sh docker build .\n"),
+            ("a job that writes runs other code", "on: push\njobs:\n  a:\n" + main + perm + "      - run: make images\n"),
+            ("pip without hashes", "on: push\njobs:\n  a:\n      - run: pip install x\n"),
+            ("tee without pipefail", "on: push\njobs:\n  a:\n      - run: make contract | tee x\n"),
+        ):
+            self.assertEqual(workflow_problems("x", "name: x\n" + text), [want], text)

@@ -125,9 +125,13 @@ jobs:
       - name: Build every adapter image
         run: make -j3 --output-sync=target images
       - name: Contract
-        run: make contract | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -o pipefail
+          make contract | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Versions
-        run: make -s versions | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -o pipefail
+          make -s versions | tee -a "$GITHUB_STEP_SUMMARY"
 
   release:
     name: GitHub release
