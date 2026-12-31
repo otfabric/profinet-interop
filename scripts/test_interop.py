@@ -91,9 +91,13 @@ class TestWorkflows(unittest.TestCase):
             with open(os.path.join(d, n), encoding="utf-8") as f:
                 self.assertEqual(workflow_problems(n, f.read()), [], n)
 
-    def test_own_image_checks_the_architecture(self):
-        with open(os.path.join(HERE, "..", ".github", "workflows", "own-go-profinet.yml"), encoding="utf-8") as f:
-            self.assertIn('[ "${got}" = "${arch}" ] || { echo', f.read())
+    def test_own_images_check_the_architecture(self):
+        d = os.path.join(HERE, "..", ".github", "workflows")
+        own = [n for n in os.listdir(d) if n.startswith("own-")]
+        self.assertTrue(own)
+        for n in own:
+            with open(os.path.join(d, n), encoding="utf-8") as f:
+                self.assertIn('[ "${got}" = "${arch}" ] || { echo', f.read(), n)
 
     def test_bad_workflows(self):
         main = "    if: github.ref == 'refs/heads/main'\n"
