@@ -43,6 +43,7 @@ jobs:
           SHA: ${{ github.sha }}
           REF: ${{ github.ref_name }}
         run: |
+          set -o pipefail
           upstream=$(git ls-remote --tags --refs https://github.com/otfabric/go-profinet.git 'v[0-9]*' \
             | sed 's,.*refs/tags/,,' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
           [ -n "${upstream}" ] || { echo "::error::no go-profinet release found"; exit 1; }
@@ -75,9 +76,6 @@ jobs:
     needs: version
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 120
-    permissions:
-      contents: read
-      packages: write
     strategy:
       fail-fast: true
       matrix:
@@ -93,11 +91,6 @@ jobs:
       ADAPTER_IMAGE_otfabric: ghcr.io/otfabric/profinet-interop-otfabric:ci
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-      - run: pip install jsonschema==4.26.0
-
       - name: Build from go-profinet ${{ needs.version.outputs.upstream }}
         run: |
           scripts/retry.sh docker build --progress=plain --build-arg BASE_REGISTRY="${BASE_REGISTRY}" \
@@ -107,6 +100,7 @@ jobs:
 
       - name: What was built
         run: |
+          set -o pipefail
           reported=$(docker run --rm "${ADAPTER_IMAGE_otfabric}" print-capabilities | jq -r '.upstream.version')
           {
             echo "## ${{ matrix.arch }}"
@@ -115,6 +109,24 @@ jobs:
             docker run --rm "${ADAPTER_IMAGE_otfabric}" print-capabilities | jq -r '"- upstream \(.upstream.name) \(.upstream.version), commit `\(.upstream.revision)`, independent engine: \(.upstream.independentEngine)"'
           } | tee -a "$GITHUB_STEP_SUMMARY"
           [ "${reported}" = "${UPSTREAM}" ] || { echo "::error::the image reports go-profinet ${reported}, want ${UPSTREAM}"; exit 1; }
+
+      # Saved before anything else is installed on the runner: what is pushed
+      # is what was built here.
+      - name: Save the image
+        run: |
+          set -o pipefail
+          docker save "${ADAPTER_IMAGE_otfabric}" | gzip > "${RUNNER_TEMP}/image.tar.gz"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: own-go-profinet-image-${{ matrix.arch }}
+          path: ${{ runner.temp }}/image.tar.gz
+          retention-days: 1
+          compression-level: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: "pip install --require-hashes --only-binary :all: -r scripts/requirements-ci.txt"
 
       - name: The capability document matches schemas/capabilities.schema.json
         run: docker run --rm "${ADAPTER_IMAGE_otfabric}" print-capabilities | python3 scripts/check-capabilities.py otfabric
@@ -131,6 +143,7 @@ jobs:
       - name: Build the reference images of ${{ needs.version.outputs.harness }}
         working-directory: harness
         run: |
+          set -o pipefail
           for a in pnio-dcp profinet-py pnio-rs; do
             ../scripts/retry.sh make "image-${a}"
             docker run --rm "profinet-interop-${a}:dev" print-capabilities \
@@ -157,20 +170,44 @@ jobs:
           path: harness/reports/
           if-no-files-found: ignore
 
-      - name: Push the tested image as <version>-<arch>
-        if: github.ref == 'refs/heads/main'
+  # Pushes what the build jobs saved, after both passed. It is the only job
+  # beside publish with a token that writes packages, and it runs neither the
+  # image nor the tools of the tests.
+  push:
+    name: Push the tested images
+    needs: [version, build]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    env:
+      UPSTREAM: ${{ needs.version.outputs.upstream }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: own-go-profinet-image-*
+          path: images
+      - name: Push the images as <version>-<arch>
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ARCH: ${{ matrix.arch }}
           ACTOR: ${{ github.actor }}
         run: |
+          set -euo pipefail
           printf '%s' "${GHCR_TOKEN}" | docker login ghcr.io --username "${ACTOR}" --password-stdin
-          docker tag "${ADAPTER_IMAGE_otfabric}" "${IMAGE}:${UPSTREAM}-${ARCH}"
-          scripts/retry.sh docker push --quiet "${IMAGE}:${UPSTREAM}-${ARCH}"
+          for arch in amd64 arm64; do
+            gunzip -c "images/own-go-profinet-image-${arch}/image.tar.gz" | docker load
+            got=$(docker image inspect --format '{{.Architecture}}' "${IMAGE}:ci")
+            [ "${got}" = "${arch}" ] || { echo "::error::the ${arch} artifact holds an image for ${got}"; exit 1; }
+            docker tag "${IMAGE}:ci" "${IMAGE}:${UPSTREAM}-${arch}"
+            scripts/retry.sh docker push --quiet "${IMAGE}:${UPSTREAM}-${arch}"
+          done
 
   publish:
     name: Publish ${{ needs.version.outputs.upstream }} and latest
-    needs: [version, build]
+    needs: [version, push]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -186,14 +223,24 @@ jobs:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ACTOR: ${{ github.actor }}
         run: |
+          set -o pipefail
           printf '%s' "${GHCR_TOKEN}" | docker login ghcr.io --username "${ACTOR}" --password-stdin
-          scripts/retry.sh docker buildx imagetools create --tag "${IMAGE}:${UPSTREAM}" --tag "${IMAGE}:latest" \
+          # A run that is started again later must not move latest back.
+          newest=$(git ls-remote --tags --refs https://github.com/otfabric/go-profinet.git 'v[0-9]*' \
+            | sed 's,.*refs/tags/,,' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+          tags=(--tag "${IMAGE}:${UPSTREAM}")
+          if [ "${UPSTREAM}" = "${newest}" ]; then
+            tags+=(--tag "${IMAGE}:latest")
+          else
+            echo "::warning::latest stays: go-profinet ${newest:-?} is newer than ${UPSTREAM}"
+          fi
+          scripts/retry.sh docker buildx imagetools create "${tags[@]}" \
             "${IMAGE}:${UPSTREAM}-amd64" "${IMAGE}:${UPSTREAM}-arm64"
           digest=$(scripts/retry.sh docker buildx imagetools inspect "${IMAGE}:${UPSTREAM}" --format '{{.Manifest.Digest}}')
           {
             echo "## Published"
             echo
             echo "- \`${IMAGE}:${UPSTREAM}\`"
-            echo "- \`${IMAGE}:latest\`"
+            [ "${UPSTREAM}" != "${newest}" ] || echo "- \`${IMAGE}:latest\`"
             echo "- \`${IMAGE}@${digest}\`"
           } | tee -a "$GITHUB_STEP_SUMMARY"

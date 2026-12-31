@@ -80,7 +80,7 @@ jobs:
         with:
           python-version: "3.12"
       # The contract checks the capability document against its schema.
-      - run: pip install jsonschema==4.26.0
+      - run: "pip install --require-hashes --only-binary :all: -r scripts/requirements-ci.txt"
 
       - name: Resolve the pin against upstream
         id: resolve
@@ -158,7 +158,7 @@ jobs:
       GH_REPO: ${{ github.repository }}
       ISSUE_TITLE: "Upstream releases: pins behind the latest"
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-      ADAPTER_COUNT: "6"
+      ADAPTER_COUNT: "10"  # the adapters of the candidate job's matrix
     steps:
       - uses: actions/download-artifact@v8
         with:

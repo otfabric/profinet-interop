@@ -53,5 +53,6 @@ jobs:
           GOWORK: "off"
           GOPRIVATE: github.com/otfabric/engineering
         run: |
+          set -o pipefail
           go run github.com/otfabric/engineering/cmd/otfabric-policy@v1.11.2 check -format markdown . | tee -a "$GITHUB_STEP_SUMMARY"
           go run github.com/otfabric/engineering/cmd/otfabric-policy@v1.11.2 check .

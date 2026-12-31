@@ -79,7 +79,11 @@ class Net:
 
     def __init__(self, run_id, n):
         self.name = "pni-%s-%d" % (run_id, n)
-        self.share = tempfile.mkdtemp(prefix="profinet-interop-")
+        # The containers run as other users and write to the share, so it is
+        # open to everybody; the directory around it keeps other users of
+        # this host out.
+        self.share = os.path.join(tempfile.mkdtemp(prefix="profinet-interop-"), "share")
+        os.mkdir(self.share)
         os.chmod(self.share, 0o777)
         self.containers = []
         last = None
